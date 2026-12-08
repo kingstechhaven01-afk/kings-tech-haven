@@ -1,0 +1,117 @@
+import { db } from "../db";
+
+export type QuoteInput = {
+  items: { productId: string; quantity: number }[];
+  couponCode?: string | null;
+  deliveryMethod?: "DELIVERY" | "PICKUP";
+  state?: string | null;
+  city?: string | null;
+};
+
+export type QuoteLine = {
+  productId: string;
+  slug: string;
+  name: string;
+  sku: string;
+  image: string | null;
+  unitPrice: number;
+  quantity: number;
+  lineTotal: number;
+  stock: number;
+  problem?: string;
+};
+
+const norm = (s?: string | null) => (s ?? "").trim().toLowerCase();
+const splitList = (s?: string | null) => (s ?? "").split(",").map(norm).filter(Boolean);
+
+export async function findDeliveryZone(state?: string | null, city?: string | null) {
+  if (!state) return null;
+  const zones = await db.deliveryZone.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } });
+  const s = norm(state);
+  const c = norm(city);
+  const matchesState = (z: (typeof zones)[number]) => splitList(z.states).some((x) => x === s || x === "*");
+  const cityZone = zones.find((z) => matchesState(z) && z.cityMatch && splitList(z.cityMatch).some((x) => c.includes(x)));
+  if (cityZone) return cityZone;
+  return (
+    zones.find((z) => !z.cityMatch && splitList(z.states).includes(s)) ??
+    zones.find((z) => !z.cityMatch && splitList(z.states).includes("*")) ??
+    null
+  );
+}
+
+export async function validateCoupon(code: string | null | undefined, subtotal: number) {
+  if (!code) return { coupon: null, discount: 0, message: undefined as string | undefined };
+  const coupon = await db.coupon.findUnique({ where: { code: code.trim().toUpperCase() } });
+  const now = new Date();
+  if (!coupon || !coupon.isActive) return { coupon: null, discount: 0, message: "That promo code is not valid." };
+  if (coupon.startsAt && coupon.startsAt > now) return { coupon: null, discount: 0, message: "That promo code is not active yet." };
+  if (coupon.endsAt && coupon.endsAt < now) return { coupon: null, discount: 0, message: "That promo code has expired." };
+  if (coupon.usageLimit != null && coupon.usedCount >= coupon.usageLimit)
+    return { coupon: null, discount: 0, message: "That promo code has been fully used." };
+  if (subtotal < coupon.minSubtotal)
+    return { coupon: null, discount: 0, message: `Spend at least ₦${coupon.minSubtotal.toLocaleString()} to use this code.` };
+  let discount = coupon.type === "PERCENT" ? Math.floor((subtotal * coupon.value) / 100) : coupon.value;
+  if (coupon.maxDiscount != null) discount = Math.min(discount, coupon.maxDiscount);
+  discount = Math.min(discount, subtotal);
+  return { coupon, discount, message: undefined };
+}
+
+/** Server-side price calculation. Never trust prices sent from a browser or app. */
+export async function quote(input: QuoteInput) {
+  const ids = [...new Set(input.items.map((i) => i.productId))];
+  const products = await db.product.findMany({
+    where: { id: { in: ids } },
+    include: { images: { orderBy: { sortOrder: "asc" }, take: 1 } },
+  });
+
+  const lines: QuoteLine[] = [];
+  for (const item of input.items) {
+    const p = products.find((x) => x.id === item.productId);
+    if (!p) continue;
+    const qty = Math.max(1, Math.min(20, Math.floor(item.quantity)));
+    let problem: string | undefined;
+    if (p.status !== "ACTIVE") problem = "No longer available";
+    else if (p.stock <= 0) problem = "Out of stock";
+    else if (qty > p.stock) problem = `Only ${p.stock} left in stock`;
+    lines.push({
+      productId: p.id,
+      slug: p.slug,
+      name: p.name,
+      sku: p.sku,
+      image: p.images[0]?.url ?? null,
+      unitPrice: p.price,
+      quantity: qty,
+      lineTotal: p.price * qty,
+      stock: p.stock,
+      problem,
+    });
+  }
+
+  const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
+  const { coupon, discount, message: couponMessage } = await validateCoupon(input.couponCode, subtotal);
+
+  let shippingFee = 0;
+  let zone: Awaited<ReturnType<typeof findDeliveryZone>> = null;
+  let deliveryMessage: string | undefined;
+  if (input.deliveryMethod === "DELIVERY") {
+    zone = await findDeliveryZone(input.state, input.city);
+    if (input.state && !zone) deliveryMessage = "We'll confirm the delivery fee for your location by phone.";
+    if (zone) shippingFee = zone.freeAbove != null && subtotal - discount >= zone.freeAbove ? 0 : zone.fee;
+  }
+
+  return {
+    lines,
+    subtotal,
+    discount,
+    couponCode: coupon?.code ?? null,
+    couponId: coupon?.id ?? null,
+    couponMessage,
+    shippingFee,
+    zone: zone ? { id: zone.id, name: zone.name, etaText: zone.etaText, fee: zone.fee, freeAbove: zone.freeAbove } : null,
+    deliveryMessage,
+    total: subtotal - discount + shippingFee,
+    hasProblems: lines.some((l) => l.problem) || lines.length === 0,
+  };
+}
+
+export type Quote = Awaited<ReturnType<typeof quote>>;

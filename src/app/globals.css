@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* ── King's Tech Haven design tokens ───────────────────────────────────────── */
+@theme {
+  --color-navy: #00084f;
+  --color-navy-900: #000530;
+  --color-navy-800: #0a1366;
+  --color-blue: #152cff;
+  --color-blue-600: #0f22d9;
+  --color-blue-50: #eef1ff;
+  --color-violet: #7200ff;
+  --color-violet-50: #f4edff;
+  --color-ink: #0b1033;
+  --color-muted: #5b6190;
+  --color-line: #e6e9f5;
+  --color-cloud: #f5f7fd;
+  --color-success: #12a150;
+  --color-warning: #d97706;
+  --color-danger: #dc2645;
+
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(0 8 79 / 0.04), 0 8px 24px -12px rgb(0 8 79 / 0.12);
+  --shadow-glow: 0 18px 40px -18px rgb(21 44 255 / 0.35), 0 8px 24px -16px rgb(114 0 255 / 0.25);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: 15px; line-height: 1.6; }
+  h1, h2, h3, h4 { @apply font-display text-navy; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-blue); color: white; }
+  input, select, textarea { font: inherit; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8; }
+@utility eyebrow { @apply font-display text-[11px] font-bold uppercase tracking-[0.16em] text-blue; }
+@utility h-section { @apply font-display text-lg font-extrabold uppercase tracking-wide text-navy sm:text-xl; }
+@utility card { @apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-blue text-white hover:bg-blue-600 hover:shadow-[var(--shadow-glow)] active:scale-[.98]; }
+@utility btn-dark { @apply btn bg-navy text-white hover:bg-navy-800 active:scale-[.98]; }
+@utility btn-outline { @apply btn border border-line bg-white text-navy hover:border-blue hover:text-blue; }
+@utility btn-ghost { @apply btn text-navy hover:bg-cloud; }
+@utility btn-lg { @apply px-7 py-3.5 text-[15px]; }
+@utility btn-sm { @apply px-3.5 py-1.5 text-xs; }
+@utility input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-blue focus:ring-4 focus:ring-blue/10 focus:outline-none; }
+@utility label { @apply mb-1.5 block text-xs font-semibold text-navy; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue; }
+@utility scrollbar-none { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility brand-glow { background: radial-gradient(60% 60% at 20% 10%, rgb(21 44 255 / 0.10), transparent 60%), radial-gradient(50% 60% at 90% 80%, rgb(114 0 255 / 0.10), transparent 60%); }
+@utility prose-kth {
+  @apply max-w-3xl text-[15px] leading-7 text-ink;
+  & h2 { @apply mt-10 mb-3 text-xl font-extrabold; }
+  & h3 { @apply mt-6 mb-2 text-base font-bold; }
+  & p { @apply mb-4; }
+  & ul { @apply mb-4 list-disc space-y-1.5 pl-5; }
+  & a { @apply font-semibold text-blue underline-offset-2 hover:underline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
