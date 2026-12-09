@@ -109,6 +109,7 @@ model Product {
   ratingCount      Int            @default(0)
   soldCount        Int            @default(0)
   images           ProductImage[]
+  pricing          ProductPricing?
   reviews          Review[]
   orderItems       OrderItem[]
   wishlistItems    WishlistItem[]
@@ -119,6 +120,18 @@ model Product {
   @@index([categoryId])
   @@index([brandId])
   @@index([status])
+}
+
+/// Private pricing notes for the owner/admin only. Kept in its own table so it is never sent to
+/// shoppers, the mobile app or King AI by accident (product queries don't include it).
+model ProductPricing {
+  productId   String   @id
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  marketPrice Int // what the item sells for in the Nigerian market, in Naira
+  floorPrice  Int // the lowest price to accept when a customer negotiates
+  isEstimate  Boolean  @default(false)
+  source      String?
+  checkedAt   DateTime @default(now())
 }
 
 model ProductImage {

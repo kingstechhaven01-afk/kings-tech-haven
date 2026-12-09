@@ -1,6 +1,8 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { SAMPLE_PRODUCTS } from "./data/products";
+import { MARKET } from "./data/market-prices";
+import { floorPrice } from "./data/pricing-rules";
 
 const db = new PrismaClient();
 const slugify = (s: string) => s.toLowerCase().replace(/["'″]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -119,6 +121,11 @@ async function main() {
       createdAt: new Date(now - idx * 36e5 * 7),
     };
     const prod = await db.product.upsert({ where: { sku: p.sku }, create: data, update: data });
+    const m = MARKET[p.sku];
+    if (m) {
+      const pricing = { marketPrice: m.market, floorPrice: floorPrice(m.market), isEstimate: !!m.est, source: m.source };
+      await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
+    }
     await db.productImage.deleteMany({ where: { productId: prod.id } });
     await db.productImage.createMany({
       data: p.images.map((img, n) => ({ productId: prod.id, url: img.startsWith("http") || img.startsWith("/") ? img : `/products/${img}.svg`, alt: p.name, sortOrder: n })),

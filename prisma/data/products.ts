@@ -1,9 +1,12 @@
 /**
- * SAMPLE CATALOGUE — replace with your real stock.
- * Easiest way: edit products in Admin → Products. Or edit this file and run `npm run db:reset`
- * (warning: db:reset wipes orders and customers too; use it only before launch).
- * Prices are whole Naira and are only examples.
+ * STARTER CATALOGUE. Edit products in Admin → Products, or edit this file.
+ * Selling prices are NOT typed here any more: they are worked out from today's Nigerian market price
+ * in ./market-prices.ts using the markup rules in ./pricing-rules.ts. Real product photos also come
+ * from ./market-prices.ts (the drawings listed in `images` are only the fallback).
  */
+import { BULK_NOTE, listPrice } from "./pricing-rules";
+import { MARKET } from "./market-prices";
+
 export type SeedProduct = {
   name: string;
   sku: string;
@@ -31,7 +34,7 @@ export type SeedProduct = {
   rating?: [number, number]; // [average, count]
 };
 
-export const SAMPLE_PRODUCTS: SeedProduct[] = [
+const BASE_PRODUCTS: SeedProduct[] = [
   // ───────────── Laptops ─────────────
   {
     name: "Apple MacBook Air 13\" M3 (2024)", sku: "KTH-LP-MBA13-M3", category: "laptops", brand: "Apple",
@@ -43,12 +46,12 @@ export const SAMPLE_PRODUCTS: SeedProduct[] = [
     featured: true, bestSeller: true, rating: [4.9, 64],
   },
   {
-    name: "Apple MacBook Pro 14\" M4 Pro", sku: "KTH-LP-MBP14-M4P", category: "laptops", brand: "Apple",
-    price: 3_450_000, stock: 4, processor: "Apple M4 Pro", ramGb: 24, storageGb: 512, screenInches: 14.2,
-    gpu: "16-core GPU", os: "macOS", color: "Space Black", images: ["laptop-spacegrey", "laptop-black"],
-    short: "Pro performance for video, code and 3D with a stunning XDR display.",
-    description: "MacBook Pro 14 with M4 Pro handles demanding creative and development work with ease. The Liquid Retina XDR display, six-speaker sound system and up to 22 hours of battery make it a true workstation you can carry.",
-    specs: { Display: "14.2\" Liquid Retina XDR, 120Hz", Battery: "Up to 22 hours", Weight: "1.6 kg", Ports: "3× Thunderbolt 5, HDMI, SDXC, MagSafe 3" },
+    name: "Apple MacBook Pro 14\" M5 (16GB / 512GB)", sku: "KTH-LP-MBP14-M4P", category: "laptops", brand: "Apple",
+    price: 3_450_000, stock: 4, processor: "Apple M5", ramGb: 16, storageGb: 512, screenInches: 14.2,
+    gpu: "10-core GPU", os: "macOS", color: "Space Black", images: ["laptop-spacegrey", "laptop-black"],
+    short: "Apple's newest MacBook Pro: pro speed for video, code and design with a stunning XDR display.",
+    description: "The latest MacBook Pro 14 with the M5 chip handles demanding creative and development work with ease. The Liquid Retina XDR display, six-speaker sound system and up to 24 hours of battery make it a true workstation you can carry.",
+    specs: { Display: "14.2\" Liquid Retina XDR, 120Hz", Battery: "Up to 24 hours", Weight: "1.55 kg", Ports: "3× Thunderbolt 4, HDMI, SDXC, MagSafe 3" },
     featured: true, newArrival: true, rating: [4.9, 21],
   },
   {
@@ -382,8 +385,8 @@ export const SAMPLE_PRODUCTS: SeedProduct[] = [
     bestSeller: true, rating: [4.6, 305],
   },
   {
-    name: "Anker 65W GaN USB-C Charger", sku: "KTH-AC-ANKER65", category: "power", brand: "Anker",
-    price: 58_000, stock: 30, color: "White", images: ["charger-white"],
+    name: "Anker 715 Charger (Nano II 65W)", sku: "KTH-AC-ANKER65", category: "power", brand: "Anker",
+    price: 58_000, stock: 30, color: "Black", images: ["charger-white"],
     short: "Charge your laptop, phone and tablet from one plug.",
     description: "Compact GaN charger with 3 ports that powers laptops, phones and tablets at full speed.",
     rating: [4.7, 44],
@@ -410,10 +413,23 @@ export const SAMPLE_PRODUCTS: SeedProduct[] = [
     rating: [4.5, 27],
   },
   {
-    name: "Dell 27\" UltraSharp USB-C Monitor", sku: "KTH-AC-U2724D", category: "accessories", brand: "Dell",
-    price: 545_000, stock: 4, screenInches: 27, color: "Silver", images: ["monitor-flat"],
-    short: "QHD, IPS Black and single-cable USB-C docking.",
-    description: "A crisp QHD IPS monitor with excellent colour accuracy and USB-C hub to power and connect your laptop with one cable.",
+    name: "Dell UltraSharp 27\" 4K USB-C Hub Monitor (U2723QE)", sku: "KTH-AC-U2724D", category: "accessories", brand: "Dell",
+    price: 800_000, stock: 4, screenInches: 27, color: "Silver", images: ["monitor-flat"],
+    short: "Sharp 4K, IPS Black and single-cable USB-C docking.",
+    description: "A crisp 4K IPS Black monitor with excellent colour accuracy and a USB-C hub (90W charging, Ethernet, USB ports) to power and connect your laptop with one cable.",
     rating: [4.7, 16],
   },
 ];
+
+const BULK_CATEGORIES = new Set(["laptops", "smartphones", "tablets", "gaming"]);
+
+export const SAMPLE_PRODUCTS: SeedProduct[] = BASE_PRODUCTS.map((p) => {
+  const m = MARKET[p.sku];
+  if (!m) return p;
+  return {
+    ...p,
+    price: listPrice(m.market),
+    compareAtPrice: undefined, // no made-up "was" prices
+    description: BULK_CATEGORIES.has(p.category) ? `${p.description}\n\n${BULK_NOTE}` : p.description,
+  };
+});

@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react";
 import { db } from "@/lib/db";
 import { AdminTitle } from "@/components/admin/ui";
 import { ProductForm } from "../ProductForm";
+import { PriceGuide } from "@/components/admin/PriceGuide";
 import { parseSpecs } from "@/lib/format";
 
 export const metadata = { title: "Edit product" };
@@ -20,6 +21,7 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
   return (
     <>
       <AdminTitle title={p.name} subtitle={`SKU ${p.sku}`} action={<Link href={`/product/${p.slug}`} target="_blank" className="btn-outline btn-sm"><ExternalLink size={14} /> View in store</Link>} />
+      <PriceGuide productId={p.id} price={p.price} />
       <ProductForm
         categories={categories}
         brands={brands}

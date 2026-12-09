@@ -20,7 +20,24 @@ const nextConfig: NextConfig = {
   }),
   images: {
     // Add your image CDN (e.g. Cloudinary) here when you move product photos off the server.
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+    // Cloudinary = photos you upload in Admin. The rest = official product photos used by the catalogue
+    // (keep in step with PHOTO_HOSTS in prisma/data/market-prices.ts).
+    remotePatterns: [
+      "res.cloudinary.com",
+      "store.storeimages.cdn-apple.com",
+      "fdn2.gsmarena.com",
+      "psref.lenovo.com",
+      "upload.wikimedia.org",
+      "dlcdnwebimgs.asus.com",
+      "images.ctfassets.net",
+      "i.dell.com",
+      "gmedia.playstation.com",
+      "cms-assets.xboxservices.com",
+      "resource.logitech.com",
+      "resource.logitechg.com",
+      "cdn.shopify.com",
+      "static.tp-link.com",
+    ].map((hostname) => ({ protocol: "https" as const, hostname })),
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
