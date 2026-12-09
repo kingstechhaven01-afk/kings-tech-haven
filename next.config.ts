@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
       "resource.logitechg.com",
       "cdn.shopify.com",
       "static.tp-link.com",
+      "ng.jumia.is",
     ].map((hostname) => ({ protocol: "https" as const, hostname })),
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",

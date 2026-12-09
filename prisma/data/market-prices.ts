@@ -12,7 +12,9 @@
  * Our selling price and the hidden lowest price are worked out from `market` by ./pricing-rules.ts.
  * When you update prices here, also bump CATALOG_VERSION so the live site applies them.
  */
-export const CATALOG_VERSION = "2026-12-09";
+import { MORE_MARKET } from "./more-products";
+
+export const CATALOG_VERSION = "2026-12-09b";
 
 export type MarketInfo = { market: number; est?: boolean; source: string; photos: string[] };
 
@@ -20,6 +22,7 @@ const apple = (name: string) =>
   `https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/${name}?wid=1000&hei=1000&fmt=jpeg&qlt=90`;
 const gsm = (slug: string) => `https://fdn2.gsmarena.com/vv/bigpic/${slug}.jpg`;
 const psref = (path: string) => `https://psref.lenovo.com/syspool/Sys/Image/${path}`;
+const J = (path: string) => `page:https://www.jumia.com.ng/${path}.html`;
 const wiki = (file: string) => `https://commons.wikimedia.org/wiki/Special:FilePath/${file}`;
 
 export const MARKET: Record<string, MarketInfo> = {
@@ -34,7 +37,7 @@ export const MARKET: Record<string, MarketInfo> = {
   },
   "KTH-LP-HP840G8": {
     market: 600_000, source: "Jumia: EliteBook 840 G8 i5 16GB/512GB ₦599,000–₦615,000",
-    photos: [wiki("HP_EliteBook_840_G8.jpg")],
+    photos: [J("hp-elitebook-840-g8-touchscreen-intel-core-i5-16gb-ram512ssd-win-11-pro-258710436"), wiki("HP_EliteBook_840_G8.jpg")],
   },
   "KTH-LP-DL5420": {
     market: 450_000, source: "Jumia: Latitude 5420 i5 ₦433,000–₦510,000",
@@ -44,11 +47,11 @@ export const MARKET: Record<string, MarketInfo> = {
   },
   "KTH-LP-X1C11": {
     market: 1_640_000, source: "Chert: X1 Carbon G11 i7 ₦1,637,408",
-    photos: [psref("ThinkPad/ThinkPad_X1_Carbon_Gen_11/ThinkPad_X1_Carbon_Gen_11_CT1_01.png"), psref("ThinkPad/ThinkPad_X1_Carbon_Gen_11/ThinkPad_X1_Carbon_Gen_11_CT1_02.png")],
+    photos: [psref("ThinkPad/ThinkPad_X1_Carbon_Gen_11/ThinkPad_X1_Carbon_Gen_11_CT1_01.png"), J("lenovo-thinkpad-x1-carbon-gen-11-intel-core-i7-512gb-ssd32gb-ram14-touch-backlit-fp-win-11-pro-351412786")],
   },
   "KTH-LP-HPPAV15": {
     market: 1_150_000, source: "NaijaTechGuide Pavilion 15 ₦1.105M–₦1.62M; Jumia HP 15 i7 ₦1.19M",
-    photos: [wiki("HP_Pavilion_15.jpg")],
+    photos: [J("hp-pavilion-15-laptop-15.6-intel-core-i5-1335u-8gb512gb-ssd-2gb-nvidia-geforce-mx550-graphics-windows-11-420402069")],
   },
   "KTH-LP-ZB14": {
     market: 1_450_000, est: true, source: "Chert/Slot list Zenbook 14 OLED (call for price); similar Core Ultra 7 laptops ₦1.3M–₦1.6M",
@@ -123,15 +126,15 @@ export const MARKET: Record<string, MarketInfo> = {
   },
   "KTH-GM-VICTUS15": {
     market: 1_200_000, source: "NaijaTechGuide: Victus 15 ₦1.199M–₦1.29M",
-    photos: [wiki("HP_Victus_15.jpg")],
+    photos: [J("hp-victus-15-fa2013dx-gaming-laptop-13th-gen-i5-13420h-16gb-512gb-ssd-nvidia-geforce-rtx-3050-6gb-15.6-fhd-415907032")],
   },
   "KTH-GM-PC-R7-4070S": {
     market: 2_300_000, est: true, source: "Parts cost estimate (Ryzen 7, RTX 4070 Super, 32GB, 2TB) + build",
-    photos: [],
+    photos: ["jumia:gaming pc rtx 4070", "jumia:gaming desktop rtx"],
   },
   "KTH-GM-PC-I5-4060": {
     market: 1_350_000, est: true, source: "Parts cost estimate (Core i5, RTX 4060, 16GB, 1TB) + build",
-    photos: [],
+    photos: ["jumia:gaming pc rtx 4060", "jumia:gaming desktop rtx"],
   },
   "KTH-GM-ODYG5": {
     market: 420_000, est: true, source: "Estimate: Odyssey G5 27\" ₦380k–₦460k",
@@ -139,7 +142,7 @@ export const MARKET: Record<string, MarketInfo> = {
   },
   "KTH-GM-PS5S": {
     market: 1_150_000, source: "Jumia: PS5 Slim 1TB ₦1,104,000–₦1,299,000",
-    photos: [wiki("PlayStation_5_Slim.png"), wiki("PS5_Slim.png")],
+    photos: [J("sony-playstation-5-slim-disc-ps5-slim-console-1tb-419538311"), J("sony-playstation-5-slim-ps5-slim-console-367752378")],
   },
   "KTH-GM-DUALSENSE": {
     market: 105_000, est: true, source: "Estimate: DualSense ₦95k–₦115k",
@@ -152,7 +155,7 @@ export const MARKET: Record<string, MarketInfo> = {
   // ───────────── Accessories ─────────────
   "KTH-AC-WH1000XM5": {
     market: 480_000, source: "Jumia: Sony WH-1000XM5 ₦425,000–₦550,000",
-    photos: [wiki("Sony_WH-1000XM5.jpg")],
+    photos: ["https://ng.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/47/5796331/1.jpg?2551", J("sony-wh-1000xm5-wireless-noise-canceling-headphones-black-133697574")],
   },
   "KTH-AC-AIRPODSPRO2": {
     market: 330_000, est: true, source: "Estimate: AirPods Pro 2 USB-C genuine ₦300k–₦360k",
@@ -161,7 +164,7 @@ export const MARKET: Record<string, MarketInfo> = {
   "KTH-AC-ORAIMOFP4": { market: 45_000, est: true, source: "Estimate: Oraimo FreePods 4 ₦40k–₦50k", photos: [] },
   "KTH-AC-JBLCHARGE5": {
     market: 210_000, source: "Jumia: JBL Charge 5 ₦200,000–₦219,000",
-    photos: [wiki("JBL_Charge_5.jpg")],
+    photos: [J("jbl-charge-5-portable-bluetooth-speaker-black-400304909")],
   },
   "KTH-AC-AWS10": {
     market: 600_000, est: true, source: "Estimate: Apple Watch S10 GPS 42mm ₦560k–₦650k",
@@ -173,7 +176,7 @@ export const MARKET: Record<string, MarketInfo> = {
   },
   "KTH-AC-MXM3S": {
     market: 145_000, source: "Jumia (Logitech store): MX Master 3S ₦145,000",
-    photos: ["https://resource.logitech.com/w_800,h_686,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png"],
+    photos: ["https://resource.logitech.com/w_800,h_686,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png", J("logitech-logitech-mx-master-3s-advanced-wireless-mouse-bluetooth-edition-63958280")],
   },
   "KTH-AC-GPROX2": {
     market: 230_000, est: true, source: "Estimate: G Pro X Superlight 2 ₦210k–₦250k",
@@ -218,4 +221,8 @@ export const PHOTO_HOSTS = [
   "resource.logitechg.com",
   "cdn.shopify.com",
   "static.tp-link.com",
+  "ng.jumia.is",
 ];
+
+// The catalogue expansion lives in ./more-products.ts.
+Object.assign(MARKET, MORE_MARKET);

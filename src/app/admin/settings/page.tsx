@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { paymentConfig } from "@/lib/payments";
 import { AdminTitle } from "@/components/admin/ui";
 import { SettingsForm } from "./SettingsForm";
+import { OrderAlertsCard } from "@/components/admin/OrderAlertsCard";
 
 export const metadata = { title: "Settings" };
 
@@ -13,12 +14,14 @@ export default async function Settings() {
     { name: "Paystack", on: cfg.paystack, env: "PAYSTACK_SECRET_KEY" },
     { name: "Flutterwave", on: cfg.flutterwave, env: "FLUTTERWAVE_SECRET_KEY + FLUTTERWAVE_WEBHOOK_HASH" },
     { name: "Order emails (Resend)", on: !!process.env.RESEND_API_KEY, env: "RESEND_API_KEY" },
+    { name: "Order alerts on Telegram", on: !!(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID), env: "TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID" },
     { name: "Image hosting (Cloudinary)", on: !!process.env.CLOUDINARY_CLOUD_NAME, env: "CLOUDINARY_*" },
     { name: "Payment test simulator", on: cfg.simulator, env: "PAYMENT_SIMULATOR (dev only)" },
   ];
   return (
     <>
       <AdminTitle title="Store settings" subtitle="Contact details, bank account and announcement shown across the website and app." />
+      {user?.role === "ADMIN" && <OrderAlertsCard />}
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <SettingsForm initial={s} canEdit={user?.role === "ADMIN"} />
         <section className="h-fit rounded-2xl border border-line bg-white p-5">

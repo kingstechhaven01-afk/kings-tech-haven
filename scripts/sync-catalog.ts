@@ -1,16 +1,19 @@
 /**
- * Catalogue update: applies new market-based prices, the hidden lowest prices and real product photos
- * to the products that already exist in the database (matched by SKU).
+ * Catalogue update: adds new catalogue products, applies market-based prices, the hidden lowest prices
+ * and real product photos (matched by SKU).
  *
- * It runs automatically on every deploy (see "deploy-build" in package.json) but only does work once
- * per CATALOG_VERSION in prisma/data/market-prices.ts, so prices you later change in Admin are kept
- * until you publish a new catalogue version. Stock, status and badges are never touched.
+ * Runs on every deploy (see "deploy-build" in package.json):
+ *  - Once per CATALOG_VERSION (prisma/data/market-prices.ts): prices, names, descriptions, specs and
+ *    photos are applied to every catalogue product, and missing catalogue products are created.
+ *    Prices you change later in Admin are kept until you publish a new catalogue version.
+ *  - Every deploy: products still showing a drawing get another try at finding a real photo.
+ * Stock, status and badges of existing products are never touched.
  *
- *   npm run catalog:sync            apply if this version has not been applied yet
- *   npm run catalog:sync -- --force apply again anyway
+ *   npm run catalog:sync            normal run
+ *   npm run catalog:sync -- --force apply the catalogue again even if this version was applied
  */
 import { PrismaClient } from "@prisma/client";
-import { SAMPLE_PRODUCTS } from "../prisma/data/products";
+import { SAMPLE_PRODUCTS, type SeedProduct } from "../prisma/data/products";
 import { CATALOG_VERSION, MARKET } from "../prisma/data/market-prices";
 import { floorPrice } from "../prisma/data/pricing-rules";
 import { resolvePhotos } from "../prisma/data/photos";
@@ -18,70 +21,91 @@ import { resolvePhotos } from "../prisma/data/photos";
 const db = new PrismaClient();
 const slugify = (s: string) => s.toLowerCase().replace(/["'″]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const FORCE = process.argv.includes("--force");
+const photoCandidates = (p: SeedProduct) => [...(MARKET[p.sku]?.photos ?? []), `jumia:${p.name}`];
+
+async function freeSlug(name: string, id?: string) {
+  const base = slugify(name);
+  for (let n = 1; ; n++) {
+    const slug = n === 1 ? base : `${base}-${n}`;
+    const clash = await db.product.findFirst({ where: { slug, NOT: id ? { id } : undefined } });
+    if (!clash) return slug;
+  }
+}
 
 async function main() {
   const done = await db.setting.findUnique({ where: { key: "catalogVersion" } });
-  if (done?.value === CATALOG_VERSION && !FORCE) {
-    console.log(`Catalogue ${CATALOG_VERSION} already applied - nothing to do.`);
+  const fullRun = FORCE || done?.value !== CATALOG_VERSION;
+
+  const cats = Object.fromEntries((await db.category.findMany()).map((c) => [c.slug, c.id]));
+  const brandId = async (name: string) =>
+    (await db.brand.upsert({ where: { name }, create: { name, slug: slugify(name) }, update: {} })).id;
+
+  const existing = await db.product.findMany({ where: { sku: { in: SAMPLE_PRODUCTS.map((p) => p.sku) } }, include: { images: true } });
+  const bySku = new Map(existing.map((e) => [e.sku, e]));
+  const todo = SAMPLE_PRODUCTS.filter((p) => {
+    const row = bySku.get(p.sku);
+    return fullRun || !row || !row.images.some((i) => i.url.startsWith("http"));
+  });
+  if (!todo.length) {
+    console.log(`Catalogue ${CATALOG_VERSION} applied and every product has a photo - nothing to do.`);
     return;
   }
-  console.log(`Applying catalogue update ${CATALOG_VERSION}: checking product photos…`);
-  const photos = await resolvePhotos(Object.entries(MARKET).map(([sku, m]) => ({ sku, photos: m.photos })));
+  console.log(`Catalogue ${CATALOG_VERSION}: ${fullRun ? "full update" : "photo retry"} for ${todo.length} products…`);
+  const photos = await resolvePhotos(todo.map((p) => ({ sku: p.sku, photos: photoCandidates(p) })));
 
-  let updated = 0;
-  const withPhoto: string[] = [];
+  let created = 0, updated = 0;
   const noPhoto: string[] = [];
-  for (const p of SAMPLE_PRODUCTS) {
+  for (const p of todo) {
     const m = MARKET[p.sku];
-    const prod = await db.product.findUnique({ where: { sku: p.sku } });
-    if (!m || !prod) continue;
+    let prod = bySku.get(p.sku);
+    const categoryId = cats[p.category];
+    if (!categoryId) continue;
 
-    const slug = slugify(p.name);
-    const slugTaken = slug !== prod.slug && (await db.product.findFirst({ where: { slug, NOT: { id: prod.id } } }));
-    await db.product.update({
-      where: { id: prod.id },
-      data: {
-        name: p.name,
-        slug: slugTaken ? prod.slug : slug,
-        shortDescription: p.short,
-        description: p.description,
-        price: p.price,
-        compareAtPrice: null,
-        processor: p.processor ?? null,
-        ramGb: p.ramGb ?? null,
-        storageGb: p.storageGb ?? null,
-        screenInches: p.screenInches ?? null,
-        gpu: p.gpu ?? null,
-        os: p.os ?? null,
-        color: p.color ?? null,
-        specs: JSON.stringify(p.specs ?? {}),
-      },
-    });
-    const pricing = { marketPrice: m.market, floorPrice: floorPrice(m.market), isEstimate: !!m.est, source: m.source, checkedAt: new Date() };
-    await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
+    if (!prod && m) {
+      const row = await db.product.create({
+        data: {
+          name: p.name, slug: await freeSlug(p.name), sku: p.sku, shortDescription: p.short, description: p.description,
+          price: p.price, stock: p.stock, condition: p.condition ?? "NEW", categoryId, brandId: await brandId(p.brand),
+          processor: p.processor ?? null, ramGb: p.ramGb ?? null, storageGb: p.storageGb ?? null, screenInches: p.screenInches ?? null,
+          gpu: p.gpu ?? null, os: p.os ?? null, color: p.color ?? null, specs: JSON.stringify(p.specs ?? {}), warrantyMonths: p.warrantyMonths ?? 12,
+          isFeatured: !!p.featured, isBestSeller: !!p.bestSeller, isNewArrival: !!p.newArrival,
+        },
+      });
+      await db.productImage.createMany({ data: p.images.map((img, n) => ({ productId: row.id, url: `/products/${img}.svg`, alt: p.name, sortOrder: n })) });
+      prod = { ...row, images: [] };
+      created++;
+    } else if (prod && m && fullRun) {
+      await db.product.update({
+        where: { id: prod.id },
+        data: {
+          name: p.name, slug: prod.name === p.name ? prod.slug : await freeSlug(p.name, prod.id), shortDescription: p.short, description: p.description,
+          price: p.price, compareAtPrice: null, processor: p.processor ?? null, ramGb: p.ramGb ?? null, storageGb: p.storageGb ?? null,
+          screenInches: p.screenInches ?? null, gpu: p.gpu ?? null, os: p.os ?? null, color: p.color ?? null, specs: JSON.stringify(p.specs ?? {}),
+        },
+      });
+      updated++;
+    }
+    if (!prod) continue;
 
+    if (m && fullRun) {
+      const pricing = { marketPrice: m.market, floorPrice: floorPrice(m.market), isEstimate: !!m.est, source: m.source, checkedAt: new Date() };
+      await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
+    }
     const photo = photos[p.sku];
     if (photo) {
       await db.productImage.deleteMany({ where: { productId: prod.id } });
       await db.productImage.create({ data: { productId: prod.id, url: photo, alt: p.name, sortOrder: 0 } });
-      withPhoto.push(p.name);
     } else noPhoto.push(p.name);
-    updated++;
   }
 
-  if (!withPhoto.length) {
-    // Photo sites could not be reached from this server: prices are applied, try photos again next deploy.
-    console.log(`Prices applied for ${updated} products, but no product photo could be loaded. Will retry on the next deploy.`);
-    return;
-  }
-  await db.setting.upsert({ where: { key: "catalogVersion" }, create: { key: "catalogVersion", value: CATALOG_VERSION }, update: { value: CATALOG_VERSION } });
-  console.log(`Updated ${updated} products. Real photos: ${withPhoto.length}. Still using drawings: ${noPhoto.length}.`);
-  if (noPhoto.length) console.log(`No photo found for: ${noPhoto.join("; ")}`);
+  const found = todo.length - noPhoto.length;
+  if (fullRun && found > 0)
+    await db.setting.upsert({ where: { key: "catalogVersion" }, create: { key: "catalogVersion", value: CATALOG_VERSION }, update: { value: CATALOG_VERSION } });
+  console.log(`Created ${created}, updated ${updated}. Real photos found: ${found}. Still drawings: ${noPhoto.length}.`);
+  if (noPhoto.length) console.log(`No photo yet for: ${noPhoto.join("; ")}`);
+  if (fullRun && !found) console.log("No photo site could be reached from this server; prices were applied and photos will be tried again next deploy.");
 }
 
 main()
-  .catch((e) => {
-    // A failed catalogue update must never stop the website from deploying.
-    console.error("Catalogue update skipped:", e);
-  })
+  .catch((e) => console.error("Catalogue update skipped:", e)) // never block the website from deploying
   .finally(() => db.$disconnect());

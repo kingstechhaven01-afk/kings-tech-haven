@@ -6,6 +6,7 @@ import { getSettings } from "@/lib/settings";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Gallery } from "@/components/product/Gallery";
 import { BuyBox } from "@/components/product/BuyBox";
+import { OrderOnWhatsApp } from "@/components/product/OrderOnWhatsApp";
 import { Price } from "@/components/ui/Price";
 import { Stars } from "@/components/ui/Stars";
 import { ReviewForm } from "@/components/product/ReviewForm";
@@ -54,7 +55,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     "@type": "Product",
     name: p.name,
     sku: p.sku,
-    image: p.images.map((i) => `${SITE.url}${i.url}`),
+    image: p.images.map((i) => (i.url.startsWith("http") ? i.url : `${SITE.url}${i.url}`)),
     description: p.shortDescription,
     brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
     offers: { "@type": "Offer", priceCurrency: "NGN", price: p.price, availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: `${SITE.url}/product/${p.slug}`, itemCondition: p.condition === "NEW" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" },
@@ -92,6 +93,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </ul>
 
           <BuyBox p={{ id: p.id, slug: p.slug, name: p.name, price: p.price, stock: p.stock, image: p.images[0]?.url ?? null }} />
+          <OrderOnWhatsApp whatsapp={s.whatsapp} name={p.name} price={p.price} slug={p.slug} className="mt-3" />
 
           <div className="mt-6 divide-y divide-line rounded-[24px] border border-line">
             <div className="flex gap-3 p-4"><Truck size={20} className="shrink-0 text-blue" /><div className="text-sm"><p className="font-semibold text-navy">Delivery</p><p className="text-muted">{zones.map((z) => `${z.name}: ${z.etaText}`).join(" · ")}. Fee depends on your location and shows at checkout.</p></div></div>

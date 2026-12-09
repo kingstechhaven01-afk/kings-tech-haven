@@ -3,6 +3,7 @@ import { db } from "../db";
 import { ApiError } from "../api";
 import { quote, type QuoteInput } from "./pricing";
 import { sendOrderEmail } from "../mailer";
+import { notifyOwnerOfOrder } from "../notify";
 import { getSettings } from "../settings";
 
 export function newOrderNumber() {
@@ -108,6 +109,8 @@ export async function createOrder(input: CheckoutInput) {
   if (order.paymentMethod === "BANK_TRANSFER" || order.paymentMethod === "PAY_ON_DELIVERY") {
     sendOrderEmail(order.id, "placed").catch((e) => console.error("[mail]", e));
   }
+  // Tell the owner straight away, for every payment method (online payments get a second "PAID" alert).
+  notifyOwnerOfOrder(order.id, "placed").catch((e) => console.error("[order-alert]", e));
   return order;
 }
 
@@ -137,6 +140,7 @@ export async function markOrderPaid(orderId: string, amountPaid: number, provide
     },
   });
   sendOrderEmail(orderId, "paid").catch((e) => console.error("[mail]", e));
+  notifyOwnerOfOrder(orderId, "paid").catch((e) => console.error("[order-alert]", e));
   return updated;
 }
 

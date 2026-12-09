@@ -6,6 +6,7 @@
  */
 import { BULK_NOTE, listPrice } from "./pricing-rules";
 import { MARKET } from "./market-prices";
+import { MORE_PRODUCTS } from "./more-products";
 
 export type SeedProduct = {
   name: string;
@@ -423,7 +424,7 @@ const BASE_PRODUCTS: SeedProduct[] = [
 
 const BULK_CATEGORIES = new Set(["laptops", "smartphones", "tablets", "gaming"]);
 
-export const SAMPLE_PRODUCTS: SeedProduct[] = BASE_PRODUCTS.map((p) => {
+export const SAMPLE_PRODUCTS: SeedProduct[] = [...BASE_PRODUCTS, ...MORE_PRODUCTS].map((p) => {
   const m = MARKET[p.sku];
   if (!m) return p;
   return {
