@@ -12,7 +12,7 @@ import { getCategories } from "@/lib/services/catalog";
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const [s, categories] = await Promise.all([getSettings(), getCategories()]);
   return (
-    <>
+    <div className="kth-store">
       <Interactions />
       <Header tagline={s.tagline} announcement={s.announcement} phone={s.phone} whatsapp={s.whatsapp} categories={categories.map((c) => ({ name: c.name, slug: c.slug, children: c.children.map((k) => ({ name: k.name, slug: k.slug })) }))} />
       <main id="main" className="min-h-[60vh]">{children}</main>
@@ -22,6 +22,6 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <WhatsAppButton number={s.whatsapp} />
       <AssistantWidget />
       <MobileTabBar />
-    </>
+    </div>
   );
 }

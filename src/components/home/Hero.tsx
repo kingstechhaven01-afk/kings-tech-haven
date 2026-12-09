@@ -27,7 +27,7 @@ export function Hero({ featured, productCount, tagline }: { featured: P[]; produ
   const [l1, l2] = tagline.includes(".") ? tagline.split(".").filter(Boolean).map((s) => s.trim() + ".") : ["Big Tech.", "Big Possibilities."];
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy-900 text-white sm:mx-4 sm:mt-4 sm:rounded-[36px] lg:mx-6" data-parallax>
+    <section className="kth-keep relative isolate overflow-hidden bg-navy-900 text-white sm:mx-4 sm:mt-4 sm:rounded-[36px] lg:mx-6" data-parallax>
       <div className="kth-aurora opacity-70" />
       <div className="kth-grid-lines" />
       <div className="kth-noise" />

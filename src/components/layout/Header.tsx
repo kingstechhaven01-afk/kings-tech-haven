@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { ChevronDown, GitCompareArrows, Heart, Menu, MessageCircle, Phone, Search, ShoppingBag, Truck, User, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { SearchBox } from "./SearchBox";
+import { ThemeToggle } from "./ThemeToggle";
 import { useStore } from "../store/StoreProvider";
 
 export type NavCategory = { name: string; slug: string; children: { name: string; slug: string }[] };
@@ -36,7 +37,7 @@ export function Header({ tagline, announcement, phone, whatsapp, categories }: {
     <>
       <a href="#main" className="sr-only z-[80] rounded bg-blue px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to content</a>
       {/* Top bar */}
-      <div className="bg-navy text-white">
+      <div className="kth-keep bg-navy text-white">
         <div className="container-x flex h-9 items-center justify-between gap-4 text-[11.5px]">
           <p className="flex min-w-0 items-center gap-2 truncate text-white/85"><Truck size={14} className="shrink-0 text-sky-300" /><span className="truncate">{announcement}</span></p>
           <div className="hidden shrink-0 items-center gap-5 md:flex">
@@ -55,6 +56,7 @@ export function Header({ tagline, announcement, phone, whatsapp, categories }: {
             <Suspense><SearchBox /></Suspense>
           </div>
           <nav className="ml-auto flex items-center gap-0.5 sm:gap-1" aria-label="Account and cart">
+            <ThemeToggle />
             <button onClick={() => setMobileSearch((v) => !v)} className="grid size-10 place-items-center rounded-full text-navy hover:bg-cloud lg:hidden" aria-label="Search"><Search size={20} /></button>
             <Link href="/compare" className="relative hidden size-10 place-items-center rounded-full text-navy hover:bg-cloud sm:grid" aria-label="Compare products"><GitCompareArrows size={20} /><Badge n={compare.length} /></Link>
             <Link href="/wishlist" className="relative hidden size-10 place-items-center rounded-full text-navy hover:bg-cloud sm:grid" aria-label="Wishlist"><Heart size={20} /><Badge n={wishlist.length} /></Link>

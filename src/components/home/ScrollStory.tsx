@@ -43,7 +43,7 @@ export function ScrollStory() {
           <h2 className="h-display text-4xl sm:text-6xl" data-reveal>Every device,<br /><span className="bg-gradient-to-r from-blue to-violet bg-clip-text text-transparent">done properly.</span></h2>
           <p className="mt-4 max-w-md text-muted" data-reveal>Buying tech in Nigeria shouldn&apos;t be a gamble. Here&apos;s what happens before anything leaves our store.</p>
 
-          <div className="relative mt-8 hidden aspect-[4/3] max-w-lg overflow-hidden rounded-[32px] bg-navy-900 lg:block">
+          <div className="kth-keep relative mt-8 hidden aspect-[4/3] max-w-lg overflow-hidden rounded-[32px] bg-navy-900 lg:block">
             <div className="kth-aurora opacity-60" />
             <div className="kth-grid-lines" />
             <div key={active} className="absolute inset-0 grid place-items-center">

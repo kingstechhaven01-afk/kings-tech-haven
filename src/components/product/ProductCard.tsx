@@ -48,7 +48,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
         </button>
       </div>
 
-      <Link href={`/product/${p.slug}`} className="m-1.5 block overflow-hidden rounded-[19px] bg-gradient-to-b from-ice to-[#eef0fb]" tabIndex={-1} aria-hidden>
+      <Link href={`/product/${p.slug}`} className="kth-keep m-1.5 block overflow-hidden rounded-[19px] bg-gradient-to-b from-ice to-[#eef0fb]" tabIndex={-1} aria-hidden>
         <div className="relative aspect-square">
           <Image src={img} alt={p.images[0]?.alt ?? p.name} fill sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 20vw" className={`kth-photo object-contain p-5 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.07] ${alt ? "group-hover:opacity-0" : ""}`} priority={priority} />
           {alt && <Image src={alt} alt="" fill sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 20vw" className="kth-photo scale-95 object-contain p-5 opacity-0 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100" />}
@@ -68,7 +68,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
             type="button"
             disabled={out}
             onClick={() => addToCart({ productId: p.id, slug: p.slug, name: p.name, price: p.price, image: img })}
-            className="relative z-10 flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-navy px-3 text-white transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-gradient-to-r hover:from-blue hover:to-violet active:scale-95 disabled:bg-line disabled:text-muted"
+            className="kth-cart-btn relative z-10 flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-navy px-3 text-white transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-gradient-to-r hover:from-blue hover:to-violet active:scale-95 disabled:bg-line disabled:text-muted"
             aria-label={out ? "Out of stock" : `Add ${p.name} to cart`}
             title={out ? "Out of stock" : "Add to cart"}
           >

@@ -188,3 +188,46 @@ html[data-scrolled] .kth-header { box-shadow: 0 10px 30px -18px rgb(0 8 79 / .35
   .kth-marquee > div, .kth-aurora, .kth-float { animation: none !important; }
   [data-tilt], [data-magnetic] { transform: none !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Night mode (store only). html.dark is set by the header switch / phone setting.
+   We re-map the colour tokens inside .kth-store, so every existing class
+   (bg-white, text-navy, border-line…) turns dark automatically.
+   Sections that are dark showrooms already, and the lit "display cases" behind
+   product photos, keep their day colours (.kth-keep and coloured buttons/badges).
+   ══════════════════════════════════════════════════════════════════════════ */
+html.dark:has(.kth-store) { color-scheme: dark; }
+html.dark:has(.kth-store) body { background-color: #060a24; color: #d7dbf5; }
+html.dark .kth-store {
+  --color-white: #0d1336;
+  --color-navy: #eef0ff;
+  --color-navy-800: #c9cfff;
+  --color-ink: #d7dbf5;
+  --color-muted: #9198c6;
+  --color-line: #222a5e;
+  --color-cloud: #141b47;
+  --color-blue-50: #18205e;
+  --color-violet-50: #221556;
+  --color-blue: #4d63ff;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / .3), 0 10px 30px -14px rgb(0 0 0 / .6);
+}
+html.dark .kth-store :is(.kth-keep, .btn-primary, [class*="bg-blue"]:not([class*="bg-blue-50"]), [class*="bg-violet"]:not([class*="bg-violet-50"]), [class*="from-blue"], [class*="from-violet"], [class*="from-navy"], [class*="from-orange"]) {
+  --color-white: #ffffff;
+  --color-navy: #00084f;
+  --color-navy-800: #0a1366;
+  --color-ink: #0b1033;
+  --color-muted: #5b6190;
+  --color-line: #e6e9f5;
+  --color-cloud: #f5f7fd;
+  --color-blue-50: #eef1ff;
+  --color-violet-50: #f4edff;
+  --color-blue: #152cff;
+  --shadow-card: 0 1px 2px rgb(0 8 79 / 0.04), 0 8px 24px -12px rgb(0 8 79 / 0.12);
+}
+html.dark .kth-store .glass-light:not(.kth-keep *) { background: rgb(13 19 54 / .78); border-color: rgb(255 255 255 / .08); }
+html.dark .kth-store .glass-light:not(.kth-keep *) .text-navy { color: #eef0ff; }
+html.dark .kth-store .kth-grid-lines { opacity: .7; }
+html.dark .kth-store ::selection { color: #fff; }
+/* Smooth switch between day and night */
+html.kth-theme-anim .kth-store, html.kth-theme-anim .kth-store * { transition: background-color .5s ease, border-color .5s ease, color .5s ease !important; }
+html.dark .kth-store .kth-cart-btn:not(:disabled) { background-image: linear-gradient(90deg, #152cff, #7200ff); }

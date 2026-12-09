@@ -13,7 +13,7 @@ const COLS = [
 
 export function Footer({ s }: { s: StoreSettings }) {
   return (
-    <footer className="mt-16 bg-navy text-white">
+    <footer className="kth-keep mt-16 bg-navy text-white">
       <div className="border-b border-white/10">
         <div className="container-x grid gap-6 py-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center">
           <div>

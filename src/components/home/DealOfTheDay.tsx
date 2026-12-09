@@ -21,7 +21,7 @@ export function DealOfTheDay({ deals, fallback = [] }: { deals: P[]; fallback?: 
 
   return (
     <section className="container-x py-10 sm:py-14">
-      <div data-reveal="clip" className="relative isolate grid overflow-hidden rounded-[32px] bg-navy-900 text-white lg:grid-cols-2" data-spotlight="dark">
+      <div data-reveal="clip" className="kth-keep relative isolate grid overflow-hidden rounded-[32px] bg-navy-900 text-white lg:grid-cols-2" data-spotlight="dark">
         <div className="kth-aurora opacity-50" />
         <div className="kth-grid-lines" />
         <div className="relative z-10 p-7 sm:p-12">

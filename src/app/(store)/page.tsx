@@ -69,7 +69,7 @@ export default async function HomePage() {
 
       {/* Promo banners */}
       <section className="container-x grid gap-4 py-8 md:grid-cols-2">
-        <Link href="/category/gaming" data-reveal="left" data-spotlight="dark" className="group relative isolate flex min-h-[300px] overflow-hidden rounded-[32px] bg-navy p-8 text-white sm:p-10">
+        <Link href="/category/gaming" data-reveal="left" data-spotlight="dark" className="kth-keep group relative isolate flex min-h-[300px] overflow-hidden rounded-[32px] bg-navy p-8 text-white sm:p-10">
           <div className="kth-aurora opacity-40" />
           <div className="relative z-10 max-w-[55%]">
             <p className="font-display text-[11px] font-bold tracking-[0.2em] text-[#6ee0ff] uppercase">Built in Benin City</p>
@@ -111,7 +111,7 @@ export default async function HomePage() {
 
       {/* Closing call to action */}
       <section className="container-x pb-14">
-        <div data-reveal="clip" className="relative isolate overflow-hidden rounded-[36px] bg-navy-900 px-6 py-16 text-center text-white sm:px-12 sm:py-24">
+        <div data-reveal="clip" className="kth-keep relative isolate overflow-hidden rounded-[36px] bg-navy-900 px-6 py-16 text-center text-white sm:px-12 sm:py-24">
           <div className="kth-aurora opacity-60" />
           <div className="kth-grid-lines" />
           <p className="eyebrow text-[#6ee0ff]">Visit the Haven</p>

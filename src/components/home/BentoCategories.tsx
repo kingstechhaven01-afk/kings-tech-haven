@@ -37,7 +37,7 @@ export function BentoCategories({ categories }: { categories: Cat[] }) {
               data-reveal="zoom"
               data-spotlight
               style={{ "--i": i } as React.CSSProperties}
-              className={`kth-glow-border group relative overflow-hidden rounded-[28px] border border-line bg-gradient-to-br ${TONES[i % TONES.length]} p-5 transition-shadow duration-500 hover:shadow-[var(--shadow-glow)] sm:p-6 ${big ? "col-span-2 row-span-2" : ""} ${wide ? "col-span-2 lg:col-span-4" : ""}`}
+              className={`kth-keep kth-glow-border group relative overflow-hidden rounded-[28px] border border-line bg-gradient-to-br ${TONES[i % TONES.length]} p-5 transition-shadow duration-500 hover:shadow-[var(--shadow-glow)] sm:p-6 ${big ? "col-span-2 row-span-2" : ""} ${wide ? "col-span-2 lg:col-span-4" : ""}`}
             >
               <div className="relative z-10">
                 <h3 className={`font-display font-extrabold tracking-tight text-navy ${big ? "text-3xl sm:text-4xl" : "text-lg sm:text-xl"}`}>{c.name}</h3>

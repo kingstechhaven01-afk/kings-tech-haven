@@ -11,6 +11,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { StoreProvider } from "@/components/store/StoreProvider";
 import { Toaster } from "@/components/store/Toaster";
+import { THEME_SCRIPT } from "@/components/layout/ThemeToggle";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
@@ -31,7 +32,8 @@ export const viewport: Viewport = { themeColor: "#00084F", width: "device-width"
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   return (
-    <html lang="en-NG">
+    <html lang="en-NG" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
         <StoreProvider initialUser={user ? { id: user.id, email: user.email, firstName: user.firstName, lastName: user.lastName, role: user.role } : null}>
           {children}
