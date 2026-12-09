@@ -24,6 +24,7 @@ export const DEFAULT_SETTINGS = {
   facebook: "",
   tiktok: "",
   x: "",
+  youtube: "",
 };
 
 export type StoreSettings = typeof DEFAULT_SETTINGS;

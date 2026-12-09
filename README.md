@@ -123,3 +123,26 @@ docs/                         architecture, API reference for the mobile app, go
 ```
 
 See `docs/ARCHITECTURE.md` for how to extend the platform (mobile apps, push notifications, loyalty, live chat, delivery tracking).
+
+
+## King AI shopping assistant
+
+A chat bubble on every store page (and a banner on the home page) answers shoppers' questions using the
+live catalogue: budgets ("phone under 300k"), brands, comparisons, delivery fee for their city, payment and warranty.
+- **Basic mode** (no setup): rule-based answers with product cards. Always works, costs nothing.
+- **Smart mode**: add `GEMINI_API_KEY` (free from Google AI Studio) on Render → Environment. Natural answers,
+  comparisons and advice; it only recommends products that are really in stock. If Google is busy it falls back to basic mode.
+- API for the future app: `POST /api/v1/assistant` with `{ "messages": [{ "role": "user", "content": "..." }] }`.
+- Rate-limited per visitor (12 messages a minute, 150 a day). Note: on Google's free plan, chats may be used by Google to improve its products.
+
+## Real product photos
+
+1. Create a free account at cloudinary.com → Dashboard shows **Cloud name, API Key, API Secret**.
+2. Add them on Render → Environment as `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (without them, photos are lost when the free server restarts; the admin shows a warning).
+3. Admin → Products → edit a product → Upload. Phone photos are resized automatically.
+
+Photo tips: daylight near a window, plain white/light background (a sheet of white cardboard works), phone held steady,
+fill the frame, 3–5 angles (front, back, side, ports, box), wipe fingerprints off first, same background for every product.
+
+## Social media links
+Admin → Settings → Social links. Paste the full link or just the @username. Icons appear in the footer and on the Contact page.

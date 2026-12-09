@@ -11,7 +11,7 @@ const GROUPS: { title: string; fields: [keyof StoreSettings, string, string?][] 
   { title: "Contact", fields: [["phone", "Phone"], ["whatsapp", "WhatsApp number (international, no +)", "e.g. 2348073066957"], ["email", "Email"], ["address", "Store address"], ["openingHours", "Opening hours"]] },
   { title: "Bank transfer details", fields: [["bankName", "Bank name"], ["bankAccountName", "Account name"], ["bankAccountNumber", "Account number"]] },
   { title: "Payment rules", fields: [["payOnDeliveryStates", "States allowed to pay on delivery", "comma-separated, e.g. Edo"]] },
-  { title: "Social links", fields: [["instagram", "Instagram URL"], ["facebook", "Facebook URL"], ["tiktok", "TikTok URL"], ["x", "X (Twitter) URL"]] },
+  { title: "Social links (paste the link or just the @username)", fields: [["instagram", "Instagram"], ["tiktok", "TikTok"], ["facebook", "Facebook"], ["x", "X (Twitter)"], ["youtube", "YouTube"]] },
 ];
 
 export function SettingsForm({ initial, canEdit }: { initial: StoreSettings; canEdit: boolean }) {

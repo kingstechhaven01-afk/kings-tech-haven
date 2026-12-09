@@ -4,6 +4,7 @@ import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { CartDrawer } from "@/components/store/CartDrawer";
 import { CompareBar } from "@/components/store/CompareBar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 import { getSettings } from "@/lib/settings";
 import { getCategories } from "@/lib/services/catalog";
 
@@ -17,6 +18,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <CartDrawer />
       <CompareBar />
       <WhatsAppButton number={s.whatsapp} />
+      <AssistantWidget />
       <MobileTabBar />
     </>
   );

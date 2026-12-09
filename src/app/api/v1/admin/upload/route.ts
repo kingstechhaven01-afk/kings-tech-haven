@@ -13,5 +13,7 @@ export const POST = route(async (req) => {
       throw new ApiError(400, (e as Error).message);
     }
   }
-  return ok({ urls }, 201);
+  // persistent=false warns the admin that photos live on the server disk (lost on free hosts after restarts).
+  const persistent = !!(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
+  return ok({ urls, persistent }, 201);
 }, { auth: "staff" });

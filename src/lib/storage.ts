@@ -8,7 +8,7 @@ const ALLOWED = new Map([
   ["image/webp", "webp"],
   ["image/avif", "avif"],
 ]);
-export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 /**
  * Saves an uploaded product image and returns its public URL.
@@ -18,7 +18,7 @@ export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 export async function saveImage(file: File): Promise<string> {
   const ext = ALLOWED.get(file.type);
   if (!ext) throw new Error("Only JPG, PNG, WebP or AVIF images are allowed.");
-  if (file.size > MAX_UPLOAD_BYTES) throw new Error("Image is larger than 5MB.");
+  if (file.size > MAX_UPLOAD_BYTES) throw new Error("Image is larger than 10MB.");
   const bytes = Buffer.from(await file.arrayBuffer());
 
   const { CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: key, CLOUDINARY_API_SECRET: secret } = process.env;

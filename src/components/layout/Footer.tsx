@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
+import { SocialLinks } from "./SocialLinks";
 import type { StoreSettings } from "@/lib/site";
 
 const COLS = [
@@ -32,6 +33,7 @@ export function Footer({ s }: { s: StoreSettings }) {
             <li><a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener" className="flex gap-2.5 hover:text-white"><MessageCircle size={16} className="shrink-0 text-sky-300" />WhatsApp us</a></li>
             <li><a href={`mailto:${s.email}`} className="flex gap-2.5 break-all hover:text-white"><Mail size={16} className="shrink-0 text-sky-300" />{s.email}</a></li>
           </ul>
+          <div className="mt-5"><SocialLinks s={s} /></div>
         </div>
         {COLS.map((c) => (
           <div key={c.title}>

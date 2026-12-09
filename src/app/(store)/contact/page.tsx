@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getSettings } from "@/lib/settings";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = { title: "Contact us", description: "Call, WhatsApp, email or visit King's Tech Haven on Mission Road, Benin City." };
@@ -25,6 +26,9 @@ export default async function ContactPage() {
               return href ? <a key={t} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="card p-5 transition hover:border-blue/30">{body}</a> : <div key={t} className="card p-5">{body}</div>;
             })}
           </div>
+          {[s.instagram, s.tiktok, s.facebook, s.x, s.youtube].some(Boolean) && (
+            <div className="card p-5"><p className="mb-3 text-xs text-muted">Follow us for deals, unboxings and tech tips</p><SocialLinks s={s} tone="light" /></div>
+          )}
           <div className="card overflow-hidden">
             <div className="flex gap-3 p-5"><MapPin className="shrink-0 text-blue" size={20} /><div><p className="text-xs text-muted">Visit our store</p><p className="font-semibold text-navy">{s.address}</p></div></div>
             <iframe title="Map to King's Tech Haven" className="h-64 w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent("Mission Road, Benin City, Edo State, Nigeria")}&output=embed`} />

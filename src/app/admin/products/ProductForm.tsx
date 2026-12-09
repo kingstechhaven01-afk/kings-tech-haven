@@ -36,11 +36,13 @@ export function ProductForm({ initial, categories, brands }: { initial: ProductF
     setUploading(true);
     try {
       const fd = new FormData();
-      for (const f of Array.from(files)) fd.append("files", f);
+      for (const f of Array.from(files)) fd.append("files", await shrinkPhoto(f));
       const res = await fetch("/api/v1/admin/upload", { method: "POST", body: fd });
       const j = await res.json();
       if (!j.ok) throw new Error(j.error?.message ?? "Upload failed");
       setV((x) => ({ ...x, images: [...x.images, ...j.data.urls.map((url: string) => ({ url, alt: x.name }))] }));
+      if (j.data.persistent === false)
+        toast({ title: "Photos saved on this server only", body: "Add your free Cloudinary keys on Render so photos are kept after restarts (see the README).", tone: "info" });
     } catch (e) {
       toast({ title: "Upload failed", body: (e as Error).message, tone: "error" });
     } finally {
@@ -110,7 +112,7 @@ export function ProductForm({ initial, categories, brands }: { initial: ProductF
                 <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden onChange={(e) => upload(e.target.files)} />
               </li>
             </ul>
-            <p className="mt-3 text-xs text-muted">JPG, PNG or WebP up to 5MB. Square photos on a white/light background look best. The first image is the main one.</p>
+            <p className="mt-3 text-xs text-muted">Take photos straight from your phone: big photos are resized automatically. Square photos on a white/light background, in daylight, look best. The first image is the main one; add 3–5 angles (front, back, side, box).</p>
           </div>
         </Panel>
 
@@ -176,4 +178,24 @@ export function ProductForm({ initial, categories, brands }: { initial: ProductF
       </div>
     </form>
   );
+}
+
+/** Phone photos are often 5–12MB: resize to max 1600px and save as JPEG (~300KB) before uploading. */
+async function shrinkPhoto(file: File): Promise<File> {
+  if (!file.type.startsWith("image/") || file.size < 900_000) return file;
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.86));
+    return blob ? new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+  } catch {
+    return file; // browser can't read this format; let the server decide
+  }
 }

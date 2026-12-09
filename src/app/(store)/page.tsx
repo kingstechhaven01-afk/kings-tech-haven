@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, CreditCard, Headphones, MapPin, RotateCcw, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { ProductRail } from "@/components/product/ProductRail";
+import { AskAiBanner } from "@/components/assistant/AskAiBanner";
 import { getHomeData } from "@/lib/services/catalog";
 import { getSettings } from "@/lib/settings";
 import { Stars } from "@/components/ui/Stars";
@@ -75,6 +76,8 @@ export default async function HomePage() {
           ))}
         </ul>
       </div>
+
+      <AskAiBanner />
 
       {/* Popular categories */}
       <section className="container-x py-10">
