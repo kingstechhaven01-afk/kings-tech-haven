@@ -17,16 +17,17 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
   const off = discountPercent(p.price, p.compareAtPrice);
   const spec = [p.processor, p.ramGb && `${p.ramGb}GB RAM`, formatStorage(p.storageGb)].filter(Boolean).join(" · ");
   const out = p.stock <= 0;
+  const alt = p.images[1]?.url;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition duration-300 hover:-translate-y-0.5 hover:border-blue/20 hover:shadow-[var(--shadow-glow)]">
-      <div className="absolute top-3 left-3 z-10 flex flex-col gap-1">
-        {p.isBestSeller && <span className="rounded-md bg-blue px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">Best seller</span>}
+    <article data-tilt="6" data-spotlight className="kth-glow-border group relative flex h-full flex-col rounded-[24px] border border-line bg-white hover:border-transparent hover:shadow-[0_30px_60px_-28px_rgb(21_44_255/.45)]">
+      <div className="absolute top-4 left-4 z-10 flex flex-col gap-1">
+        {p.isBestSeller && <span className="rounded-md bg-gradient-to-r from-blue to-violet px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">Best seller</span>}
         {off > 0 && <span className="rounded-md bg-violet px-2 py-0.5 text-[10px] font-bold text-white">−{off}%</span>}
         {p.isNewArrival && !p.isBestSeller && <span className="rounded-md bg-navy px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">New</span>}
         {p.condition !== "NEW" && <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">{CONDITION_LABEL[p.condition]}</span>}
       </div>
-      <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
+      <div className="absolute top-4 right-4 z-10 flex flex-col gap-1.5">
         <button
           type="button"
           onClick={() => toggleWishlist(p.id, p.name)}
@@ -47,13 +48,14 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
         </button>
       </div>
 
-      <Link href={`/product/${p.slug}`} className="block bg-cloud/70" tabIndex={-1} aria-hidden>
+      <Link href={`/product/${p.slug}`} className="m-1.5 block overflow-hidden rounded-[19px] bg-gradient-to-b from-ice to-[#eef0fb]" tabIndex={-1} aria-hidden>
         <div className="relative aspect-square">
-          <Image src={img} alt={p.images[0]?.alt ?? p.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw" className="object-contain p-5 transition duration-500 group-hover:scale-[1.04]" priority={priority} />
+          <Image src={img} alt={p.images[0]?.alt ?? p.name} fill sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 20vw" className={`kth-photo object-contain p-5 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.07] ${alt ? "group-hover:opacity-0" : ""}`} priority={priority} />
+          {alt && <Image src={alt} alt="" fill sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 20vw" className="kth-photo scale-95 object-contain p-5 opacity-0 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100" />}
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-3.5 sm:p-4">
+      <div className="flex flex-1 flex-col gap-1.5 px-3.5 pt-2 pb-3.5 sm:px-4 sm:pb-4">
         <p className="text-[11px] font-semibold tracking-wide text-muted uppercase">{p.brand?.name ?? p.category.name}</p>
         <h3 className="line-clamp-2 min-h-[2.6em] font-sans text-[13.5px] leading-snug font-semibold text-ink">
           <Link href={`/product/${p.slug}`} className="after:absolute after:inset-0 after:content-[''] hover:text-blue focus:outline-none">{p.name}</Link>
@@ -66,11 +68,12 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
             type="button"
             disabled={out}
             onClick={() => addToCart({ productId: p.id, slug: p.slug, name: p.name, price: p.price, image: img })}
-            className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-navy text-white transition hover:bg-blue disabled:bg-line disabled:text-muted"
+            className="relative z-10 flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-navy px-3 text-white transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-gradient-to-r hover:from-blue hover:to-violet active:scale-95 disabled:bg-line disabled:text-muted"
             aria-label={out ? "Out of stock" : `Add ${p.name} to cart`}
             title={out ? "Out of stock" : "Add to cart"}
           >
-            <ShoppingBag size={16} />
+            <ShoppingBag size={16} className="shrink-0" />
+            <span className="hidden max-w-0 overflow-hidden text-xs font-semibold whitespace-nowrap transition-all duration-500 ease-[var(--ease-out-expo)] lg:inline lg:group-hover:max-w-[40px]">Add</span>
           </button>
         </div>
         {out ? <p className="text-[11px] font-semibold text-danger">Out of stock</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
@@ -82,7 +85,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
 export function ProductGrid({ products, cols = "default" }: { products: P[]; cols?: "default" | "wide" }) {
   return (
     <div className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 ${cols === "wide" ? "lg:grid-cols-4 xl:grid-cols-5" : "lg:grid-cols-3 xl:grid-cols-4"}`}>
-      {products.map((p, i) => <ProductCard key={p.id} p={p} priority={i < 4} />)}
+      {products.map((p, i) => <div key={p.id} data-reveal style={{ "--i": i % 4 } as React.CSSProperties}><ProductCard p={p} priority={i < 4} /></div>)}
     </div>
   );
 }

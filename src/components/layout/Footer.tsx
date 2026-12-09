@@ -17,7 +17,7 @@ export function Footer({ s }: { s: StoreSettings }) {
       <div className="border-b border-white/10">
         <div className="container-x grid gap-6 py-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center">
           <div>
-            <h2 className="font-display text-xl font-extrabold text-white uppercase">Get deals before anyone else</h2>
+            <h2 className="h-display text-2xl text-white sm:text-3xl">Get deals before anyone else.</h2>
             <p className="mt-1 text-sm text-white/70">New arrivals, price drops and exclusive promo codes. No spam.</p>
           </div>
           <NewsletterForm />
@@ -37,7 +37,7 @@ export function Footer({ s }: { s: StoreSettings }) {
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
-            <h3 className="font-display text-xs font-bold tracking-[0.14em] text-white uppercase">{c.title}</h3>
+            <h3 className="font-display text-xs font-bold tracking-[0.25em] text-white/60 uppercase">{c.title}</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {c.links.map(([l, h]) => <li key={h}><Link href={h} className="text-white/70 transition hover:text-white">{l}</Link></li>)}
             </ul>

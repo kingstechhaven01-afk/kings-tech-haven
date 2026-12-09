@@ -1,41 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CreditCard, Headphones, MapPin, RotateCcw, ShieldCheck, Truck, Wrench } from "lucide-react";
-import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { ArrowUpRight, BadgeCheck, CreditCard, MapPin, MessageCircle, RotateCcw, ShieldCheck, Truck, Wrench } from "lucide-react";
+import { Hero } from "@/components/home/Hero";
+import { BentoCategories } from "@/components/home/BentoCategories";
+import { DealOfTheDay } from "@/components/home/DealOfTheDay";
+import { ScrollStory } from "@/components/home/ScrollStory";
+import { Testimonials } from "@/components/home/Testimonials";
+import { Marquee } from "@/components/motion/Marquee";
 import { ProductRail } from "@/components/product/ProductRail";
 import { AskAiBanner } from "@/components/assistant/AskAiBanner";
 import { getHomeData } from "@/lib/services/catalog";
 import { getSettings } from "@/lib/settings";
-import { Stars } from "@/components/ui/Stars";
+import { db } from "@/lib/db";
 import { SITE } from "@/lib/site";
 
 export const revalidate = 300;
 
 const TRUST = [
-  { icon: BadgeCheck, title: "100% genuine products", body: "Sourced from trusted suppliers" },
-  { icon: ShieldCheck, title: "Real warranty", body: "Up to 12 months on every device" },
-  { icon: Truck, title: "Nationwide delivery", body: "Same-day in Benin City" },
-  { icon: CreditCard, title: "Secure checkout", body: "Paystack, Flutterwave & transfer" },
-];
-
-const QUICK = [
-  { slug: "smartphones", label: "Mobiles", img: "/products/phone-titanium.svg" },
-  { slug: "laptops", label: "Laptops", img: "/products/laptop-silver.svg" },
-  { slug: "audio", label: "Audio", img: "/products/headphones-black.svg" },
-  { slug: "accessories", label: "Accessories", img: "/products/earbuds-white.svg" },
-  { slug: "wearables", label: "Smart watches", img: "/products/watch-black.svg" },
-  { slug: "tablets", label: "Tablets", img: "/products/tablet-silver.svg" },
-  { slug: "gaming", label: "Gaming", img: "/products/controller-white.svg" },
-];
-
-const TESTIMONIALS = [
-  { name: "Osaro E.", city: "Benin City", text: "Bought a UK-used EliteBook. It works like new and they even installed my software. Very honest people." },
-  { name: "Chioma N.", city: "Warri", text: "My iPhone arrived in two days, sealed and genuine. Paid with Paystack with no wahala." },
-  { name: "Tunde A.", city: "Lagos", text: "Their custom gaming PC is a beast. Clean cable management and they explained every part." },
+  { icon: BadgeCheck, t: "100% genuine products" },
+  { icon: ShieldCheck, t: "Up to 12-month warranty" },
+  { icon: Truck, t: "Same-day delivery in Benin City" },
+  { icon: CreditCard, t: "Paystack, Flutterwave & transfer" },
+  { icon: RotateCcw, t: "7-day returns" },
+  { icon: Wrench, t: "Free setup & data transfer" },
+  { icon: MessageCircle, t: "Real humans on WhatsApp" },
 ];
 
 export default async function HomePage() {
-  const [{ bestSellers, newArrivals, deals, categories, brands }, s] = await Promise.all([getHomeData(), getSettings()]);
+  const [{ bestSellers, newArrivals, deals, categories, brands }, s, productCount] = await Promise.all([
+    getHomeData(),
+    getSettings(),
+    db.product.count({ where: { status: "ACTIVE" } }),
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ElectronicsStore",
@@ -47,129 +43,84 @@ export default async function HomePage() {
     address: { "@type": "PostalAddress", streetAddress: "Mission Road, beside Sam Standard Furnitures", addressLocality: "Benin City", addressRegion: "Edo", addressCountry: "NG" },
     slogan: s.tagline,
   };
+  const featured = [...bestSellers.filter((p) => p.images.length), ...newArrivals.filter((p) => p.images.length)];
+  const cats = categories.map((c) => ({ id: c.id, name: c.name, slug: c.slug, image: c.image, count: c._count.products + c.children.reduce((sum, k) => sum + k._count.products, 0) }));
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="container-x pt-4 sm:pt-6">
-        <HeroCarousel />
+      <Hero featured={featured} productCount={productCount} tagline={s.tagline} />
 
-        {/* Trust badges */}
-        <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-          {TRUST.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3 py-3 sm:px-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue"><Icon size={19} /></span>
-              <span className="min-w-0"><span className="block text-[12.5px] leading-tight font-semibold text-navy sm:text-[13px]">{title}</span><span className="hidden text-[11.5px] text-muted sm:block">{body}</span></span>
-            </li>
+      {/* Trust ticker */}
+      <div className="border-b border-line py-5">
+        <Marquee duration={38} gap="3rem">
+          {TRUST.map(({ icon: Icon, t }) => (
+            <span key={t} className="flex shrink-0 items-center gap-2.5 font-display text-[11.5px] font-semibold tracking-[0.22em] whitespace-nowrap text-navy/70 uppercase">
+              <Icon size={15} strokeWidth={1.6} className="text-blue" />{t}
+            </span>
           ))}
-        </ul>
-
-        {/* Quick category strip */}
-        <ul className="scrollbar-none -mx-4 mt-6 flex gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 lg:grid-cols-7">
-          {QUICK.map((q) => (
-            <li key={q.slug} className="shrink-0">
-              <Link href={`/category/${q.slug}`} className="group flex w-[150px] items-center gap-3 rounded-2xl border border-line bg-white p-2.5 transition hover:border-blue/30 hover:shadow-[var(--shadow-card)] sm:w-auto">
-                <span className="relative size-12 shrink-0 rounded-xl bg-cloud"><Image src={q.img} alt="" fill sizes="48px" className="object-contain p-1.5 transition group-hover:scale-110" /></span>
-                <span><span className="block font-display text-[11.5px] font-bold tracking-wide text-navy uppercase">{q.label}</span><span className="text-[11px] text-muted group-hover:text-blue">Shop now</span></span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        </Marquee>
       </div>
 
-      <AskAiBanner />
-
-      {/* Popular categories */}
-      <section className="container-x py-10">
-        <div className="mb-5 flex items-end justify-between">
-          <div><p className="eyebrow mb-1">Find your fit</p><h2 className="h-section">Popular categories</h2></div>
-          <Link href="/shop" className="flex items-center gap-1 text-xs font-bold tracking-wide text-blue uppercase">View all <ArrowRight size={14} /></Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-          {categories.map((c, n) => (
-            <Link key={c.id} href={`/category/${c.slug}`} className={`group relative overflow-hidden rounded-[var(--radius-card)] border border-line bg-gradient-to-b from-cloud to-white p-4 transition hover:border-blue/25 hover:shadow-[var(--shadow-glow)]`}>
-              <div className="relative mx-auto aspect-square w-full max-w-[120px] sm:max-w-[180px]"><Image src={c.image ?? "/products/laptop-silver.svg"} alt="" fill sizes="(max-width: 640px) 45vw, 18vw" className="object-contain transition duration-500 group-hover:scale-105" /></div>
-              <h3 className="mt-2 text-center font-display text-[12.5px] font-extrabold tracking-wide uppercase">{c.name}</h3>
-              <p className="text-center text-[11px] text-muted">{c._count.products + c.children.reduce((sum, k) => sum + k._count.products, 0)} products</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
+      <BentoCategories categories={cats} />
       <ProductRail eyebrow="Customers love these" title="Best sellers" href="/shop?sort=popular" products={bestSellers} />
+      <DealOfTheDay deals={deals} fallback={bestSellers} />
+      <ScrollStory />
 
       {/* Promo banners */}
-      <section className="container-x grid gap-4 py-6 md:grid-cols-2">
-        <Link href="/category/gaming" className="group relative flex min-h-[220px] overflow-hidden rounded-[24px] bg-navy p-7 text-white sm:p-9">
-          <div className="pointer-events-none absolute -right-10 -bottom-16 size-72 rounded-full bg-violet/40 blur-3xl" />
+      <section className="container-x grid gap-4 py-8 md:grid-cols-2">
+        <Link href="/category/gaming" data-reveal="left" data-spotlight="dark" className="group relative isolate flex min-h-[300px] overflow-hidden rounded-[32px] bg-navy p-8 text-white sm:p-10">
+          <div className="kth-aurora opacity-40" />
           <div className="relative z-10 max-w-[55%]">
-            <p className="font-display text-[11px] font-bold tracking-[0.16em] text-sky-300 uppercase">Built in Benin City</p>
-            <h3 className="mt-2 text-2xl leading-tight font-extrabold text-white">Custom gaming PCs</h3>
-            <p className="mt-2 text-sm text-white/70">Assembled, tested and warrantied by our technicians.</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">Explore <ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
+            <p className="font-display text-[11px] font-bold tracking-[0.2em] text-[#6ee0ff] uppercase">Built in Benin City</p>
+            <h3 className="h-display mt-3 text-3xl text-white sm:text-4xl">Custom gaming PCs</h3>
+            <p className="mt-3 text-sm text-white/70">Assembled, tested and warrantied by our technicians.</p>
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold">Explore <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
           </div>
-          <div className="absolute top-1/2 right-2 aspect-square w-[46%] -translate-y-1/2"><Image src="/products/desktop-gaming.svg" alt="" fill sizes="25vw" className="object-contain transition duration-500 group-hover:scale-105" /></div>
+          <div className="absolute top-1/2 right-0 z-10 aspect-square w-[48%] -translate-y-1/2 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-110 group-hover:-rotate-3"><Image src="/products/desktop-gaming.svg" alt="" fill sizes="25vw" className="object-contain" /></div>
         </Link>
-        <Link href="/shop?condition=UK_USED" className="group relative flex min-h-[220px] overflow-hidden rounded-[24px] bg-gradient-to-br from-blue to-violet p-7 text-white sm:p-9">
+        <Link href="/shop?condition=UK_USED" data-reveal="right" data-spotlight="dark" className="group relative isolate flex min-h-[300px] overflow-hidden rounded-[32px] bg-gradient-to-br from-blue to-violet p-8 text-white sm:p-10">
+          <div className="kth-grid-lines" />
           <div className="relative z-10 max-w-[55%]">
-            <p className="font-display text-[11px] font-bold tracking-[0.16em] text-white/80 uppercase">Smart savings</p>
-            <h3 className="mt-2 text-2xl leading-tight font-extrabold text-white">Quality UK-used laptops</h3>
-            <p className="mt-2 text-sm text-white/80">Tested, cleaned and covered by a 6-month warranty.</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">Shop UK-used <ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
+            <p className="font-display text-[11px] font-bold tracking-[0.2em] text-white/80 uppercase">Smart savings</p>
+            <h3 className="h-display mt-3 text-3xl text-white sm:text-4xl">Quality UK-used laptops</h3>
+            <p className="mt-3 text-sm text-white/80">Tested, cleaned and covered by a 6-month warranty.</p>
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold">Shop UK-used <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
           </div>
-          <div className="absolute top-1/2 right-0 aspect-square w-[50%] -translate-y-1/2"><Image src="/products/laptop-silver.svg" alt="" fill sizes="25vw" className="object-contain transition duration-500 group-hover:scale-105" /></div>
+          <div className="absolute top-1/2 -right-4 z-10 aspect-square w-[54%] -translate-y-1/2 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-110 group-hover:rotate-2"><Image src="/products/laptop-silver.svg" alt="" fill sizes="25vw" className="object-contain" /></div>
         </Link>
       </section>
 
       <ProductRail eyebrow="Limited time" title="Hot deals" href="/shop?sale=1" products={deals} />
+      <AskAiBanner />
       <ProductRail eyebrow="Just landed" title="New arrivals" href="/shop?sort=newest" products={newArrivals} />
 
       {/* Brands */}
-      <section className="container-x py-8">
-        <h2 className="h-section mb-5">Shop by brand</h2>
-        <div className="flex flex-wrap gap-2">
-          {brands.map((b) => (
-            <Link key={b.id} href={`/shop?brand=${b.slug}`} className="rounded-full border border-line bg-white px-4 py-2 font-display text-[12.5px] font-bold text-navy transition hover:border-blue hover:text-blue">{b.name}</Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Why us */}
-      <section className="container-x py-10">
-        <div className="brand-glow grid gap-8 rounded-[28px] border border-line bg-cloud/50 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-          <div>
-            <p className="eyebrow">Why King&apos;s Tech Haven</p>
-            <h2 className="mt-2 text-3xl leading-tight font-extrabold uppercase">{s.tagline}</h2>
-            <p className="mt-3 text-muted">We&apos;re a Benin City tech store built on honesty: genuine products, real warranty and people who actually know tech.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/about" className="btn-dark">Our story</Link>
-              <Link href="/contact" className="btn-outline"><MapPin size={15} /> Visit the store</Link>
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[
-              { icon: Wrench, t: "Setup & support", b: "We install your software, transfer your data and show you around your new device." },
-              { icon: RotateCcw, t: "7-day returns", b: "Faulty on arrival? We'll repair, replace or refund. See our policy." },
-              { icon: Headphones, t: "Real humans", b: `Call or WhatsApp ${s.phone}. We reply fast.` },
-              { icon: CreditCard, t: "Flexible payment", b: "Card, bank transfer, USSD, or pay on pickup in Benin City." },
-            ].map(({ icon: Icon, t, b }) => (
-              <div key={t} className="card p-5"><Icon className="text-blue" size={22} /><h3 className="mt-3 text-[15px] font-bold">{t}</h3><p className="mt-1 text-sm text-muted">{b}</p></div>
+      {brands.length > 0 && (
+        <section className="py-12">
+          <p className="eyebrow mb-6 text-center" data-reveal>Official brands we stock</p>
+          <Marquee duration={50} gap="1rem">
+            {brands.map((b) => (
+              <Link key={b.id} href={`/shop?brand=${b.slug}`} className="shrink-0 rounded-full border border-line bg-white px-7 py-3.5 font-display text-lg font-extrabold tracking-tight whitespace-nowrap text-navy/50 transition hover:border-blue hover:text-blue">{b.name}</Link>
             ))}
-          </div>
-        </div>
-      </section>
+          </Marquee>
+        </section>
+      )}
 
-      {/* Testimonials */}
-      <section className="container-x py-8">
-        <h2 className="h-section mb-5">What customers say</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="card p-6">
-              <Stars value={5} size={15} />
-              <blockquote className="mt-3 text-[14.5px] leading-relaxed text-ink">“{t.text}”</blockquote>
-              <figcaption className="mt-4 text-sm font-semibold text-navy">{t.name} <span className="font-normal text-muted">· {t.city}</span></figcaption>
-            </figure>
-          ))}
+      <Testimonials />
+
+      {/* Closing call to action */}
+      <section className="container-x pb-14">
+        <div data-reveal="clip" className="relative isolate overflow-hidden rounded-[36px] bg-navy-900 px-6 py-16 text-center text-white sm:px-12 sm:py-24">
+          <div className="kth-aurora opacity-60" />
+          <div className="kth-grid-lines" />
+          <p className="eyebrow text-[#6ee0ff]">Visit the Haven</p>
+          <h2 className="h-display mx-auto mt-4 max-w-3xl text-4xl text-white sm:text-6xl">Come see it. Touch it. <span className="kth-gradient-text">Take it home.</span></h2>
+          <p className="mx-auto mt-5 max-w-xl text-white/65">Mission Road, beside Sam Standard Furnitures, Benin City. Or chat with us now and we&apos;ll deliver anywhere in Nigeria.</p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener" data-magnetic className="btn btn-lg kth-shine relative bg-white text-navy hover:bg-white"><MessageCircle size={17} /> Chat on WhatsApp</a>
+            <Link href="/contact" data-magnetic className="btn btn-lg glass relative text-white hover:bg-white/15"><MapPin size={17} /> Get directions</Link>
+          </div>
         </div>
       </section>
     </>

@@ -47,7 +47,7 @@ export function Header({ tagline, announcement, phone, whatsapp, categories }: {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <header className="kth-header sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/75">
         <div className="container-x flex h-16 items-center gap-3 lg:h-[76px] lg:gap-8">
           <button className="-ml-2 grid size-10 place-items-center rounded-full text-navy hover:bg-cloud lg:hidden" aria-label="Open menu" onClick={() => setMenu(true)}><Menu size={22} /></button>
           <Logo tagline={tagline} />
@@ -73,8 +73,10 @@ export function Header({ tagline, announcement, phone, whatsapp, categories }: {
               const active = n.href === pathname || (n.href !== "/shop" && pathname.startsWith(n.href.split("?")[0]) && !n.href.includes("?"));
               return (
                 <li key={n.href} className="group relative">
-                  <Link href={n.href} className={`flex items-center gap-1 rounded-full px-3.5 py-2 font-display text-[12px] font-bold tracking-wide uppercase transition ${active ? "text-blue" : "text-navy hover:text-blue"} ${n.label === "Deals" ? "text-violet" : ""}`}>
-                    {n.label}{n.mega && <ChevronDown size={13} />}
+                  <Link href={n.href} className={`relative flex items-center gap-1 rounded-full px-3.5 py-2 font-display text-[12px] font-bold tracking-wide uppercase transition ${active ? "text-blue" : "text-navy hover:text-blue"} ${n.label === "Deals" ? "text-violet" : ""}`}>
+                    {n.label === "Deals" && <span className="relative mr-0.5 flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-violet opacity-75" /><span className="relative inline-flex size-1.5 rounded-full bg-violet" /></span>}
+                    {n.label}{n.mega && <ChevronDown size={13} className="transition group-hover:rotate-180" />}
+                    {!active && <span className="absolute inset-x-3.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-blue to-violet transition-transform duration-300 group-hover:scale-x-100" />}
                   </Link>
                   {active && <span className="absolute inset-x-3.5 -bottom-[5px] h-0.5 rounded-full bg-blue" />}
                   {n.mega && accessories && (
@@ -94,7 +96,7 @@ export function Header({ tagline, announcement, phone, whatsapp, categories }: {
       {menu && (
         <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="absolute inset-0 bg-navy/40 backdrop-blur-sm" onClick={() => setMenu(false)} />
-          <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-sm animate-fade-up flex-col bg-white shadow-2xl">
+          <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-sm animate-[kth-drawer_.45s_var(--ease-out-expo)_both] flex-col bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <Logo compact />
               <button onClick={() => setMenu(false)} aria-label="Close menu" className="grid size-10 place-items-center rounded-full hover:bg-cloud"><X size={20} /></button>

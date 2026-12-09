@@ -46,7 +46,7 @@
 }
 
 @utility container-x { @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8; }
-@utility eyebrow { @apply font-display text-[11px] font-bold uppercase tracking-[0.16em] text-blue; }
+@utility eyebrow { @apply font-display text-[11px] font-semibold uppercase tracking-[0.3em] text-blue; }
 @utility h-section { @apply font-display text-lg font-extrabold uppercase tracking-wide text-navy sm:text-xl; }
 @utility card { @apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)]; }
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
@@ -72,4 +72,119 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   KTH Motion System — "Haven Motion"
+   Pure CSS + one tiny delegated script (components/motion/Interactions.tsx).
+   Everything is transform/opacity only (GPU friendly) and switches off for
+   people who ask their phone for reduced motion.
+   ══════════════════════════════════════════════════════════════════════════ */
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --color-ice: #f6f7ff;
+  @keyframes kth-marquee { to { transform: translate3d(-50%, 0, 0); } }
+  @keyframes kth-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); } 50% { transform: translate3d(0, -14px, 0) rotate(var(--r, 0deg)); } }
+  @keyframes kth-aurora {
+    0% { transform: translate3d(-8%, -6%, 0) rotate(0deg) scale(1); }
+    50% { transform: translate3d(6%, 4%, 0) rotate(160deg) scale(1.15); }
+    100% { transform: translate3d(-8%, -6%, 0) rotate(360deg) scale(1); }
+  }
+  @keyframes kth-shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+  @keyframes kth-word-in { from { opacity: 0; transform: translateY(0.6em) rotateX(-60deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes kth-page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes kth-pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(21 44 255 / .45); } 100% { box-shadow: 0 0 0 14px rgb(21 44 255 / 0); } }
+  @keyframes kth-spin { to { transform: rotate(360deg); } }
+  @keyframes kth-flip-in { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
+  @keyframes kth-drawer { from { transform: translateX(-100%); } to { transform: none; } }
+  @keyframes kth-orbit { to { transform: rotate(360deg); } }
+  @keyframes kth-scroll-cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+}
+
+/* Page enter (every route change) */
+.kth-page { animation: kth-page-in .55s var(--ease-out-expo) both; }
+
+/* Top scroll progress bar */
+.kth-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 90; transform-origin: 0 50%; transform: scaleX(var(--kth-scroll, 0)); background: linear-gradient(90deg, var(--color-blue), var(--color-violet), #3ad1ff); pointer-events: none; }
+
+/* Scroll reveal: elements start hidden only once JS is ready (html.kth-js), so no-JS users always see content */
+.kth-js [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1.2s var(--ease-out-expo), transform 1.2s var(--ease-out-expo); transition-delay: calc(var(--i, 0) * 80ms); }
+.kth-js [data-reveal="left"] { transform: translate3d(-36px, 0, 0); }
+.kth-js [data-reveal="right"] { transform: translate3d(36px, 0, 0); }
+.kth-js [data-reveal="zoom"] { transform: scale(.94); }
+.kth-js [data-reveal="clip"] { transform: none; opacity: .4; clip-path: inset(10% 6% 10% 6% round 48px); transition-property: opacity, clip-path; transition-duration: 1.4s; }
+.kth-js [data-reveal].is-in { opacity: 1; transform: none; }
+.kth-js [data-reveal="clip"].is-in { clip-path: inset(0 0 0 0 round 32px); }
+
+/* Kinetic headline words */
+.kth-words { perspective: 600px; }
+.kth-words > span { display: inline-block; animation: kth-word-in .9s var(--ease-out-expo) both; animation-delay: calc(var(--w, 0) * 90ms + 120ms); transform-origin: 50% 100%; }
+
+/* Cursor spotlight (cards, bento tiles) — --mx/--my set by Interactions */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(21 44 255 / .10), rgb(114 0 255 / .06) 40%, transparent 70%); }
+[data-spotlight]:hover::before { opacity: 1; }
+[data-spotlight="dark"]::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(120 140 255 / .22), transparent 65%); }
+/* Glowing gradient border that follows the cursor */
+.kth-glow-border::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--color-blue), var(--color-violet) 45%, transparent 75%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.kth-glow-border:hover::after { opacity: 1; }
+
+/* 3D tilt — --rx/--ry set by Interactions on pointer devices */
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform .5s var(--ease-out-expo), box-shadow .4s, border-color .4s; will-change: transform; }
+[data-tilt].is-tilting { transition: transform .08s linear, box-shadow .4s, border-color .4s; }
+
+/* Magnetic buttons */
+[data-magnetic] { transform: translate3d(var(--tx, 0), var(--ty, 0), 0); transition: transform .45s var(--ease-spring); }
+
+/* Shine sweep on hover */
+.kth-shine { overflow: hidden; }
+.kth-shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent); transform: translateX(-120%) skewX(-20deg); }
+.kth-shine:hover::after { animation: kth-shine .9s var(--ease-out-expo); }
+
+/* Product photos: real photos usually come on a white background. Multiply makes white disappear into our tinted panels. */
+.kth-photo { mix-blend-mode: multiply; }
+
+/* Marquee */
+.kth-marquee { display: flex; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.kth-marquee > div { display: flex; flex-shrink: 0; min-width: 100%; gap: var(--gap, 1rem); padding-right: var(--gap, 1rem); animation: kth-marquee var(--dur, 40s) linear infinite; }
+.kth-marquee[data-reverse] > div { animation-direction: reverse; }
+.kth-marquee:hover > div { animation-play-state: paused; }
+
+/* Aurora background (radial gradients, no filter: blur — cheap on phones) */
+.kth-aurora { position: absolute; inset: -30%; pointer-events: none; background:
+  radial-gradient(38% 42% at 22% 30%, rgb(21 44 255 / .55), transparent 70%),
+  radial-gradient(34% 40% at 78% 24%, rgb(114 0 255 / .50), transparent 70%),
+  radial-gradient(30% 36% at 60% 80%, rgb(58 209 255 / .35), transparent 70%);
+  animation: kth-aurora 26s linear infinite; }
+.kth-grid-lines { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgb(255 255 255 / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .06) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask: radial-gradient(ellipse 70% 60% at 50% 40%, #000, transparent 75%); mask: radial-gradient(ellipse 70% 60% at 50% 40%, #000, transparent 75%); }
+.kth-noise { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E"); }
+
+.kth-float { animation: kth-float var(--dur, 6s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.kth-gradient-text { background: linear-gradient(100deg, #8fa2ff, #ffffff 35%, #c9a6ff 65%, #6ee0ff); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 100%; }
+.kth-ring-pulse { animation: kth-pulse-ring 1.8s ease-out infinite; }
+
+/* Glass */
+@utility glass { background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+@utility glass-light { background: rgb(255 255 255 / .72); border: 1px solid rgb(255 255 255 / .9); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); }
+@utility h-display { @apply font-display font-bold tracking-[-0.045em] text-navy; line-height: 1; }
+
+/* Header: shrinks into a floating glass bar once you scroll */
+.kth-header { transition: box-shadow .4s, background-color .4s; }
+html[data-scrolled] .kth-header { box-shadow: 0 10px 30px -18px rgb(0 8 79 / .35); }
+
+/* Horizontal rail */
+.kth-rail { scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; }
+.kth-rail > * { scroll-snap-align: start; }
+
+/* Sticky scroll story progress */
+.kth-story-line { transform-origin: 50% 0; transform: scaleY(var(--p, 0)); }
+
+@media (hover: none) {
+  [data-tilt], [data-magnetic] { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kth-js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .kth-marquee > div, .kth-aurora, .kth-float { animation: none !important; }
+  [data-tilt], [data-magnetic] { transform: none !important; }
 }

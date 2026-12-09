@@ -68,15 +68,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <Breadcrumbs items={[{ label: "Shop", href: "/shop" }, ...(p.category.parent ? [{ label: p.category.parent.name, href: `/category/${p.category.parent.slug}` }] : []), { label: p.category.name, href: `/category/${p.category.slug}` }, { label: p.name }]} />
       </div>
 
-      <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
-        <Gallery images={p.images} name={p.name} />
+      <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="lg:sticky lg:top-36 lg:self-start"><Gallery images={p.images} name={p.name} /></div>
         <div>
           <div className="flex flex-wrap items-center gap-2">
             {p.brand && <span className="text-xs font-bold tracking-wider text-blue uppercase">{p.brand.name}</span>}
             {p.condition !== "NEW" && <span className="chip bg-amber-100 text-amber-800">{CONDITION_LABEL[p.condition]}</span>}
             {p.isBestSeller && <span className="chip">Best seller</span>}
           </div>
-          <h1 className="mt-2 text-2xl leading-tight font-extrabold sm:text-3xl">{p.name}</h1>
+          <h1 className="h-display mt-3 text-3xl sm:text-[44px]">{p.name}</h1>
           {p.ratingCount > 0 && <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm"><Stars value={p.ratingAvg} size={15} /><span className="text-muted">{p.ratingAvg.toFixed(1)} · {p.ratingCount} reviews</span></a>}
           {p.shortDescription && <p className="mt-3 text-[15px] text-muted">{p.shortDescription}</p>}
 
@@ -93,7 +93,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <BuyBox p={{ id: p.id, slug: p.slug, name: p.name, price: p.price, stock: p.stock, image: p.images[0]?.url ?? null }} />
 
-          <div className="mt-6 divide-y divide-line rounded-2xl border border-line">
+          <div className="mt-6 divide-y divide-line rounded-[24px] border border-line">
             <div className="flex gap-3 p-4"><Truck size={20} className="shrink-0 text-blue" /><div className="text-sm"><p className="font-semibold text-navy">Delivery</p><p className="text-muted">{zones.map((z) => `${z.name}: ${z.etaText}`).join(" · ")}. Fee depends on your location and shows at checkout.</p></div></div>
             <div className="flex gap-3 p-4"><MapPin size={20} className="shrink-0 text-blue" /><div className="text-sm"><p className="font-semibold text-navy">Free store pickup</p><p className="text-muted">{s.address}</p></div></div>
             <div className="flex gap-3 p-4"><ShieldCheck size={20} className="shrink-0 text-blue" /><div className="text-sm"><p className="font-semibold text-navy">{p.warrantyMonths ? `${p.warrantyMonths}-month warranty` : "Warranty"}</p><p className="text-muted">{p.warrantyNote ?? (p.condition === "NEW" ? "Covers manufacturing faults. Keep your receipt." : "King's Tech Haven warranty on tested UK-used devices.")}</p></div></div>
@@ -105,11 +105,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <div className="container-x mt-12 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
         <section>
-          <h2 className="h-section mb-4">Overview</h2>
+          <h2 className="h-display mb-5 text-3xl" data-reveal>Overview</h2>
           <div className="prose-kth whitespace-pre-line">{p.description}</div>
         </section>
         <section>
-          <h2 className="h-section mb-4">Specifications</h2>
+          <h2 className="h-display mb-5 text-3xl" data-reveal>Specifications</h2>
           <dl className="overflow-hidden rounded-2xl border border-line">
             {specs.map(([k, v], i) => (
               <div key={k} className={`grid grid-cols-[42%_1fr] gap-3 px-4 py-3 text-sm ${i % 2 ? "bg-white" : "bg-cloud/60"}`}><dt className="text-muted">{k}</dt><dd className="font-medium text-navy">{v}</dd></div>
@@ -120,7 +120,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <section id="reviews" className="container-x mt-12 grid scroll-mt-40 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div>
-          <h2 className="h-section">Customer reviews</h2>
+          <h2 className="h-display text-3xl">Customer reviews</h2>
           {p.ratingCount > 0 && <div className="mt-3 flex items-center gap-3"><span className="font-display text-4xl font-extrabold text-navy">{p.ratingAvg.toFixed(1)}</span><div><Stars value={p.ratingAvg} size={16} /><p className="text-xs text-muted">Based on {p.ratingCount} ratings</p></div></div>}
           <div className="mt-5"><ReviewForm slug={p.slug} /></div>
         </div>
