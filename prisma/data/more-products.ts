@@ -90,6 +90,7 @@ const EXTRA: Extra[] = [
     short: "Tough, budget-friendly Dell for school and office.",
     description: "UK-used Dell Latitude 7490 with Core i5 8th Gen, 8GB RAM and 256GB SSD. Carbon-fibre lid, comfortable keyboard and long battery life. A favourite for school contracts.",
     market: 290_000, source: "Jiji Lagos (Ikeja, Lekki, Ikoyi): ₦290,000", bestSeller: true,
+    photos: [J("dell-latitude-7490-intel-core-i5-256gb-ssd-8gb-ram-keyboard-backlit-windows-11-bag-418737776")],
   },
   {
     name: "Dell Latitude 5510 Core i5 8GB/256GB (UK Used)", sku: "KTH-LP-DL5510", category: "laptops", brand: "Dell", condition: UK,
@@ -97,6 +98,7 @@ const EXTRA: Extra[] = [
     short: "15.6-inch Dell business laptop with number pad.",
     description: "UK-used Dell Latitude 5510 with 10th Gen Core i5, 8GB RAM, 256GB SSD and a large 15.6-inch Full HD screen.",
     market: 350_000, source: "Jiji Lagos: ₦350,000",
+    photos: [J("dell-latitude-5510-intel-core-i5-10th-gen-8gb-ram-256gb-ssd-w10p-101087795")],
   },
   {
     name: "Lenovo ThinkPad T14 Core i7 16GB/512GB (UK Used)", sku: "KTH-LP-T14-I7", category: "laptops", brand: "Lenovo", condition: UK,
@@ -104,6 +106,7 @@ const EXTRA: Extra[] = [
     short: "The legendary ThinkPad keyboard with Core i7 power.",
     description: "UK-used Lenovo ThinkPad T14 with Core i7, 16GB RAM and 512GB SSD. Military-grade toughness and the best keyboard in the business.",
     market: 640_000, source: "Jiji Lagos: ₦640,000",
+    photos: [J("thinkpad-t14-gen-2-core-i7-1165g7-512gb-ssd-16gb-ram-14-4k-display-backlit-fingerprint-wins-10-lenovo-mpg2716447")],
   },
   {
     name: "Lenovo ThinkPad T14s Gen 1 Core i5 8GB/256GB (UK Used)", sku: "KTH-LP-T14S", category: "laptops", brand: "Lenovo", condition: UK,
@@ -111,6 +114,7 @@ const EXTRA: Extra[] = [
     short: "Slim ThinkPad at a great price.",
     description: "UK-used Lenovo ThinkPad T14s Gen 1 with Core i5, 8GB RAM and 256GB SSD in a thin, light body.",
     market: 310_000, source: "Jiji Lagos: ₦310,000",
+    photos: [J("lenovo-thinkpad-t14-410229594")],
   },
   {
     name: "Lenovo ThinkPad X1 Carbon Core i7 16GB/512GB (UK Used)", sku: "KTH-LP-X1C-UK", category: "laptops", brand: "Lenovo", condition: UK,
@@ -118,6 +122,7 @@ const EXTRA: Extra[] = [
     short: "Premium ultralight X1 Carbon, UK-used price.",
     description: "UK-used Lenovo ThinkPad X1 Carbon with Core i7, 16GB RAM and 512GB SSD. Carbon-fibre body, only about 1.1 kg.",
     market: 550_000, source: "Jiji Lagos: X1 Carbon i7 16/512 ₦550,000",
+    photos: [J("lenovo-thinkpad-x1-carbon-gen-11-intel-core-i7-512gb-ssd32gb-ram14-touch-backlit-fp-win-11-pro-351412786")],
   },
   {
     name: "Lenovo ThinkPad E14 Gen 5 Core i5 8GB/512GB", sku: "KTH-LP-E14G5", category: "laptops", brand: "Lenovo",
@@ -125,6 +130,7 @@ const EXTRA: Extra[] = [
     short: "Brand-new ThinkPad for small businesses.",
     description: "New Lenovo ThinkPad E14 Gen 5 with 13th Gen Core i5, 8GB RAM and 512GB SSD and a 16:10 14-inch screen.",
     market: 1_150_000, source: "Jiji Lagos (brand new): ₦1,150,000",
+    photos: [J("lenovo-thinkpad-e14-gen-7-intelr-ultra-5-225u-16gb-ram-512gb-ssd-14-wuxga-display-backlit-keyboard-windows-11-pro-418860416")],
   },
   {
     name: "Apple MacBook Air 13\" M1 8GB/256GB (UK Used)", sku: "KTH-LP-MBA-M1-UK", category: "laptops", brand: "Apple", condition: UK,
@@ -204,60 +210,70 @@ const EXTRA: Extra[] = [
     short: "Apple's top iPhone with the best camera ever in an iPhone.",
     description: "iPhone 17 Pro Max with A19 Pro chip, 256GB storage, a 6.9-inch ProMotion display and the Pro triple-camera system.",
     market: 2_150_000, source: "Finelib (Oct 2026) ₦2.13M–₦2.7M; Jiji Lagos ₦1.8M", featured: true, newArrival: true,
+    photos: [J("apple-iphone-17-pro-max-6.9-256gb-12gb-ios-26-single-sim-cosmic-orange-418765389")],
   },
   {
     name: "Apple iPhone 17 256GB", sku: "KTH-PH-IP17-256", category: "smartphones", brand: "Apple", processor: "Apple A19", storageGb: 256, screenInches: 6.3, os: "iOS", color: "Lavender", fallback: "phone-violet",
     short: "The new standard iPhone, now with 120Hz ProMotion.",
     description: "iPhone 17 with A19 chip, 256GB storage and a 6.3-inch 120Hz display.",
     market: 1_300_000, source: "Finelib (Oct 2026) ₦1.29M–₦1.55M",
+    photos: [J("apple-iphone-17-mist-blue-256gb-418787596")],
   },
   {
     name: "Apple iPhone Air 256GB", sku: "KTH-PH-IPAIR-256", category: "smartphones", brand: "Apple", processor: "Apple A19 Pro", storageGb: 256, screenInches: 6.5, os: "iOS", color: "Sky Blue", fallback: "phone-blue",
     short: "The thinnest iPhone ever made.",
     description: "iPhone Air: just 5.6 mm thin, with A19 Pro, 256GB storage and a 6.5-inch ProMotion display.",
     market: 1_180_000, source: "Jiji Lagos: iPhone Air 256GB ₦1,180,000",
+    photos: [J("apple-iphone-17-air-iphone-air-6.5-thinnest-iphone-ever-256gb-12gb-esim-only-sky-blue-418892259")],
   },
   {
     name: "Apple iPhone 16 Pro 256GB", sku: "KTH-PH-IP16P-256", category: "smartphones", brand: "Apple", processor: "Apple A18 Pro", storageGb: 256, screenInches: 6.3, os: "iOS", color: "Natural Titanium", fallback: "phone-titanium",
     short: "Pro cameras in a hand-friendly size.",
     description: "iPhone 16 Pro with A18 Pro, 256GB storage, titanium design and the Pro 48MP camera system.",
     market: 1_290_000, source: "Jiji Lagos: iPhone 16 Pro 256GB ₦1,290,000",
+    photos: [J("apple-iphone-16-pro-128gb-8gb-single-sim-5g-white-titanium-418531129")],
   },
   {
     name: "Apple iPhone 16 128GB", sku: "KTH-PH-IP16-128", category: "smartphones", brand: "Apple", processor: "Apple A18", storageGb: 128, screenInches: 6.1, os: "iOS", color: "Ultramarine", fallback: "phone-blue",
     short: "iPhone 16 with Camera Control button.",
     description: "iPhone 16 with A18 chip, 128GB storage, Camera Control and a 48MP Fusion camera.",
     market: 1_100_000, est: true, source: "Finelib iPhone 16 ₦1.18M–₦1.62M; Lagos open-box lower",
+    photos: [J("apple-iphone-16-128gb-8gb-single-sim-teal-418715502")],
   },
   {
     name: "Apple iPhone 15 Pro Max 256GB (UK Used)", sku: "KTH-PH-IP15PM-UK", category: "smartphones", brand: "Apple", condition: UK, processor: "Apple A17 Pro", storageGb: 256, screenInches: 6.7, os: "iOS", color: "Natural Titanium", fallback: "phone-titanium",
     short: "Titanium Pro Max, clean UK-used.",
     description: "UK-used iPhone 15 Pro Max with A17 Pro, 256GB storage, titanium body and 5× telephoto camera. Battery health checked.",
     market: 1_000_000, est: true, source: "Jiji Lagos: 15 Pro Max 512GB ₦1,150,000 (256GB lower)", bestSeller: true,
+    photos: [J("apple-iphone-15-pro-max-6.7-256gb-nano-sim-esim-5g-natural-381382767")],
   },
   {
     name: "Apple iPhone 14 Pro Max 256GB (UK Used)", sku: "KTH-PH-IP14PM-UK", category: "smartphones", brand: "Apple", condition: UK, processor: "Apple A16 Bionic", storageGb: 256, screenInches: 6.7, os: "iOS", color: "Deep Purple", fallback: "phone-violet",
     short: "Dynamic Island and 48MP camera at a great price.",
     description: "UK-used iPhone 14 Pro Max with 256GB storage, Always-On display, Dynamic Island and 48MP main camera.",
     market: 790_000, source: "Jiji Lagos: 14 Pro Max 256GB ₦790k–₦800k", bestSeller: true,
+    photos: [J("apple-iphone-14-pro-max-6.7-256gb-rom-6gb-ram-nano-sim-purple-321406095")],
   },
   {
     name: "Apple iPhone 13 128GB (UK Used)", sku: "KTH-PH-IP13-UK", category: "smartphones", brand: "Apple", condition: UK, processor: "Apple A15 Bionic", storageGb: 128, screenInches: 6.1, os: "iOS", color: "Starlight", fallback: "phone-white",
     short: "Popular, dependable iPhone at an easy price.",
     description: "UK-used iPhone 13 with A15 Bionic, 128GB storage and dual 12MP cameras.",
     market: 350_000, source: "Jiji Lagos: iPhone 13 128GB ₦350,000",
+    photos: [J("apple-iphone-13-6.1-128gb-rom-4gb-ram-3240mah-pink-271248585")],
   },
   {
     name: "Apple iPhone 12 128GB (UK Used)", sku: "KTH-PH-IP12-UK", category: "smartphones", brand: "Apple", condition: UK, processor: "Apple A14 Bionic", storageGb: 128, screenInches: 6.1, os: "iOS", color: "Green", fallback: "phone-green",
     short: "5G iPhone with OLED screen for less.",
     description: "UK-used iPhone 12 with 128GB storage, Super Retina XDR OLED display and 5G.",
     market: 345_000, source: "Jiji Lagos: iPhone 12 128GB ₦345,000",
+    photos: [J("apple-iphone-12-6.1-128gb-rom-4gb-ram-2815mah-green-271026847")],
   },
   {
     name: "Apple iPhone 11 Pro Max 64GB (UK Used)", sku: "KTH-PH-IP11PM-UK", category: "smartphones", brand: "Apple", condition: UK, processor: "Apple A13 Bionic", storageGb: 64, screenInches: 6.5, os: "iOS", color: "Space Grey", fallback: "phone-black",
     short: "Big-screen iPhone with triple camera on a budget.",
     description: "UK-used iPhone 11 Pro Max with 64GB storage, 6.5-inch OLED display and triple camera.",
     market: 185_000, source: "Jiji Lagos: iPhone 11 Pro Max 64GB ₦185,000",
+    photos: [J("iphone-11-pro-max-6.5-inch-4gb-ram-64gb-rom-ios-13-12mp12mp12mp12mp-4g-lte-smartphone-space-grey-apple-mpg1719345")],
   },
   {
     name: "Samsung Galaxy S24 Ultra 256GB", sku: "KTH-PH-S24U-256", category: "smartphones", brand: "Samsung", processor: "Snapdragon 8 Gen 3", ramGb: 12, storageGb: 256, screenInches: 6.8, os: "Android", color: "Titanium Black", fallback: "phone-black",
@@ -276,24 +292,28 @@ const EXTRA: Extra[] = [
     short: "Flagship features for less.",
     description: "Galaxy S25 FE with 8GB RAM, 256GB storage, 6.7-inch 120Hz display and triple camera with 3× zoom.",
     market: 900_000, source: "NaijaTechGuide: S25 FE ₦900,000",
+    photos: [J("samsung-galaxy-s25-fe-dual-sim-8gb-ram-256gb-5g-jet-black-418855044")],
   },
   {
     name: "Samsung Galaxy Z Flip7 256GB", sku: "KTH-PH-ZFLIP7", category: "smartphones", brand: "Samsung", processor: "Exynos 2500", ramGb: 12, storageGb: 256, screenInches: 6.9, os: "Android", color: "Blue Shadow", fallback: "phone-fold",
     short: "Stylish flip phone with a big cover screen.",
     description: "Galaxy Z Flip7 folds to pocket size, with a 4.1-inch FlexWindow cover screen and 6.9-inch main display.",
     market: 1_250_000, source: "NaijaTechGuide: Z Flip7 ₦1,250,000",
+    photos: [J("galaxy-z-flip-7-5g-6.9-256gb-rom-12gb-ram-1-physical-sim-esim-4300mah-jet-black-samsung-mpg12036663")],
   },
   {
     name: "Samsung Galaxy A36 5G 256GB", sku: "KTH-PH-A36", category: "smartphones", brand: "Samsung", processor: "Snapdragon 6 Gen 3", ramGb: 8, storageGb: 256, screenInches: 6.7, os: "Android", color: "Awesome Black", fallback: "phone-black",
     short: "Smooth mid-range Samsung with 6 years of updates.",
     description: "Galaxy A36 5G with 8GB RAM, 256GB storage, 6.7-inch Super AMOLED 120Hz display and 50MP camera.",
     market: 448_000, source: "NaijaTechGuide: A36 ₦448,000",
+    photos: [J("samsung-galaxy-a36-5g-6.7-8gb-ram-256gb-rom-android-15-dual-sim-awesome-black-411207060")],
   },
   {
     name: "Samsung Galaxy A26 5G 128GB", sku: "KTH-PH-A26", category: "smartphones", brand: "Samsung", processor: "Exynos 1380", ramGb: 6, storageGb: 128, screenInches: 6.7, os: "Android", color: "Black", fallback: "phone-black",
     short: "Water-resistant Samsung with a big AMOLED screen.",
     description: "Galaxy A26 5G with 6GB RAM, 128GB storage, IP67 water resistance and a 6.7-inch Super AMOLED display.",
     market: 365_000, source: "NaijaTechGuide: A26 ₦365,000",
+    photos: [J("samsung-galaxy-a26-5g-6.7-6gb-ram-128gb-rom-android-15-dual-sim-black-418149656")],
   },
   {
     name: "Samsung Galaxy A16 128GB", sku: "KTH-PH-A16", category: "smartphones", brand: "Samsung", ramGb: 4, storageGb: 128, screenInches: 6.7, os: "Android", color: "Blue Black", fallback: "phone-black",
@@ -306,12 +326,14 @@ const EXTRA: Extra[] = [
     short: "Genuine Samsung at an entry price.",
     description: "Galaxy A06 with 64GB storage, 6.7-inch screen and a 5000mAh battery that lasts all day.",
     market: 135_500, source: "NaijaTechGuide: A06 ₦135,500",
+    photos: [J("samsung-galaxy-a06-6.7-4gb-ram-128gb-rom-android-14-black-384423199")],
   },
   {
     name: "Infinix Note 50 Pro+ 5G", sku: "KTH-PH-NOTE50PP", category: "smartphones", brand: "Infinix", ramGb: 12, storageGb: 256, screenInches: 6.78, os: "Android", color: "Titanium Grey", fallback: "phone-titanium",
     short: "Infinix flagship with fast charging and great cameras.",
     description: "Infinix Note 50 Pro+ 5G with 12GB RAM, 256GB storage, 100W fast charging and a periscope telephoto camera.",
     market: 680_000, source: "Nairametrics: ₦650k–₦800k, most ₦654k–₦722k",
+    photos: [J("infinix-note-50-pro-6.78-12gb-ram256gb-rom-android-15-5000mah-5g-grey-412470224")],
   },
   // ───────────── Tablets ─────────────
   {
@@ -337,6 +359,7 @@ const EXTRA: Extra[] = [
     short: "Compact, affordable Samsung tablet for kids and reading.",
     description: "Galaxy Tab A9 with 8.7-inch display, 64GB storage and Samsung Kids mode.",
     market: 170_000, est: true, source: "Jiji Lagos new Tab A9 listings (estimate)",
+    photos: [J("samsung-galaxy-tab-a9-8.7-android-13-4gb-ram-64gb-4g-silver-268113713")],
   },
   // ───────────── Consoles ─────────────
   {
@@ -356,18 +379,21 @@ const EXTRA: Extra[] = [
     short: "4K gaming and Game Pass.",
     description: "Xbox Series X with 1TB SSD, true 4K gaming up to 120fps and access to Xbox Game Pass.",
     market: 1_000_000, est: true, source: "Marketplace.ng: ₦950k–₦1.1M",
+    photos: [J("microsoft-xbox-series-x-gaming-console-1tb-ssd-black-262092076")],
   },
   {
     name: "Microsoft Xbox Series S 512GB", sku: "KTH-GM-XSS", category: "gaming", brand: "Microsoft", storageGb: 512, color: "Robot White", fallback: "console-white",
     short: "Small, affordable next-gen console.",
     description: "Xbox Series S, all-digital, 512GB SSD, 1440p gaming up to 120fps.",
     market: 500_000, est: true, source: "Marketplace.ng: ₦430k–₦560k",
+    photos: [J("generic-xbox-series-s-console-512-gb-ssd-382471270")],
   },
   {
     name: "Nintendo Switch 2", sku: "KTH-GM-SWITCH2", category: "gaming", brand: "Nintendo", storageGb: 256, color: "Black", fallback: "console-white",
     short: "Nintendo's new console: play at home or on the go.",
     description: "Nintendo Switch 2 with a bigger 7.9-inch 1080p screen, 256GB storage and magnetic Joy-Con 2 controllers.",
     market: 800_000, est: true, source: "Marketplace.ng: ₦750k–₦820k; Jiji Lagos listings",
+    photos: [J("nintendo-switch-2-console-256gb-internal-storage-7.9-inch-lcd-up-to-120fps-415458681")],
   },
   // ───────────── Accessories ─────────────
   {

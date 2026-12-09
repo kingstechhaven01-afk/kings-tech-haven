@@ -88,7 +88,7 @@ export const MARKET: Record<string, MarketInfo> = {
   },
   "KTH-PH-PX9P": {
     market: 1_050_000, est: true, source: "Estimate: Pixel 9 Pro UK-used/new grey import ₦0.95M–₦1.2M",
-    photos: [gsm("google-pixel-9-pro"), gsm("google-pixel9-pro")],
+    photos: [J("google-pixel-9-pro-128gb-12gb-ram-dual-sim-physical-esim-obsidian-black-381864240"), gsm("google-pixel-9-pro"), gsm("google-pixel9-pro")],
   },
   "KTH-PH-CAMON40P": {
     market: 360_000, source: "TheCondia: Camon 40 Pro ₦360,000",
@@ -130,15 +130,15 @@ export const MARKET: Record<string, MarketInfo> = {
   },
   "KTH-GM-PC-R7-4070S": {
     market: 2_300_000, est: true, source: "Parts cost estimate (Ryzen 7, RTX 4070 Super, 32GB, 2TB) + build",
-    photos: ["jumia:gaming pc rtx 4070", "jumia:gaming desktop rtx"],
+    photos: [J("msi-gaming-desktop-pc-codex-r2-c13nvl7-487us-418739476"), "jumia:gaming pc rtx 4070", "jumia:gaming desktop rtx"],
   },
   "KTH-GM-PC-I5-4060": {
     market: 1_350_000, est: true, source: "Parts cost estimate (Core i5, RTX 4060, 16GB, 1TB) + build",
-    photos: ["jumia:gaming pc rtx 4060", "jumia:gaming desktop rtx"],
+    photos: [J("msi-aegis-gaming-desktop-420247089"), "jumia:gaming pc rtx 4060", "jumia:gaming desktop rtx"],
   },
   "KTH-GM-ODYG5": {
     market: 420_000, est: true, source: "Estimate: Odyssey G5 27\" ₦380k–₦460k",
-    photos: [wiki("Samsung_Odyssey_G5.jpg")],
+    photos: [J("samsung-lc27g55tqwmxue-27-inches-odyssey-g5-144hz-curved-monitor-72138488"), wiki("Samsung_Odyssey_G5.jpg")],
   },
   "KTH-GM-PS5S": {
     market: 1_150_000, source: "Jumia: PS5 Slim 1TB ₦1,104,000–₦1,299,000",
@@ -161,14 +161,14 @@ export const MARKET: Record<string, MarketInfo> = {
     market: 330_000, est: true, source: "Estimate: AirPods Pro 2 USB-C genuine ₦300k–₦360k",
     photos: [apple("MTJV3"), apple("MQD83")],
   },
-  "KTH-AC-ORAIMOFP4": { market: 45_000, est: true, source: "Estimate: Oraimo FreePods 4 ₦40k–₦50k", photos: [] },
+  "KTH-AC-ORAIMOFP4": { market: 45_000, est: true, source: "Estimate: Oraimo FreePods 4 ₦40k–₦50k", photos: [J("oraimo-freepods-4-active-noise-cancellation-earbuds-227147793"), ] },
   "KTH-AC-JBLCHARGE5": {
     market: 210_000, source: "Jumia: JBL Charge 5 ₦200,000–₦219,000",
     photos: [J("jbl-charge-5-portable-bluetooth-speaker-black-400304909")],
   },
   "KTH-AC-AWS10": {
     market: 600_000, est: true, source: "Estimate: Apple Watch S10 GPS 42mm ₦560k–₦650k",
-    photos: [gsm("apple-watch-series10-aluminum"), gsm("apple-watch-series-10-aluminum")],
+    photos: [J("apple-watch-series-10-with-sport-band-gps-42mm-rose-gold-388434920"), gsm("apple-watch-series10-aluminum"), gsm("apple-watch-series-10-aluminum")],
   },
   "KTH-AC-GW7": {
     market: 380_000, est: true, source: "Estimate: Galaxy Watch7 44mm ₦350k–₦420k",
@@ -182,18 +182,18 @@ export const MARKET: Record<string, MarketInfo> = {
     market: 230_000, est: true, source: "Estimate: G Pro X Superlight 2 ₦210k–₦250k",
     photos: ["https://resource.logitechg.com/w_800,h_686,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2/new-gallery-assets-2025/pro-x-superlight-2-mice-top-angle-black-gallery-1.png"],
   },
-  "KTH-AC-K552": { market: 50_000, est: true, source: "Estimate: Redragon K552 ₦45k–₦55k", photos: [wiki("Redragon_K552.jpg")] },
+  "KTH-AC-K552": { market: 50_000, est: true, source: "Estimate: Redragon K552 ₦45k–₦55k", photos: ["page:https://redragonshop.com/products/redragon-kumara-k552", wiki("Redragon_K552.jpg")] },
   "KTH-AC-MXKEYSS": {
     market: 170_000, est: true, source: "Estimate: MX Keys S ₦155k–₦185k",
     photos: ["https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/mx-keys-s/migration-assets-for-delorean-2025/gallery/mx-keys-s-top-view-graphite-us.png"],
   },
-  "KTH-AC-ORAPB20K": { market: 30_000, est: true, source: "Estimate: Oraimo 20000mAh ₦25k–₦35k", photos: [] },
+  "KTH-AC-ORAPB20K": { market: 30_000, est: true, source: "Estimate: Oraimo 20000mAh ₦25k–₦35k", photos: [J("oraimo-traveller-2-byte-20000mah-exclusive-smart-power-85803062"), ] },
   "KTH-AC-ANKER65": {
     market: 55_000, est: true, source: "Estimate: Anker 715 Nano II 65W ₦50k–₦60k",
     photos: ["https://cdn.shopify.com/s/files/1/0493/9834/9974/products/A2663111-Anker_715_Charger_Nano_II_65W.png?v=1767756360"],
   },
-  "KTH-AC-T7-1TB": { market: 190_000, est: true, source: "Estimate: Samsung T7 1TB ₦170k–₦210k", photos: [wiki("Samsung_T7_Portable_SSD.jpg")] },
-  "KTH-AC-SDEXT-2TB": { market: 320_000, est: true, source: "Estimate: SanDisk Extreme 2TB ₦290k–₦350k", photos: [] },
+  "KTH-AC-T7-1TB": { market: 190_000, est: true, source: "Estimate: Samsung T7 1TB ₦170k–₦210k", photos: [J("samsung-t7-touch-type-c-usb-3.2-1tb-portable-ssd-up-to-108232795"), wiki("Samsung_T7_Portable_SSD.jpg")] },
+  "KTH-AC-SDEXT-2TB": { market: 320_000, est: true, source: "Estimate: SanDisk Extreme 2TB ₦290k–₦350k", photos: [J("sandisk-2tb-extreme-portable-ssd-1050mbs-230374321"), ] },
   "KTH-AC-AX55": {
     market: 120_000, est: true, source: "Estimate: Archer AX55 ₦105k–₦135k",
     photos: ["https://static.tp-link.com/upload/image-line/Overview_Archer_AX55_01_large_20210816012555f.jpg"],
