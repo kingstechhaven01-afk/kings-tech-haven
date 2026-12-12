@@ -1,9 +1,9 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Loader2, Plus, Trash2 } from "lucide-react";
+import { ImagePlus, Loader2, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { api } from "@/lib/client";
-import type { Campaigns, Season } from "@/lib/campaigns-shared";
+import { giftImage, type Campaigns, type Season } from "@/lib/campaigns-shared";
 import { useStore } from "@/components/store/StoreProvider";
 
 const THEMES: { value: Season["theme"]; label: string }[] = [
@@ -21,6 +21,24 @@ export function CampaignsForm({ initial, canEdit, emailOn, thisMonth }: { initia
   // Comma lists are edited as text and turned into lists on save.
   const [txt, setTxt] = useState({ gifts: initial.promo.gifts.join(", "), categories: initial.promo.categories.join(", "), keywords: initial.promo.keywords.join(", ") });
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState<number | null>(null);
+  const setGiftImage = (i: number, url: string) => setC((x) => { const imgs = [...(x.promo.giftImages ?? [])]; imgs[i] = url; return { ...x, promo: { ...x.promo, giftImages: imgs } }; });
+  async function upload(i: number, file: File) {
+    setUploading(i);
+    try {
+      const fd = new FormData();
+      fd.append("files", file);
+      const res = await fetch("/api/v1/admin/upload", { method: "POST", body: fd });
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json?.error?.message ?? "Upload failed");
+      setGiftImage(i, json.data.urls[0]);
+      toast({ title: "Picture added", body: "Press Save celebrations to put it on the website.", tone: "success" });
+    } catch (err) {
+      toast({ title: "Couldn't upload", body: (err as Error).message, tone: "error" });
+    } finally {
+      setUploading(null);
+    }
+  }
   const { toast } = useStore();
   const router = useRouter();
   const promo = <K extends keyof Campaigns["promo"]>(k: K, v: Campaigns["promo"][K]) => setC((x) => ({ ...x, promo: { ...x.promo, [k]: v } }));
@@ -60,6 +78,32 @@ export function CampaignsForm({ initial, canEdit, emailOn, thisMonth }: { initia
           <div><label className="label">Starts</label><input type="date" className="input" disabled={!canEdit} value={c.promo.start} onChange={(e) => promo("start", e.target.value)} /></div>
           <div><label className="label">Ends (last day included)</label><input type="date" className="input" disabled={!canEdit} value={c.promo.end} onChange={(e) => promo("end", e.target.value)} /></div>
           <div className="sm:col-span-2"><label className="label">Free gifts (comma-separated)</label><input className="input" disabled={!canEdit} value={txt.gifts} onChange={(e) => setTxt((t) => ({ ...t, gifts: e.target.value }))} placeholder="Laptop bag, Wireless mouse" /></div>
+          <div className="sm:col-span-2">
+            <p className="label">Gift pictures (shown on the home banner, laptop pages and checkout)</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {toList(txt.gifts).map((g, i) => {
+                const src = giftImage({ gifts: toList(txt.gifts), giftImages: c.promo.giftImages }, i);
+                return (
+                  <div key={`${g}-${i}`} className="flex items-center gap-3 rounded-xl border border-line p-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={g} className="size-16 shrink-0 rounded-lg bg-cloud object-contain p-1" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-navy">{g}</p>
+                      {canEdit && (
+                        <div className="mt-1.5 flex flex-wrap gap-2">
+                          <label className="btn-outline btn-sm cursor-pointer">
+                            {uploading === i ? <Loader2 size={13} className="animate-spin" /> : <ImagePlus size={13} />} Upload photo
+                            <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(i, f); e.target.value = ""; }} />
+                          </label>
+                          {c.promo.giftImages?.[i] && !c.promo.giftImages[i].startsWith("/promo/") && <button type="button" className="btn-ghost btn-sm" onClick={() => setGiftImage(i, "")}><RotateCcw size={13} /> Use drawing</button>}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
           <div><label className="label">Qualifying categories (slugs)</label><input className="input" disabled={!canEdit} value={txt.categories} onChange={(e) => setTxt((t) => ({ ...t, categories: e.target.value }))} placeholder="laptops" /></div>
           <div><label className="label">Also products whose name contains</label><input className="input" disabled={!canEdit} value={txt.keywords} onChange={(e) => setTxt((t) => ({ ...t, keywords: e.target.value }))} placeholder="Victus, ROG Strix G" /></div>
         </div>

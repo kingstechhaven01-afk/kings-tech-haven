@@ -14,7 +14,7 @@ export type QuoteResult = {
   lines: { productId: string; slug: string; name: string; image: string | null; unitPrice: number; quantity: number; lineTotal: number; stock: number; problem?: string }[];
   subtotal: number; discount: number; couponCode: string | null; couponMessage?: string; shippingFee: number; total: number; hasProblems: boolean;
   zone: { name: string; etaText: string; fee: number; freeAbove: number | null } | null; deliveryMessage?: string;
-  gifts?: { name: string; quantity: number; promo: string }[];
+  gifts?: { name: string; quantity: number; promo: string; image?: string }[];
   points: null | { balance: number; maxPoints: number; maxNaira: number; applied: number; discount: number; minRedeemPoints: number; pointValueNaira: number };
   pointsDiscount: number; pointsApplied: number; pointsToEarn: number;
 };

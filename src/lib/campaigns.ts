@@ -17,6 +17,7 @@ export const DEFAULT_CAMPAIGNS: Campaigns = {
     start: "2026-12-01",
     end: "2027-01-05",
     gifts: ["Laptop bag", "Wireless mouse"],
+    giftImages: ["/promo/laptop-bag.svg", "/promo/wireless-mouse.svg"],
     categories: ["laptops"],
     keywords: ["ROG Strix G", "Victus", "TUF Gaming", "LOQ", "Omen 16", "Alienware 16", "Legion", "Nitro", "Gaming Laptop"],
     badge: "Free bag + mouse",

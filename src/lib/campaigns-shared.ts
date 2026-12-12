@@ -8,6 +8,7 @@ export type GiftPromo = {
   start: string;
   end: string;
   gifts: string[]; // e.g. ["Laptop bag", "Wireless mouse"]
+  giftImages?: string[]; // picture for each gift, same order as gifts (uploaded in Admin → Celebrations)
   categories: string[]; // category slugs that qualify (sub-categories of these qualify too)
   keywords: string[]; // product names containing any of these also qualify (e.g. gaming laptops)
   badge: string; // short label on product cards
@@ -41,9 +42,9 @@ export function activePromo(c: Campaigns, now = new Date()): GiftPromo | null {
 }
 
 /** The public part of the promo, safe for the browser/app. */
-export type PublicPromo = { title: string; gifts: string[]; categories: string[]; keywords: string[]; badge: string; end: string };
+export type PublicPromo = { title: string; gifts: string[]; giftImages: string[]; categories: string[]; keywords: string[]; badge: string; end: string };
 export const publicPromo = (p: GiftPromo | null): PublicPromo | null =>
-  p ? { title: p.title, gifts: p.gifts, categories: p.categories, keywords: p.keywords, badge: p.badge, end: p.end } : null;
+  p ? { title: p.title, gifts: p.gifts, giftImages: p.gifts.map((g, i) => giftImage(p, i)), categories: p.categories, keywords: p.keywords, badge: p.badge, end: p.end } : null;
 
 /** Does a product qualify for the gift promo? Works on the server and in the browser. */
 export function qualifiesForPromo(promo: Pick<GiftPromo, "categories" | "keywords"> | null, product: { name: string; category?: { slug: string; parent?: { slug: string } | null } | null }) {
@@ -66,4 +67,14 @@ export function giftPhrase(gifts: string[]) {
 export function prettyDate(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d} ${MONTHS[m - 1]?.slice(0, 3) ?? ""} ${y}`;
+}
+
+/** Picture for gift i: the uploaded one, else a built-in drawing for bags and mice, else a gift box. */
+export function giftImage(p: Pick<GiftPromo, "gifts" | "giftImages">, i: number) {
+  const own = p.giftImages?.[i]?.trim();
+  if (own) return own;
+  const name = p.gifts[i] ?? "";
+  if (/bag|case|sleeve|backpack/i.test(name)) return "/promo/laptop-bag.svg";
+  if (/mouse/i.test(name)) return "/promo/wireless-mouse.svg";
+  return "/promo/gift-box.svg";
 }

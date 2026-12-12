@@ -30,15 +30,23 @@ export function FestiveSpecial({ promo, season }: { promo: PublicPromo | null; s
             )}
           </div>
           {promo && (
-            <div className="relative mx-auto aspect-[4/3] w-full max-w-sm">
-              <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,rgb(243_210_122/.28),transparent)]" />
-              <Image src="/products/laptop-silver.svg" alt="" fill sizes="(max-width: 768px) 80vw, 30vw" className="kth-float object-contain p-6" />
-              <div className="absolute right-0 bottom-0 left-0 flex justify-center gap-3">
-                {promo.gifts.slice(0, 3).map((g) => {
+            <div className="relative mx-auto w-full max-w-md">
+              <div className="relative aspect-[5/4]">
+                <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,rgb(243_210_122/.3),transparent)]" />
+                <Image src="/products/laptop-silver.svg" alt="Laptop" fill sizes="(max-width: 768px) 80vw, 30vw" className="object-contain p-[14%] pb-[22%]" />
+                {promo.gifts.slice(0, 2).map((g, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={g} src={promo.giftImages[i]} alt={`Free ${g.toLowerCase()}`} className={`kth-float absolute bottom-[2%] w-[40%] drop-shadow-[0_18px_24px_rgb(0_0_0/.45)] ${i === 0 ? "left-[-2%]" : "right-[-2%] w-[30%]"}`} style={{ "--dur": `${6 + i}s`, "--delay": `${-i * 1.5}s`, "--r": i === 0 ? "-6deg" : "8deg" } as React.CSSProperties} />
+                ))}
+                <span className="absolute top-[4%] right-[4%] rotate-6 rounded-full bg-gradient-to-br from-[#fff3cf] via-[#f3d27a] to-[#c9a24a] px-3.5 py-1.5 font-display text-[12px] font-extrabold tracking-wider text-navy-900 uppercase shadow-lg">Free</span>
+              </div>
+              <div className="mt-3 flex justify-center gap-2.5">
+                {promo.gifts.slice(0, 3).map((g, i) => {
                   const Icon = icon(g);
                   return (
-                    <span key={g} className="flex items-center gap-2 rounded-full border border-[#f3d27a]/35 bg-navy-900/70 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur">
-                      <Icon size={15} className="text-[#f3d27a]" /> Free {g.toLowerCase()}
+                    <span key={g} className="flex items-center gap-2 rounded-full border border-[#f3d27a]/35 bg-navy-900/70 py-1.5 pr-3.5 pl-1.5 text-xs font-semibold text-white backdrop-blur">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {promo.giftImages[i] ? <img src={promo.giftImages[i]} alt="" className="size-7 rounded-full bg-white/90 object-contain p-0.5" /> : <Icon size={15} className="text-[#f3d27a]" />} Free {g.toLowerCase()}
                     </span>
                   );
                 })}
@@ -54,10 +62,15 @@ export function FestiveSpecial({ promo, season }: { promo: PublicPromo | null; s
 /** Gift box on a qualifying product page. */
 export function PromoGiftNote({ promo }: { promo: PublicPromo }) {
   return (
-    <div className="kth-keep kth-gift-note mt-4 flex items-start gap-3 rounded-2xl p-4 text-white">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-[#f3d27a]"><Gift size={20} /></span>
+    <div className="kth-keep kth-gift-note mt-4 flex items-center gap-3 rounded-2xl p-3.5 text-white">
+      <span className="flex shrink-0 -space-x-3">
+        {promo.gifts.slice(0, 3).map((g, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={g} src={promo.giftImages[i]} alt={`Free ${g.toLowerCase()}`} className="size-14 rounded-2xl bg-white object-contain p-1 ring-2 ring-[#f3d27a]/50" />
+        ))}
+      </span>
       <div className="text-sm">
-        <p className="font-display font-bold tracking-wide">{promo.title}: {giftPhrase(promo.gifts)} included</p>
+        <p className="font-display font-bold tracking-wide"><Gift size={14} className="mr-1 inline text-[#f3d27a]" />{promo.title}: {giftPhrase(promo.gifts)} included</p>
         <p className="text-white/70">Added to your order automatically at ₦0. Offer ends {prettyDate(promo.end)}.</p>
       </div>
     </div>

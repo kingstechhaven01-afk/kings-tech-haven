@@ -1,5 +1,5 @@
 import { db } from "../db";
-import { activePromo, getCampaigns, qualifiesForPromo } from "../campaigns";
+import { activePromo, getCampaigns, giftImage, qualifiesForPromo } from "../campaigns";
 import { getLoyaltySettings, pointsFor, redemptionLimit } from "./loyalty";
 
 export type QuoteInput = {
@@ -97,7 +97,7 @@ export async function quote(input: QuoteInput) {
   const qualifying = promo
     ? lines.filter((l) => !l.problem && qualifiesForPromo(promo, { name: l.name, category: products.find((x) => x.id === l.productId)?.category })).reduce((n, l) => n + l.quantity, 0)
     : 0;
-  const gifts = promo && qualifying ? promo.gifts.map((name) => ({ name, quantity: qualifying, promo: promo.title })) : [];
+  const gifts = promo && qualifying ? promo.gifts.map((name, i) => ({ name, quantity: qualifying, promo: promo.title, image: giftImage(promo, i) })) : [];
 
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
   const { coupon, discount, message: couponMessage } = await validateCoupon(input.couponCode, subtotal);

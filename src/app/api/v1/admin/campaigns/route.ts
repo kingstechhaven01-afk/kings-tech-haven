@@ -21,7 +21,7 @@ const schema = z.object({
     .max(20)
     .optional(),
   promo: z
-    .object({ enabled: z.boolean(), title: z.string().trim().min(2).max(60), start: date, end: date, gifts: list, categories: list, keywords: list, badge: z.string().trim().max(40) })
+    .object({ enabled: z.boolean(), title: z.string().trim().min(2).max(60), start: date, end: date, gifts: list, giftImages: z.array(z.string().trim().max(1000)).max(30).optional(), categories: list, keywords: list, badge: z.string().trim().max(40) })
     .optional(),
   monthly: z.object({ enabled: z.boolean(), days: z.coerce.number().int().min(1).max(28), message: z.string().trim().max(400), sendEmail: z.boolean() }).optional(),
   birthday: z

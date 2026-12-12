@@ -93,7 +93,7 @@ export async function createOrder(input: CheckoutInput) {
             quantity: l.quantity,
           })),
             // Free promo gifts as ₦0 lines, so staff see them on the order and pack them.
-            ...q.gifts.map((g) => ({ productId: null, name: `FREE GIFT: ${g.name} (${g.promo})`, sku: "PROMO-GIFT", image: null, unitPrice: 0, quantity: g.quantity })),
+            ...q.gifts.map((g) => ({ productId: null, name: `FREE GIFT: ${g.name} (${g.promo})`, sku: "PROMO-GIFT", image: g.image, unitPrice: 0, quantity: g.quantity })),
           ],
         },
         events: {
