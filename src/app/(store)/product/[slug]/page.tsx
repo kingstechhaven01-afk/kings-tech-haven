@@ -15,6 +15,8 @@ import { formatDate, formatStorage, parseSpecs } from "@/lib/format";
 import { CONDITION_LABEL } from "@/lib/constants";
 import { SITE } from "@/lib/site";
 import { db } from "@/lib/db";
+import { activePromo, getCampaigns, publicPromo, qualifiesForPromo } from "@/lib/campaigns";
+import { PromoGiftNote } from "@/components/celebrations/FestiveSpecial";
 
 export const revalidate = 120;
 
@@ -33,7 +35,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = await getProductBySlug(slug);
   if (!p) notFound();
-  const [related, s, zones] = await Promise.all([getRelatedProducts(p), getSettings(), db.deliveryZone.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, take: 3 })]);
+  const [related, s, zones, campaigns] = await Promise.all([getRelatedProducts(p), getSettings(), db.deliveryZone.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, take: 3 }), getCampaigns()]);
+  const promo = publicPromo(activePromo(campaigns));
+  const giftPromo = promo && qualifiesForPromo(promo, p) ? promo : null;
 
   const specs: [string, string][] = [
     ["Brand", p.brand?.name ?? ""],
@@ -85,6 +89,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className={`mt-2 flex items-center gap-1.5 text-sm font-semibold ${p.stock > 3 ? "text-success" : p.stock > 0 ? "text-warning" : "text-danger"}`}>
             <span className="size-2 rounded-full bg-current" />{p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? `Only ${p.stock} left in stock` : "Out of stock. WhatsApp us to pre-order."}
           </p>
+          {giftPromo && <PromoGiftNote promo={giftPromo} />}
 
           <ul className="my-5 grid grid-cols-2 gap-2 text-[13px]">
             {[p.processor, p.ramGb && `${p.ramGb}GB RAM`, formatStorage(p.storageGb) && `${formatStorage(p.storageGb)} storage`, p.screenInches && `${p.screenInches}" display`].filter(Boolean).map((x) => (

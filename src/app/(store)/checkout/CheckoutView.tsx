@@ -11,6 +11,8 @@ import { NIGERIAN_STATES } from "@/lib/constants";
 import { COUPON_KEY, type QuoteResult } from "../cart/CartView";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ShoppingBag } from "lucide-react";
+import { GiftLines } from "@/components/celebrations/GiftLines";
+import { BirthdayPicker, birthdayPayload, emptyBirthday } from "@/components/celebrations/BirthdayPicker";
 
 type Address = { id: string; label: string; fullName: string; phone: string; line1: string; line2: string | null; city: string; state: string };
 type Options = {
@@ -20,7 +22,7 @@ type Options = {
 };
 type PM = "PAYSTACK" | "FLUTTERWAVE" | "BANK_TRANSFER" | "PAY_ON_DELIVERY";
 
-export function CheckoutView({ user, addresses }: { user: { email: string; firstName: string; lastName: string; phone: string | null } | null; addresses: Address[] }) {
+export function CheckoutView({ user, addresses, askBirthday = false }: { user: { email: string; firstName: string; lastName: string; phone: string | null } | null; addresses: Address[]; askBirthday?: boolean }) {
   const { cart, ready, clearCart } = useStore();
   const router = useRouter();
   const def = addresses[0];
@@ -43,6 +45,8 @@ export function CheckoutView({ user, addresses }: { user: { email: string; first
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [birthday, setBirthday] = useState(emptyBirthday);
+  const [showBirthday, setShowBirthday] = useState(false);
 
   useEffect(() => { setCoupon(sessionStorage.getItem(COUPON_KEY)); api<Options>("/checkout/options").then(setOptions).catch(() => {}); }, []);
 
@@ -82,7 +86,7 @@ export function CheckoutView({ user, addresses }: { user: { email: string; first
     try {
       const res = await api<{ orderNumber: string; receipt: string; paymentUrl: string | null }>("/orders", {
         method: "POST",
-        json: { items, couponCode: coupon, ...form, deliveryMethod: method, paymentMethod: payment, saveAddress, source: "WEB" },
+        json: { items, couponCode: coupon, ...form, deliveryMethod: method, paymentMethod: payment, saveAddress, birthday: askBirthday ? birthdayPayload(birthday) : null, source: "WEB" },
       });
       sessionStorage.removeItem(COUPON_KEY);
       clearCart();
@@ -107,6 +111,18 @@ export function CheckoutView({ user, addresses }: { user: { email: string; first
             <div className="sm:col-span-2"><label htmlFor="fullName" className="label">Full name</label><input id="fullName" className="input" value={form.fullName} onChange={set("fullName")} autoComplete="name" required />{err("fullName")}</div>
             <div><label htmlFor="email" className="label">Email (for your receipt)</label><input id="email" type="email" className="input" value={form.email} onChange={set("email")} autoComplete="email" required />{err("email")}</div>
             <div><label htmlFor="phone" className="label">Phone / WhatsApp</label><input id="phone" type="tel" className="input" value={form.phone} onChange={set("phone")} autoComplete="tel" placeholder="080…" required />{err("phone")}</div>
+            {askBirthday && (
+              <div className="sm:col-span-2">
+                {showBirthday ? (
+                  <>
+                    <label className="label" htmlFor="co-bday-day">Your birthday (optional): we&apos;ll send you a birthday treat</label>
+                    <BirthdayPicker idPrefix="co-bday" value={birthday} onChange={setBirthday} />
+                  </>
+                ) : (
+                  <button type="button" onClick={() => setShowBirthday(true)} className="text-left text-sm text-muted hover:text-blue">🎂 <span className="font-semibold text-blue">Add your birthday</span> (optional) and we&apos;ll celebrate you with a treat.</button>
+                )}
+              </div>
+            )}
           </div>
         </section>
 
@@ -182,6 +198,7 @@ export function CheckoutView({ user, addresses }: { user: { email: string; first
             </li>
           ))}
         </ul>
+        <GiftLines gifts={quote?.gifts} />
         <dl className="mt-5 space-y-2.5 border-t border-line pt-4 text-sm">
           <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{quote ? formatNaira(quote.subtotal) : "…"}</dd></div>
           {!!quote?.discount && <div className="flex justify-between text-success"><dt>Discount ({quote.couponCode})</dt><dd>−{formatNaira(quote.discount)}</dd></div>}

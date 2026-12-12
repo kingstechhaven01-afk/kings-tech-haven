@@ -13,6 +13,8 @@ import { getHomeData } from "@/lib/services/catalog";
 import { getSettings } from "@/lib/settings";
 import { db } from "@/lib/db";
 import { SITE } from "@/lib/site";
+import { FestiveSpecial } from "@/components/celebrations/FestiveSpecial";
+import { activePromo, activeSeason, getCampaigns, publicPromo } from "@/lib/campaigns";
 
 export const revalidate = 300;
 
@@ -27,11 +29,14 @@ const TRUST = [
 ];
 
 export default async function HomePage() {
-  const [{ bestSellers, newArrivals, deals, categories, brands }, s, productCount] = await Promise.all([
+  const [{ bestSellers, newArrivals, deals, categories, brands }, s, productCount, campaigns] = await Promise.all([
     getHomeData(),
     getSettings(),
     db.product.count({ where: { status: "ACTIVE" } }),
+    getCampaigns(),
   ]);
+  const season = activeSeason(campaigns);
+  const promo = publicPromo(activePromo(campaigns));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ElectronicsStore",
@@ -50,6 +55,8 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero featured={featured} productCount={productCount} tagline={s.tagline} />
+
+      <FestiveSpecial promo={promo} season={season ? { theme: season.theme, greeting: season.greeting } : null} />
 
       {/* Trust ticker */}
       <div className="border-b border-line py-5">

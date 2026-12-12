@@ -79,7 +79,8 @@ export async function createOrder(input: CheckoutInput) {
         status: isOffline ? "PENDING" : "PENDING",
         source: input.source ?? "WEB",
         items: {
-          create: q.lines.map((l) => ({
+          create: [
+            ...q.lines.map((l) => ({
             productId: l.productId,
             name: l.name,
             sku: l.sku,
@@ -87,6 +88,9 @@ export async function createOrder(input: CheckoutInput) {
             unitPrice: l.unitPrice,
             quantity: l.quantity,
           })),
+            // Free promo gifts as ₦0 lines, so staff see them on the order and pack them.
+            ...q.gifts.map((g) => ({ productId: null, name: `FREE GIFT: ${g.name} (${g.promo})`, sku: "PROMO-GIFT", image: null, unitPrice: 0, quantity: g.quantity })),
+          ],
         },
         events: {
           create: {

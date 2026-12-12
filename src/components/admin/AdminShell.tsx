@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BarChart3, ExternalLink, FolderTree, Inbox, LogOut, Menu, Package, Settings, ShoppingCart, Tags, TicketPercent, Truck, Users, X } from "lucide-react";
+import { BarChart3, ExternalLink, FolderTree, Inbox, LogOut, Menu, Package, Settings, ShoppingCart, Tags, TicketPercent, Truck, Users, X, PartyPopper } from "lucide-react";
 import { api } from "@/lib/client";
 import { useStore } from "../store/StoreProvider";
 
@@ -15,6 +15,7 @@ const NAV = [
   { href: "/admin/brands", label: "Brands", icon: Tags },
   { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/coupons", label: "Discounts", icon: TicketPercent },
+  { href: "/admin/celebrations", label: "Celebrations", icon: PartyPopper },
   { href: "/admin/delivery", label: "Delivery fees", icon: Truck },
   { href: "/admin/messages", label: "Messages", icon: Inbox },
   { href: "/admin/settings", label: "Settings", icon: Settings },

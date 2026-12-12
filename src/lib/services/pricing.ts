@@ -1,4 +1,5 @@
 import { db } from "../db";
+import { activePromo, getCampaigns, qualifiesForPromo } from "../campaigns";
 
 export type QuoteInput = {
   items: { productId: string; quantity: number }[];
@@ -61,8 +62,9 @@ export async function quote(input: QuoteInput) {
   const ids = [...new Set(input.items.map((i) => i.productId))];
   const products = await db.product.findMany({
     where: { id: { in: ids } },
-    include: { images: { orderBy: { sortOrder: "asc" }, take: 1 } },
+    include: { images: { orderBy: { sortOrder: "asc" }, take: 1 }, category: { select: { slug: true, parent: { select: { slug: true } } } } },
   });
+  const promo = activePromo(await getCampaigns());
 
   const lines: QuoteLine[] = [];
   for (const item of input.items) {
@@ -87,6 +89,12 @@ export async function quote(input: QuoteInput) {
     });
   }
 
+  // Seasonal gift promo (e.g. free laptop bag + wireless mouse with every laptop): one set per qualifying item.
+  const qualifying = promo
+    ? lines.filter((l) => !l.problem && qualifiesForPromo(promo, { name: l.name, category: products.find((x) => x.id === l.productId)?.category })).reduce((n, l) => n + l.quantity, 0)
+    : 0;
+  const gifts = promo && qualifying ? promo.gifts.map((name) => ({ name, quantity: qualifying, promo: promo.title })) : [];
+
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
   const { coupon, discount, message: couponMessage } = await validateCoupon(input.couponCode, subtotal);
 
@@ -110,6 +118,7 @@ export async function quote(input: QuoteInput) {
     zone: zone ? { id: zone.id, name: zone.name, etaText: zone.etaText, fee: zone.fee, freeAbove: zone.freeAbove } : null,
     deliveryMessage,
     total: subtotal - discount + shippingFee,
+    gifts,
     hasProblems: lines.some((l) => l.problem) || lines.length === 0,
   };
 }

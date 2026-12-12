@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { api, ClientError } from "@/lib/client";
 import { useStore } from "../store/StoreProvider";
+import { BirthdayPicker, birthdayPayload, emptyBirthday } from "../celebrations/BirthdayPicker";
 
 type U = { id: string; email: string; firstName: string; lastName: string; role: string };
 
@@ -14,6 +15,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const { setUser, toast } = useStore();
   const [f, setF] = useState({ firstName: "", lastName: "", email: "", phone: "", password: "" });
   const [show, setShow] = useState(false);
+  const [birthday, setBirthday] = useState(emptyBirthday);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [fieldErr, setFieldErr] = useState<Record<string, string>>({});
@@ -27,7 +29,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setError("");
     setFieldErr({});
     try {
-      const payload = mode === "login" ? { email: f.email, password: f.password } : f;
+      const payload = mode === "login" ? { email: f.email, password: f.password } : { ...f, birthday: birthdayPayload(birthday) };
       const { user } = await api<{ user: U }>(`/auth/${mode}`, { method: "POST", json: payload });
       setUser(user);
       toast({ title: mode === "login" ? `Welcome back, ${user.firstName}!` : `Welcome to King's Tech Haven, ${user.firstName}!`, tone: "success" });
@@ -52,6 +54,12 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       )}
       <div><label htmlFor="em" className="label">Email address</label><input id="em" type="email" className="input" value={f.email} onChange={set("email")} autoComplete="email" required />{fe("email")}</div>
       {mode === "register" && <div><label htmlFor="ph" className="label">Phone / WhatsApp (optional)</label><input id="ph" type="tel" className="input" value={f.phone} onChange={set("phone")} autoComplete="tel" />{fe("phone")}</div>}
+      {mode === "register" && (
+        <div>
+          <label htmlFor="rg-bday-day" className="label">Birthday (optional) 🎂 <span className="font-normal text-muted">so we can celebrate you</span></label>
+          <BirthdayPicker idPrefix="rg-bday" value={birthday} onChange={setBirthday} />
+        </div>
+      )}
       <div>
         <label htmlFor="pw" className="label">Password</label>
         <div className="relative">

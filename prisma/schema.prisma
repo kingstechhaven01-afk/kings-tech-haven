@@ -288,3 +288,23 @@ model NewsletterSubscriber {
   email     String   @unique
   createdAt DateTime @default(now())
 }
+
+/// Customer birthdays, from signup, the profile page or checkout (guests too). Kept in its own table
+/// so it works for guests and never touches login data. One row per email address.
+model Birthday {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  userId          String?  @unique // set when the person has an account
+  name            String
+  phone           String?
+  day             Int // 1-31
+  month           Int // 1-12
+  year            Int? // optional
+  source          String   @default("PROFILE") // SIGNUP | PROFILE | CHECKOUT | ADMIN
+  lastGreetedYear Int? // year we last sent birthday wishes
+  lastCouponCode  String? // personal birthday treat code for lastGreetedYear
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([month, day])
+}

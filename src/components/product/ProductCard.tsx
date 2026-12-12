@@ -8,6 +8,7 @@ import { Stars } from "../ui/Stars";
 import { useStore } from "../store/StoreProvider";
 import { discountPercent, formatStorage } from "@/lib/format";
 import { CONDITION_LABEL } from "@/lib/constants";
+import { PromoBadge } from "../celebrations/PromoContext";
 
 export function ProductCard({ p, priority = false }: { p: P; priority?: boolean }) {
   const { addToCart, wishlist, toggleWishlist, compare, toggleCompare } = useStore();
@@ -26,6 +27,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
         {off > 0 && <span className="rounded-md bg-violet px-2 py-0.5 text-[10px] font-bold text-white">−{off}%</span>}
         {p.isNewArrival && !p.isBestSeller && <span className="rounded-md bg-navy px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">New</span>}
         {p.condition !== "NEW" && <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">{CONDITION_LABEL[p.condition]}</span>}
+        <PromoBadge product={p} />
       </div>
       <div className="absolute top-4 right-4 z-10 flex flex-col gap-1.5">
         <button

@@ -4,6 +4,7 @@ import { checkoutSchema } from "@/lib/validation";
 import { createOrder } from "@/lib/services/orders";
 import { initializePayment, newPaymentReference, paymentConfig } from "@/lib/payments";
 import { receiptToken } from "@/lib/auth";
+import { saveBirthday } from "@/lib/services/celebrations";
 
 /** Place an order (website or mobile). Prices are recalculated on the server. */
 export const POST = route(async (req, { user }) => {
@@ -31,6 +32,9 @@ export const POST = route(async (req, { user }) => {
       });
     }
   }
+
+  if (input.birthday)
+    await saveBirthday({ ...input.birthday, email: input.email, userId: user?.id ?? null, name: input.fullName, phone: input.phone, source: "CHECKOUT" }).catch((e) => console.error("[birthday]", e));
 
   let paymentUrl: string | null = null;
   if (input.paymentMethod === "PAYSTACK" || input.paymentMethod === "FLUTTERWAVE") {

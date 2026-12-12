@@ -7,6 +7,12 @@ const phone = z
   .min(7, "Enter a valid phone number")
   .max(20)
   .regex(/^[+\d][\d\s-]{6,}$/, "Enter a valid phone number");
+/** Birthday: day + month, year optional. Used at signup, in the profile and (optionally) at checkout. */
+export const birthdaySchema = z.object({
+  day: z.coerce.number().int().min(1, "Choose a day").max(31),
+  month: z.coerce.number().int().min(1, "Choose a month").max(12),
+  year: z.preprocess((v) => (v === "" || v === null || v === undefined ? null : Number(v)), z.number().int().min(1900).max(2100).nullable()).optional(),
+});
 const password = z.string().min(8, "Password must be at least 8 characters").max(100);
 
 export const registerSchema = z.object({
@@ -15,6 +21,7 @@ export const registerSchema = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email address"),
   phone: phone.optional().or(z.literal("")),
   password,
+  birthday: birthdaySchema.optional().nullable(),
 });
 
 export const loginSchema = z.object({
@@ -66,6 +73,7 @@ export const checkoutSchema = z
     deliveryNote: z.string().trim().max(500).optional().nullable(),
     paymentMethod: z.enum(PAYMENT_METHODS),
     saveAddress: z.boolean().optional(),
+    birthday: birthdaySchema.optional().nullable(),
     source: z.enum(["WEB", "ANDROID", "IOS"]).optional(),
   })
   .superRefine((v, ctx) => {

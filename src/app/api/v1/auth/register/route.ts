@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { ApiError, body, clientIp, rateLimit, route } from "@/lib/api";
 import { createToken, hashPassword, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
 import { registerSchema } from "@/lib/validation";
+import { saveBirthday } from "@/lib/services/celebrations";
 
 export const POST = route(async (req) => {
   rateLimit(`register:${clientIp(req)}`, 10, 15 * 60_000);
@@ -11,6 +12,8 @@ export const POST = route(async (req) => {
   const user = await db.user.create({
     data: { email: input.email, firstName: input.firstName, lastName: input.lastName, phone: input.phone || null, passwordHash: await hashPassword(input.password) },
   });
+  if (input.birthday)
+    await saveBirthday({ ...input.birthday, email: user.email, userId: user.id, name: `${user.firstName} ${user.lastName}`, phone: user.phone, source: "SIGNUP" }).catch((e) => console.error("[birthday]", e));
   const token = await createToken(user);
   const res = NextResponse.json({ ok: true, data: { token, user: { id: user.id, email: user.email, firstName: user.firstName, lastName: user.lastName, role: user.role } } }, { status: 201 });
   res.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());

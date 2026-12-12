@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { GiftLines } from "@/components/celebrations/GiftLines";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AlertTriangle, Lock, Minus, Plus, ShoppingBag, Tag, Trash2 } from "lucide-react";
@@ -12,6 +13,7 @@ export type QuoteResult = {
   lines: { productId: string; slug: string; name: string; image: string | null; unitPrice: number; quantity: number; lineTotal: number; stock: number; problem?: string }[];
   subtotal: number; discount: number; couponCode: string | null; couponMessage?: string; shippingFee: number; total: number; hasProblems: boolean;
   zone: { name: string; etaText: string; fee: number; freeAbove: number | null } | null; deliveryMessage?: string;
+  gifts?: { name: string; quantity: number; promo: string }[];
 };
 
 export const COUPON_KEY = "kth_coupon";
@@ -75,6 +77,7 @@ export function CartView() {
         </form>
         {applied && quote?.couponMessage && <p className="mt-2 text-xs text-danger">{quote.couponMessage}</p>}
         {quote?.couponCode && <p className="mt-2 flex items-center justify-between text-xs font-semibold text-success">Code {quote.couponCode} applied <button onClick={() => { setApplied(null); setCode(""); sessionStorage.removeItem(COUPON_KEY); }} className="text-muted underline">Remove</button></p>}
+        <GiftLines gifts={quote?.gifts} />
         <dl className="mt-5 space-y-2.5 text-sm">
           <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="font-semibold">{quote ? formatNaira(quote.subtotal) : "…"}</dd></div>
           {!!quote?.discount && <div className="flex justify-between text-success"><dt>Discount</dt><dd>−{formatNaira(quote.discount)}</dd></div>}
