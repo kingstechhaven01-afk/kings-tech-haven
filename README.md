@@ -124,6 +124,8 @@ docs/                         architecture, API reference for the mobile app, go
 
 Installable app + free push notifications: `docs/APP-AND-NOTIFICATIONS.md`. Google Play later: `docs/PLAY-STORE.md`.
 
+Stop the free Render "waking up" screen (cron-job.org pings `/api/ping`): `docs/KEEP-AWAKE.md`.
+
 See `docs/ARCHITECTURE.md` for how to extend the platform (mobile apps, push notifications, loyalty, live chat, delivery tracking).
 
 
