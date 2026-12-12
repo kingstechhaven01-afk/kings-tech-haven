@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { getCurrentUser, isStaff, validReceipt } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { OrderDetail } from "@/components/order/OrderDetail";
+import { NotificationsToggle } from "@/components/app/NotificationsToggle";
 
 export const metadata: Metadata = { title: "Order confirmed", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -35,6 +36,15 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
            "We've received your order and will call you to confirm."}
         </p>
       </div>
+      {!failed && order.status !== "CANCELLED" && (
+        <div className="mb-6 flex flex-col items-center gap-3 rounded-3xl border border-line bg-white p-5 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <p className="font-display font-extrabold text-navy">Follow your order on this phone</p>
+            <p className="text-sm text-muted">We&apos;ll send a notification when it&apos;s confirmed, on its way and delivered.</p>
+          </div>
+          <NotificationsToggle orderNumber={order.orderNumber} receipt={t ?? undefined} compact />
+        </div>
+      )}
       <OrderDetail order={order} bank={{ bankName: s.bankName, bankAccountName: s.bankAccountName, bankAccountNumber: s.bankAccountNumber }} />
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link href={`/track-order?order=${order.orderNumber}`} className="btn-dark">Track this order</Link>

@@ -4,6 +4,8 @@ import { ApiError } from "../api";
 import { quote, type QuoteInput } from "./pricing";
 import { sendOrderEmail } from "../mailer";
 import { notifyOwnerOfOrder } from "../notify";
+import { pushToPerson } from "../push";
+import { ORDER_STATUS_LABEL } from "../constants";
 import { getSettings } from "../settings";
 import { redeemForOrder, reverseOrderRewards, settleOrderRewards } from "./loyalty";
 
@@ -149,6 +151,7 @@ export async function markOrderPaid(orderId: string, amountPaid: number, provide
     },
   });
   sendOrderEmail(orderId, "paid").catch((e) => console.error("[mail]", e));
+  pushOrderUpdate(updated, "Payment received. Thank you!", "We're getting your order ready.").catch((e) => console.error("[push]", e));
   notifyOwnerOfOrder(orderId, "paid").catch((e) => console.error("[order-alert]", e));
   return updated;
 }
@@ -181,7 +184,10 @@ export async function updateOrderStatus(orderId: string, status: string, note?: 
       data: { status, events: { create: { status, note: note || null } } },
     });
   });
-  if (notify && order.status !== status) sendOrderEmail(orderId, "status").catch((e) => console.error("[mail]", e));
+  if (notify && order.status !== status) {
+    sendOrderEmail(orderId, "status").catch((e) => console.error("[mail]", e));
+    pushOrderUpdate(updated, ORDER_STATUS_LABEL[status] ?? status, note || STATUS_PUSH_TEXT[status] || "Tap to see the latest on your order.").catch((e) => console.error("[push]", e));
+  }
   // King Points: credit on delivery, give back / take back on cancellation.
   if (status === "DELIVERED") await settleOrderRewards(orderId).catch((e) => console.error("[rewards]", e));
   if (status === "CANCELLED" && order.status !== "CANCELLED") await reverseOrderRewards(orderId, "was cancelled").catch((e) => console.error("[rewards]", e));
@@ -198,4 +204,22 @@ export async function getOrderForTracking(orderNumber: string, emailOrPhone: str
   const digits = (s: string) => s.replace(/\D/g, "").slice(-10);
   const matches = order.email === key || (digits(key).length >= 10 && digits(order.phone) === digits(key));
   return matches ? order : null;
+}
+
+const STATUS_PUSH_TEXT: Record<string, string> = {
+  CONFIRMED: "Your order is confirmed. We'll let you know when it's on the way.",
+  PROCESSING: "We're preparing your order now.",
+  SHIPPED: "Your order is on its way to you.",
+  OUT_FOR_DELIVERY: "Our rider is on the way. Please keep your phone close.",
+  READY_FOR_PICKUP: "Your order is ready for pickup at our Mission Road store.",
+  DELIVERED: "Delivered! Enjoy your new tech, and thank you for shopping with us.",
+  CANCELLED: "Your order was cancelled. Call or WhatsApp us if this is a surprise.",
+};
+
+/** Order news on the customer's phone (if they turned on notifications as a customer or followed this order). */
+async function pushOrderUpdate(o: { orderNumber: string; userId: string | null; email: string }, headline: string, body: string) {
+  await pushToPerson(
+    { userId: o.userId, email: o.email },
+    { title: `Order ${o.orderNumber}: ${headline}`, body, url: `/track-order?order=${o.orderNumber}`, tag: `order-${o.orderNumber}` },
+  );
 }

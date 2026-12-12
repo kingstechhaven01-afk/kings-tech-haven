@@ -16,6 +16,7 @@ import { PromoProvider } from "@/components/celebrations/PromoContext";
 import { CelebrationBanner } from "@/components/celebrations/CelebrationBanner";
 import { SeasonDecor } from "@/components/celebrations/SeasonDecor";
 import { after } from "next/server";
+import { InstallPrompt } from "@/components/app/InstallPrompt";
 
 // Birthday wishes + monthly emails run once a day, started by the first visit of the day (free, no cron needed).
 let lastDailyCheck = "";
@@ -54,6 +55,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <WhatsAppButton number={s.whatsapp} />
       <AssistantWidget />
       <MobileTabBar />
+      <InstallPrompt />
     </div>
   );
 }

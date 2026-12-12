@@ -122,6 +122,8 @@ scripts/smoke-test.ts         end-to-end test
 docs/                         architecture, API reference for the mobile app, go-live checklist
 ```
 
+Installable app + free push notifications: `docs/APP-AND-NOTIFICATIONS.md`. Google Play later: `docs/PLAY-STORE.md`.
+
 See `docs/ARCHITECTURE.md` for how to extend the platform (mobile apps, push notifications, loyalty, live chat, delivery tracking).
 
 

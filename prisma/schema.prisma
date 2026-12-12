@@ -40,6 +40,8 @@ model User {
   notifications Notification[]
   // Services booking (repairs, setup, installs, protection plans)
   serviceBookings ServiceBooking[]
+  // Stage 3: phones that get push notifications
+  pushSubscriptions PushSubscription[]
 }
 
 model Address {
@@ -482,4 +484,40 @@ model AdPlacement {
   updatedAt    DateTime  @updatedAt
 
   @@index([slot, isActive])
+}
+
+// ── Stage 3: installable app (PWA) and free web push notifications ──
+
+/** One phone or computer that said "yes" to notifications. Works for guests too (no account needed). */
+model PushSubscription {
+  id            String    @id @default(cuid())
+  endpoint      String    @unique // the browser's push address (Google, Apple, Mozilla…)
+  p256dh        String
+  auth          String
+  userId        String? // set when the person is signed in
+  user          User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email         String? // guests: email from an order they asked to follow, so order updates reach them
+  platform      String? // ANDROID | IOS | DESKTOP | OTHER (for the admin counts)
+  installed     Boolean   @default(false) // opened from the home-screen app
+  failCount     Int       @default(0)
+  lastSuccessAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([email])
+}
+
+/** Every notification the admin sent from Admin → App & notifications, with how many phones it reached. */
+model PushBroadcast {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  url       String?
+  image     String?
+  audience  String   @default("ALL") // ALL | CUSTOMERS | STAFF
+  sent      Int      @default(0)
+  failed    Int      @default(0)
+  sentBy    String?
+  createdAt DateTime @default(now())
 }

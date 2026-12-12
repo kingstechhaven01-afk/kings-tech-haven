@@ -3,6 +3,7 @@ import { sendMail } from "../mailer";
 import { formatNaira } from "../format";
 import { SITE } from "../site";
 import { getLoyaltySettings } from "./loyalty";
+import { pushToPerson } from "../push";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -40,6 +41,13 @@ export async function checkPriceDrops(productIds?: string[]) {
         }),
       ),
     ]);
+    const one = items[0];
+    pushToPerson(
+      { userId },
+      items.length === 1
+        ? { title: `Price drop: ${one.product.name}`, body: `Now ${formatNaira(one.product.price)} (was ${formatNaira(one.priceWhenSaved!)}). Tap to grab it.`, url: `/product/${one.product.slug}`, tag: "price-drop" }
+        : { title: `${items.length} wishlist items just got cheaper`, body: items.map((i) => i.product.name).slice(0, 3).join(", "), url: "/wishlist", tag: "price-drop" },
+    ).catch((e) => console.error("[price-drop push]", e));
     const u = items[0].user;
     const list = items
       .map((i) => `<li style="margin:8px 0"><a href="${SITE.url}/product/${i.product.slug}" style="color:#152CFF;font-weight:600">${esc(i.product.name)}</a><br>Now <b>${formatNaira(i.product.price)}</b> <s style="color:#8a8fb5">${formatNaira(i.priceWhenSaved!)}</s></li>`)

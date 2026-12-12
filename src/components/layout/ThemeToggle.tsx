@@ -2,9 +2,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/** Inline script (in the root layout) sets the theme before paint, so there is no white flash at night. */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem('kth-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
-
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const [dark, setDark] = useState<boolean | null>(null);
   useEffect(() => {

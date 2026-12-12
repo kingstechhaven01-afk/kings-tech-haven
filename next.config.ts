@@ -44,7 +44,15 @@ const nextConfig: NextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // The app's service worker must always be checked for updates.
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Service-Worker-Allowed", value: "/" }, { key: "Content-Type", value: "application/javascript; charset=utf-8" }] },
+    ];
+  },
+  async rewrites() {
+    // Google Play app link check (docs/PLAY-STORE.md).
+    return [{ source: "/.well-known/assetlinks.json", destination: "/api/v1/app/assetlinks" }];
   },
 };
 

@@ -3,6 +3,7 @@ import { db } from "./db";
 import { SITE } from "./site";
 import { formatNaira } from "./format";
 import { PAYMENT_METHOD_LABEL } from "./constants";
+import { pushToStaff } from "./push";
 
 /**
  * Instant new-order alerts for the shop owner, all free:
@@ -10,6 +11,7 @@ import { PAYMENT_METHOD_LABEL } from "./constants";
  *     shown in Admin → Settings → "Order alerts on your phone". Install the free "ntfy" app, subscribe.
  *  2. Telegram (optional): set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID on the server.
  *  3. Email (optional): ADMIN_NOTIFY_EMAIL + RESEND_API_KEY (sent by mailer.ts).
+ *  4. Push to the KTH app on the owner's/staff phones (turn on notifications while signed in as admin).
  * Alerts never block or break checkout: every failure is only logged.
  */
 const TOPIC_KEY = "orderAlertTopic";
@@ -67,6 +69,9 @@ export async function notifyOwnerOfOrder(orderId: string, kind: "placed" | "paid
         signal: AbortSignal.timeout(10_000),
       }),
     );
+
+  // 4. The KTH app itself: owner/staff phones that turned on notifications while signed in as admin.
+  tasks.push(pushToStaff({ title, body: `${o.items.map((i) => `${i.name} × ${i.quantity}`).join(", ")} · ${o.fullName}`, url: `/admin/orders/${o.id}`, tag: `admin-order-${o.id}` }));
 
   const results = await Promise.allSettled(tasks);
   for (const r of results) if (r.status === "rejected") console.error("[order-alert]", r.reason);

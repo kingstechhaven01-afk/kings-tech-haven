@@ -5,6 +5,7 @@ import { randomBytes } from "node:crypto";
 import { db } from "../db";
 import { SITE } from "../site";
 import { sendMail } from "../mailer";
+import { broadcast, pushToPerson } from "../push";
 import { getSettings } from "../settings";
 import { getOrderAlertTopic } from "../notify";
 import { formatNaira } from "../format";
@@ -194,7 +195,7 @@ export async function runDailyJobsOnce(force = false) {
       }
     }
   }
-  const result = { skipped: false, birthdays: 0, birthdayEmails: 0, monthlyEmails: 0 };
+  const result = { skipped: false, birthdays: 0, birthdayEmails: 0, monthlyEmails: 0, birthdayPushes: 0, monthlyPush: 0 };
   const c = await getCampaigns();
   const emailOn = !!process.env.RESEND_API_KEY;
 
@@ -203,6 +204,12 @@ export async function runDailyJobsOnce(force = false) {
     result.birthdays = today.length;
     for (const b of today) {
       const code = await ensureBirthdayTreat(b, c);
+      // Free birthday wish on their phone (works even without the email service).
+      const pushed = await pushToPerson(
+        { userId: b.userId, email: b.email },
+        { title: `Happy Birthday, ${b.name.split(" ")[0]}! 🎂`, body: code ? `${c.birthday.message.slice(0, 200)} Your treat code: ${code}` : c.birthday.message.slice(0, 300), url: "/", tag: "birthday" },
+      ).catch((e) => (console.error("[birthday push]", e), { sent: 0 }));
+      if (pushed.sent) result.birthdayPushes++;
       if (emailOn && c.birthday.sendEmail) {
         const r = await sendBirthdayEmail(b, code, c).catch(() => ({ sent: false }));
         if (r.sent) result.birthdayEmails++;
@@ -211,6 +218,7 @@ export async function runDailyJobsOnce(force = false) {
     if (today.length) await alertOwnerOfBirthdays(today).catch((e) => console.error("[birthday-alert]", e));
   }
 
+  if (c.monthly.enabled) result.monthlyPush = await sendMonthlyPush(c).catch((e) => (console.error("[monthly-push]", e), 0));
   if (emailOn && c.monthly.enabled && c.monthly.sendEmail) result.monthlyEmails = await sendMonthlyEmails(c).catch((e) => (console.error("[monthly-email]", e), 0));
   return result;
 }
@@ -264,4 +272,17 @@ async function sendMonthlyEmails(c: Campaigns) {
   const value = JSON.stringify(state);
   await db.setting.upsert({ where: { key: MONTHLY_KEY }, create: { key: MONTHLY_KEY, value }, update: { value } });
   return sent;
+}
+
+/** One "Welcome to <month>" notification to every app user, once per month (free, unlike email). */
+const MONTHLY_PUSH_KEY = "jobs.monthlyPush";
+async function sendMonthlyPush(c: Campaigns) {
+  const t = lagosToday();
+  const monthKey = `${t.y}-${t.m}`;
+  const row = await db.setting.findUnique({ where: { key: MONTHLY_PUSH_KEY } });
+  if (row?.value === monthKey) return 0;
+  await db.setting.upsert({ where: { key: MONTHLY_PUSH_KEY }, create: { key: MONTHLY_PUSH_KEY, value: monthKey }, update: { value: monthKey } });
+  if (t.d > Math.max(1, c.monthly.days)) return 0; // month already well under way: skip, try again next month
+  const r = await broadcast({ title: `Welcome to ${MONTHS[t.m - 1]}! 👑`, body: c.monthly.message.slice(0, 300), url: "/", tag: "monthly" }, "ALL", "Automatic monthly welcome");
+  return r.sent;
 }

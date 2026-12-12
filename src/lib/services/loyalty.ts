@@ -1,4 +1,5 @@
 import { randomBytes } from "crypto";
+import { pushNotificationRow } from "../push";
 import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { db } from "../db";
@@ -134,7 +135,8 @@ export async function addPoints(tx: Tx, userId: string, points: number, type: st
 }
 
 async function notify(tx: Tx, userId: string, type: string, title: string, body?: string, href?: string) {
-  await tx.notification.create({ data: { userId, type, title, body, href } });
+  const n = await tx.notification.create({ data: { userId, type, title, body, href } });
+  pushNotificationRow(n.id); // also to their phone, if they turned notifications on
 }
 
 export async function findReferrer(code?: string | null) {
