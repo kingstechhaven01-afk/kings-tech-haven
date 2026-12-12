@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BadgeCheck, MapPin, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { BadgeCheck, Crown, MapPin, MessageSquareReply, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { getProductBySlug, getRelatedProducts } from "@/lib/services/catalog";
 import { getSettings } from "@/lib/settings";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -17,6 +17,10 @@ import { SITE } from "@/lib/site";
 import { db } from "@/lib/db";
 import { activePromo, getCampaigns, publicPromo, qualifiesForPromo } from "@/lib/campaigns";
 import { PromoGiftNote } from "@/components/celebrations/FestiveSpecial";
+import { getLoyaltySettings, parseImages, pointsFor } from "@/lib/services/loyalty";
+import { formatNaira } from "@/lib/format";
+import { RecentlyViewed, TrackView } from "@/components/product/RecentlyViewed";
+import { ReviewPhotos } from "@/components/product/ReviewPhotos";
 
 export const revalidate = 120;
 
@@ -35,9 +39,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = await getProductBySlug(slug);
   if (!p) notFound();
-  const [related, s, zones, campaigns] = await Promise.all([getRelatedProducts(p), getSettings(), db.deliveryZone.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, take: 3 }), getCampaigns()]);
+  const [related, s, zones, campaigns, loyalty] = await Promise.all([getRelatedProducts(p), getSettings(), db.deliveryZone.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, take: 3 }), getCampaigns(), getLoyaltySettings()]);
   const promo = publicPromo(activePromo(campaigns));
   const giftPromo = promo && qualifiesForPromo(promo, p) ? promo : null;
+  const earn = pointsFor(p.price, loyalty);
+  const reviews = p.reviews.map((r) => ({ ...r, photos: parseImages(r.images) }));
+  const allPhotos = reviews.flatMap((r) => r.photos).slice(0, 12);
 
   const specs: [string, string][] = [
     ["Brand", p.brand?.name ?? ""],
@@ -69,6 +76,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <TrackView id={p.id} />
       <div className="container-x py-5">
         <Breadcrumbs items={[{ label: "Shop", href: "/shop" }, ...(p.category.parent ? [{ label: p.category.parent.name, href: `/category/${p.category.parent.slug}` }] : []), { label: p.category.name, href: `/category/${p.category.slug}` }, { label: p.name }]} />
       </div>
@@ -86,6 +94,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {p.shortDescription && <p className="mt-3 text-[15px] text-muted">{p.shortDescription}</p>}
 
           <div className="mt-5"><Price price={p.price} compareAt={p.compareAtPrice} size="lg" /></div>
+          {earn > 0 && <a href="/rewards" className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet"><Crown size={13} /> Earn {earn.toLocaleString()} King Points ({formatNaira(earn * loyalty.pointValueNaira)}) with this purchase</a>}
           <p className={`mt-2 flex items-center gap-1.5 text-sm font-semibold ${p.stock > 3 ? "text-success" : p.stock > 0 ? "text-warning" : "text-danger"}`}>
             <span className="size-2 rounded-full bg-current" />{p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? `Only ${p.stock} left in stock` : "Out of stock. WhatsApp us to pre-order."}
           </p>
@@ -129,22 +138,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div>
           <h2 className="h-display text-3xl">Customer reviews</h2>
           {p.ratingCount > 0 && <div className="mt-3 flex items-center gap-3"><span className="font-display text-4xl font-extrabold text-navy">{p.ratingAvg.toFixed(1)}</span><div><Stars value={p.ratingAvg} size={16} /><p className="text-xs text-muted">Based on {p.ratingCount} ratings</p></div></div>}
-          <div className="mt-5"><ReviewForm slug={p.slug} /></div>
+          {allPhotos.length > 0 && <div className="mt-5"><p className="mb-2 text-xs font-bold tracking-wide text-muted uppercase">Photos from customers</p><ReviewPhotos photos={allPhotos} size={64} /></div>}
+          <div className="mt-5"><ReviewForm slug={p.slug} reviewPoints={loyalty.enabled ? loyalty.reviewPoints : 0} photoPoints={loyalty.enabled ? loyalty.photoReviewPoints : 0} /></div>
         </div>
         <ul className="space-y-3">
-          {p.reviews.length === 0 && <li className="text-sm text-muted">No written reviews yet. Be the first!</li>}
-          {p.reviews.map((r) => (
+          {reviews.length === 0 && <li className="text-sm text-muted">No written reviews yet. Be the first!</li>}
+          {reviews.map((r) => (
             <li key={r.id} className="card p-5">
               <div className="flex items-center justify-between gap-2"><Stars value={r.rating} size={14} /><span className="text-xs text-muted">{formatDate(r.createdAt)}</span></div>
               {r.title && <p className="mt-2 font-semibold text-navy">{r.title}</p>}
               <p className="mt-1 text-sm text-ink">{r.body}</p>
-              <p className="mt-2 text-xs text-muted">{r.name}</p>
+              {r.photos.length > 0 && <div className="mt-3"><ReviewPhotos photos={r.photos} /></div>}
+              <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">{r.name}{r.isVerifiedBuyer && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700"><BadgeCheck size={12} /> Verified buyer</span>}</p>
+              {r.adminReply && <div className="mt-3 rounded-xl bg-cloud px-4 py-3 text-sm"><p className="flex items-center gap-1.5 text-xs font-bold text-navy"><MessageSquareReply size={13} className="text-blue" /> King&apos;s Tech Haven replied</p><p className="mt-1 text-ink">{r.adminReply}</p></div>}
             </li>
           ))}
         </ul>
       </section>
 
       <ProductRail eyebrow="You may also like" title="Related products" href={`/category/${p.category.slug}`} products={related} />
+      <RecentlyViewed excludeId={p.id} />
     </>
   );
 }

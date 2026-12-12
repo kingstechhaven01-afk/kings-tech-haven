@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { GitCompareArrows, Heart, ShoppingBag } from "lucide-react";
+import { Eye, GitCompareArrows, Heart, ShoppingBag } from "lucide-react";
+import { openQuickView } from "./QuickView";
 import type { ProductCard as P } from "@/lib/services/catalog";
 import { Price } from "../ui/Price";
 import { Stars } from "../ui/Stars";
@@ -47,6 +48,15 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
           className={`grid size-9 place-items-center rounded-full border bg-white/90 backdrop-blur transition md:opacity-0 md:group-hover:opacity-100 ${comparing ? "border-blue/30 text-blue md:opacity-100" : "border-line text-navy/60 hover:text-blue"}`}
         >
           <GitCompareArrows size={15} />
+        </button>
+        <button
+          type="button"
+          onClick={() => openQuickView(p.slug)}
+          aria-label={`Quick view ${p.name}`}
+          title="Quick view"
+          className="grid size-9 place-items-center rounded-full border border-line bg-white/90 text-navy/60 backdrop-blur transition hover:text-blue md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+        >
+          <Eye size={15} />
         </button>
       </div>
 

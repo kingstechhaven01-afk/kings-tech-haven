@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { Building2, CreditCard, Loader2, Lock, MapPin, ShieldCheck, Store, Truck, Wallet } from "lucide-react";
+import { Building2, CreditCard, Crown, Loader2, Lock, MapPin, ShieldCheck, Store, Truck, Wallet } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
 import { api, ClientError } from "@/lib/client";
 import { formatNaira } from "@/lib/format";
@@ -42,6 +42,7 @@ export function CheckoutView({ user, addresses, askBirthday = false }: { user: {
   const [options, setOptions] = useState<Options | null>(null);
   const [quote, setQuote] = useState<QuoteResult | null>(null);
   const [coupon, setCoupon] = useState<string | null>(null);
+  const [usePoints, setUsePoints] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -54,10 +55,10 @@ export function CheckoutView({ user, addresses, askBirthday = false }: { user: {
   useEffect(() => {
     if (!ready || !items.length) return;
     const t = setTimeout(() => {
-      api<QuoteResult>("/checkout/quote", { method: "POST", json: { items, couponCode: coupon, deliveryMethod: method, state: form.state, city: form.city } }).then(setQuote).catch(() => {});
+      api<QuoteResult>("/checkout/quote", { method: "POST", json: { items, couponCode: coupon, deliveryMethod: method, state: form.state, city: form.city, usePoints } }).then(setQuote).catch(() => {});
     }, 250);
     return () => clearTimeout(t);
-  }, [items, coupon, method, form.state, form.city, ready]);
+  }, [items, coupon, method, form.state, form.city, ready, usePoints]);
 
   const podAllowed = !!options && (method === "PICKUP" || options.payments.PAY_ON_DELIVERY.states.map((s) => s.toLowerCase()).includes(form.state.toLowerCase()));
   useEffect(() => { if (payment === "PAY_ON_DELIVERY" && !podAllowed) setPayment(null); }, [podAllowed, payment]);
@@ -86,7 +87,7 @@ export function CheckoutView({ user, addresses, askBirthday = false }: { user: {
     try {
       const res = await api<{ orderNumber: string; receipt: string; paymentUrl: string | null }>("/orders", {
         method: "POST",
-        json: { items, couponCode: coupon, ...form, deliveryMethod: method, paymentMethod: payment, saveAddress, birthday: askBirthday ? birthdayPayload(birthday) : null, source: "WEB" },
+        json: { items, couponCode: coupon, ...form, deliveryMethod: method, paymentMethod: payment, saveAddress, birthday: askBirthday ? birthdayPayload(birthday) : null, source: "WEB", usePoints: usePoints && !!quote?.pointsApplied },
       });
       sessionStorage.removeItem(COUPON_KEY);
       clearCart();
@@ -202,9 +203,26 @@ export function CheckoutView({ user, addresses, askBirthday = false }: { user: {
         <dl className="mt-5 space-y-2.5 border-t border-line pt-4 text-sm">
           <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{quote ? formatNaira(quote.subtotal) : "…"}</dd></div>
           {!!quote?.discount && <div className="flex justify-between text-success"><dt>Discount ({quote.couponCode})</dt><dd>−{formatNaira(quote.discount)}</dd></div>}
+          {!!quote?.pointsDiscount && <div className="flex justify-between text-violet"><dt>King Points ({quote.pointsApplied.toLocaleString()} pts)</dt><dd>−{formatNaira(quote.pointsDiscount)}</dd></div>}
           <div className="flex justify-between"><dt className="text-muted">Delivery</dt><dd>{method === "PICKUP" ? "Free pickup" : quote?.zone ? (quote.shippingFee ? formatNaira(quote.shippingFee) : "Free") : "Enter address"}</dd></div>
           <div className="flex justify-between border-t border-line pt-3"><dt className="font-semibold">Total</dt><dd className="font-display text-xl font-extrabold text-navy">{quote ? formatNaira(quote.total) : "…"}</dd></div>
         </dl>
+        {quote?.points && quote.points.balance > 0 && (
+          <label className={`mt-4 flex gap-3 rounded-2xl border-2 p-3.5 text-sm transition ${quote.points.maxPoints > 0 ? "cursor-pointer" : "opacity-60"} ${usePoints && quote.pointsApplied ? "border-violet bg-violet-50/60" : "border-line"}`}>
+            <input type="checkbox" className="mt-0.5 size-4 accent-[#7200FF]" checked={usePoints} disabled={quote.points.maxPoints <= 0} onChange={(e) => setUsePoints(e.target.checked)} />
+            <span>
+              <span className="flex items-center gap-1.5 font-semibold text-navy"><Crown size={14} className="text-violet" /> Use my King Points</span>
+              <span className="block text-xs text-muted">
+                {quote.points.maxPoints > 0
+                  ? `Save ${formatNaira(quote.points.maxNaira)} with ${quote.points.maxPoints.toLocaleString()} of your ${quote.points.balance.toLocaleString()} points.`
+                  : quote.points.balance < quote.points.minRedeemPoints
+                    ? `You have ${quote.points.balance.toLocaleString()} points. You can spend them from ${quote.points.minRedeemPoints.toLocaleString()}.`
+                    : "Points can't be used on this order."}
+              </span>
+            </span>
+          </label>
+        )}
+        {!!quote?.pointsToEarn && <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-violet"><Crown size={13} /> {user ? `You'll earn ${quote.pointsToEarn.toLocaleString()} King Points when this order is delivered.` : `Sign in to earn ${quote.pointsToEarn.toLocaleString()} King Points on this order.`}</p>}
         {formError && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-danger">{formError}</p>}
         <button disabled={busy || !quote || quote.hasProblems} className="btn-primary btn-lg mt-5 w-full">
           {busy ? <Loader2 size={17} className="animate-spin" /> : <Lock size={16} />} {payment === "PAYSTACK" || payment === "FLUTTERWAVE" ? `Pay ${quote ? formatNaira(quote.total) : ""}` : "Place order"}

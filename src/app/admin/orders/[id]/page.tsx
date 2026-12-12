@@ -34,6 +34,8 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
             <dl className="space-y-1.5 border-t border-line px-5 py-4 text-sm">
               <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{formatNaira(o.subtotal)}</dd></div>
               {o.discount > 0 && <div className="flex justify-between"><dt className="text-muted">Discount ({o.couponCode})</dt><dd>−{formatNaira(o.discount)}</dd></div>}
+              {o.pointsDiscount > 0 && <div className="flex justify-between"><dt className="text-muted">King Points ({o.pointsRedeemed} pts)</dt><dd>−{formatNaira(o.pointsDiscount)}</dd></div>}
+              {o.pointsEarned > 0 && <div className="flex justify-between"><dt className="text-muted">Points earned (on delivery)</dt><dd>+{o.pointsEarned} pts</dd></div>}
               <div className="flex justify-between"><dt className="text-muted">Delivery</dt><dd>{formatNaira(o.shippingFee)}</dd></div>
               <div className="flex justify-between text-base font-bold"><dt>Total</dt><dd>{formatNaira(o.total)}</dd></div>
             </dl>

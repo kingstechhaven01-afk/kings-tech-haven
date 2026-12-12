@@ -22,6 +22,7 @@ export const registerSchema = z.object({
   phone: phone.optional().or(z.literal("")),
   password,
   birthday: birthdaySchema.optional().nullable(),
+  referralCode: z.string().trim().max(20).optional().or(z.literal("")),
 });
 
 export const loginSchema = z.object({
@@ -56,6 +57,7 @@ export const quoteSchema = z.object({
   deliveryMethod: z.enum(["DELIVERY", "PICKUP"]).default("DELIVERY"),
   state: z.string().max(40).optional().nullable(),
   city: z.string().max(80).optional().nullable(),
+  usePoints: z.boolean().optional(),
 });
 
 export const checkoutSchema = z
@@ -75,6 +77,7 @@ export const checkoutSchema = z
     saveAddress: z.boolean().optional(),
     birthday: birthdaySchema.optional().nullable(),
     source: z.enum(["WEB", "ANDROID", "IOS"]).optional(),
+    usePoints: z.boolean().optional(),
   })
   .superRefine((v, ctx) => {
     if (v.deliveryMethod === "DELIVERY") {
@@ -84,10 +87,17 @@ export const checkoutSchema = z
     }
   });
 
+// Review photos must be ones uploaded through our own upload endpoint (database store or our Cloudinary).
+const reviewPhotoUrl = z
+  .string()
+  .max(500)
+  .refine((u) => u.startsWith("/api/v1/images/") || /^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/.+\/kings-tech-haven\/reviews\//.test(u) || u.startsWith("/uploads/reviews/"), "Please upload photos with the photo button.");
+
 export const reviewSchema = z.object({
   rating: z.number().int().min(1).max(5),
   title: z.string().trim().max(100).optional(),
   body: z.string().trim().min(10, "Please write at least a short sentence").max(2000),
+  images: z.array(reviewPhotoUrl).max(3, "Up to 3 photos").optional(),
 });
 
 export const contactSchema = z.object({

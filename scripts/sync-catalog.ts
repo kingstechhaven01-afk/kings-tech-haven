@@ -104,6 +104,15 @@ async function main() {
   console.log(`Created ${created}, updated ${updated}. Real photos found: ${found}. Still drawings: ${noPhoto.length}.`);
   if (noPhoto.length) console.log(`No photo yet for: ${noPhoto.join("; ")}`);
   if (fullRun && !found) console.log("No photo site could be reached from this server; prices were applied and photos will be tried again next deploy.");
+
+  // Wishlist price-drop alerts for any price this update lowered (each drop is announced once).
+  try {
+    const { checkPriceDrops } = await import("../src/lib/services/alerts");
+    const r = await checkPriceDrops();
+    if (r.alerted) console.log(`Price-drop alerts sent for ${r.alerted} wishlist item(s).`);
+  } catch (e) {
+    console.error("Price-drop check skipped:", (e as Error).message);
+  }
 }
 
 main()

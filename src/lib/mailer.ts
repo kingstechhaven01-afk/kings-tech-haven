@@ -59,6 +59,7 @@ export async function sendOrderEmail(orderId: string, kind: "placed" | "paid" | 
   <table style="width:100%;border-collapse:collapse;font-size:14px">${rows}
   <tr><td style="padding:6px 0">Subtotal</td><td style="text-align:right">${formatNaira(order.subtotal)}</td></tr>
   ${order.discount ? `<tr><td>Discount</td><td style="text-align:right">−${formatNaira(order.discount)}</td></tr>` : ""}
+  ${order.pointsDiscount ? `<tr><td>King Points (${order.pointsRedeemed})</td><td style="text-align:right">−${formatNaira(order.pointsDiscount)}</td></tr>` : ""}
   <tr><td style="padding:6px 0">Delivery</td><td style="text-align:right">${order.deliveryMethod === "PICKUP" ? "Store pickup" : formatNaira(order.shippingFee)}</td></tr>
   <tr><td style="padding:8px 0;font-weight:700">Total</td><td style="text-align:right;font-weight:700">${formatNaira(order.total)}</td></tr></table>
   <p style="font-size:14px">Payment: ${PAYMENT_METHOD_LABEL[order.paymentMethod]}</p>

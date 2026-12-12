@@ -7,7 +7,7 @@ import type { StoreSettings } from "@/lib/site";
 
 const COLS = [
   { title: "Shop", links: [["All products", "/shop"], ["Laptops", "/category/laptops"], ["Smartphones", "/category/smartphones"], ["Tablets", "/category/tablets"], ["Gaming", "/category/gaming"], ["Accessories", "/category/accessories"]] },
-  { title: "Customer care", links: [["Track your order", "/track-order"], ["My account", "/account"], ["Wishlist", "/wishlist"], ["Compare products", "/compare"], ["FAQs", "/faq"], ["Contact us", "/contact"]] },
+  { title: "Customer care", links: [["Track your order", "/track-order"], ["My account", "/account"], ["King Points rewards", "/rewards"], ["Refer a friend", "/account/rewards"], ["Wishlist", "/wishlist"], ["Compare products", "/compare"], ["FAQs", "/faq"], ["Contact us", "/contact"]] },
   { title: "Company", links: [["About King's Tech Haven", "/about"], ["Warranty & returns", "/warranty-returns"], ["Privacy policy", "/privacy"], ["Terms of service", "/terms"]] },
 ];
 

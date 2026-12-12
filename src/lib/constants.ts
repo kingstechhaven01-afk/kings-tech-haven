@@ -65,3 +65,18 @@ export const SORT_OPTIONS = [
   { value: "rating", label: "Top rated" },
   { value: "popular", label: "Best selling" },
 ] as const;
+
+/** Cookie set by an invite link (/r/CODE) so the referral survives browsing before sign-up. Not secret. */
+export const REF_COOKIE = "kth_ref";
+
+export const POINTS_TYPE_LABEL: Record<string, string> = {
+  SIGNUP: "Welcome bonus",
+  ORDER: "Purchase",
+  REDEEM: "Used at checkout",
+  REDEEM_REFUND: "Points returned",
+  REVERSAL: "Points reversed",
+  REFERRAL: "Friend referral",
+  REFERRAL_WELCOME: "Invite gift",
+  REVIEW: "Review reward",
+  ADJUST: "Adjustment by store",
+};

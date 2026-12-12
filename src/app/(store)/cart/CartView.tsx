@@ -4,6 +4,7 @@ import { GiftLines } from "@/components/celebrations/GiftLines";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AlertTriangle, Lock, Minus, Plus, ShoppingBag, Tag, Trash2 } from "lucide-react";
+import { Crown } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
 import { api } from "@/lib/client";
 import { formatNaira } from "@/lib/format";
@@ -14,6 +15,8 @@ export type QuoteResult = {
   subtotal: number; discount: number; couponCode: string | null; couponMessage?: string; shippingFee: number; total: number; hasProblems: boolean;
   zone: { name: string; etaText: string; fee: number; freeAbove: number | null } | null; deliveryMessage?: string;
   gifts?: { name: string; quantity: number; promo: string }[];
+  points: null | { balance: number; maxPoints: number; maxNaira: number; applied: number; discount: number; minRedeemPoints: number; pointValueNaira: number };
+  pointsDiscount: number; pointsApplied: number; pointsToEarn: number;
 };
 
 export const COUPON_KEY = "kth_coupon";
@@ -84,6 +87,7 @@ export function CartView() {
           <div className="flex justify-between"><dt className="text-muted">Delivery</dt><dd className="text-right text-muted">Calculated at checkout</dd></div>
           <div className="flex justify-between border-t border-line pt-3 text-base"><dt className="font-semibold">Total</dt><dd className="font-display text-xl font-extrabold text-navy">{quote ? formatNaira(quote.subtotal - quote.discount) : "…"}</dd></div>
         </dl>
+          {!!quote?.pointsToEarn && <p className="flex items-center gap-1.5 mt-4 rounded-xl bg-violet-50 px-3 py-2 text-xs font-semibold text-violet"><Crown size={13} /> This order earns {quote.pointsToEarn.toLocaleString()} King Points{quote.points ? (quote.points.maxPoints > 0 ? `. You can use ${formatNaira(quote.points.maxNaira)} of your points at checkout.` : "") : ". Sign in to collect them."}</p>}
         <Link href="/checkout" aria-disabled={quote?.hasProblems} className={`btn-primary btn-lg mt-5 w-full ${quote?.hasProblems ? "pointer-events-none opacity-50" : ""}`}><Lock size={16} /> Proceed to checkout</Link>
         {quote?.hasProblems && <p className="mt-2 text-center text-xs text-danger">Please fix the items marked above.</p>}
         <p className="mt-3 text-center text-xs text-muted">Pay with card, bank transfer, USSD or on pickup.</p>

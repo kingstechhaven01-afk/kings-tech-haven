@@ -1,5 +1,6 @@
 import { db } from "../db";
 import { activePromo, getCampaigns, qualifiesForPromo } from "../campaigns";
+import { getLoyaltySettings, pointsFor, redemptionLimit } from "./loyalty";
 
 export type QuoteInput = {
   items: { productId: string; quantity: number }[];
@@ -7,6 +8,9 @@ export type QuoteInput = {
   deliveryMethod?: "DELIVERY" | "PICKUP";
   state?: string | null;
   city?: string | null;
+  /** Signed-in customer (for King Points). Never taken from the request body. */
+  userId?: string | null;
+  usePoints?: boolean;
 };
 
 export type QuoteLine = {
@@ -107,17 +111,43 @@ export async function quote(input: QuoteInput) {
     if (zone) shippingFee = zone.freeAbove != null && subtotal - discount >= zone.freeAbove ? 0 : zone.fee;
   }
 
+  // King Points: what this basket earns, and what the customer may spend (capped to protect profit).
+  const loyalty = await getLoyaltySettings();
+  let points: null | { balance: number; maxPoints: number; maxNaira: number; applied: number; discount: number; minRedeemPoints: number; pointValueNaira: number } = null;
+  let pointsDiscount = 0;
+  let pointsApplied = 0;
+  if (loyalty.enabled && input.userId) {
+    const [acct, floors] = await Promise.all([
+      db.loyaltyAccount.findUnique({ where: { userId: input.userId }, select: { balance: true } }),
+      db.productPricing.findMany({ where: { productId: { in: ids } }, select: { productId: true, floorPrice: true } }),
+    ]);
+    const balance = acct?.balance ?? 0;
+    // Lines without a private floor price count at their selling price, so points can't eat into them either way beyond the % cap.
+    const floorTotal = floors.length ? lines.reduce((sum, l) => sum + (floors.find((f) => f.productId === l.productId)?.floorPrice ?? 0) * l.quantity, 0) : 0;
+    const limit = redemptionLimit(balance, subtotal - discount, floorTotal, loyalty);
+    if (input.usePoints && limit.maxPoints > 0) {
+      pointsApplied = limit.maxPoints;
+      pointsDiscount = limit.maxNaira;
+    }
+    points = { balance, ...limit, applied: pointsApplied, discount: pointsDiscount, minRedeemPoints: loyalty.minRedeemPoints, pointValueNaira: loyalty.pointValueNaira };
+  }
+  const pointsToEarn = pointsFor(subtotal - discount - pointsDiscount, loyalty);
+
   return {
     lines,
     subtotal,
     discount,
+    points,
+    pointsDiscount,
+    pointsApplied,
+    pointsToEarn,
     couponCode: coupon?.code ?? null,
     couponId: coupon?.id ?? null,
     couponMessage,
     shippingFee,
     zone: zone ? { id: zone.id, name: zone.name, etaText: zone.etaText, fee: zone.fee, freeAbove: zone.freeAbove } : null,
     deliveryMessage,
-    total: subtotal - discount + shippingFee,
+    total: subtotal - discount - pointsDiscount + shippingFee,
     gifts,
     hasProblems: lines.some((l) => l.problem) || lines.length === 0,
   };

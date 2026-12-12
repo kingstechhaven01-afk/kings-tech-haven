@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { CartDrawer } from "@/components/store/CartDrawer";
 import { CompareBar } from "@/components/store/CompareBar";
+import { QuickView } from "@/components/product/QuickView";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 import { Interactions } from "@/components/motion/Interactions";
@@ -49,6 +50,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <Footer s={s} />
       <CartDrawer />
       <CompareBar />
+      <QuickView />
       <WhatsAppButton number={s.whatsapp} />
       <AssistantWidget />
       <MobileTabBar />

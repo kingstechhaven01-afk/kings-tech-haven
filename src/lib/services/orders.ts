@@ -5,6 +5,7 @@ import { quote, type QuoteInput } from "./pricing";
 import { sendOrderEmail } from "../mailer";
 import { notifyOwnerOfOrder } from "../notify";
 import { getSettings } from "../settings";
+import { redeemForOrder, reverseOrderRewards, settleOrderRewards } from "./loyalty";
 
 export function newOrderNumber() {
   const d = new Date();
@@ -26,10 +27,11 @@ export type CheckoutInput = QuoteInput & {
   paymentMethod: "PAYSTACK" | "FLUTTERWAVE" | "BANK_TRANSFER" | "PAY_ON_DELIVERY";
   userId?: string | null;
   source?: string;
+  usePoints?: boolean;
 };
 
 export async function createOrder(input: CheckoutInput) {
-  const q = await quote(input);
+  const q = await quote({ ...input, userId: input.userId ?? null, usePoints: !!input.usePoints && !!input.userId });
   if (q.lines.length === 0) throw new ApiError(400, "Your cart is empty.");
   const bad = q.lines.find((l) => l.problem);
   if (bad) throw new ApiError(409, `${bad.name}: ${bad.problem}. Please update your cart.`);
@@ -74,6 +76,8 @@ export async function createOrder(input: CheckoutInput) {
         shippingFee: q.shippingFee,
         total: q.total,
         couponCode: q.couponCode,
+        pointsRedeemed: q.pointsApplied,
+        pointsDiscount: q.pointsDiscount,
         paymentMethod: input.paymentMethod,
         paymentStatus: input.paymentMethod === "BANK_TRANSFER" ? "AWAITING_CONFIRMATION" : "PENDING",
         status: isOffline ? "PENDING" : "PENDING",
@@ -106,6 +110,7 @@ export async function createOrder(input: CheckoutInput) {
       },
       include: { items: true },
     });
+    if (input.userId && q.pointsApplied > 0) await redeemForOrder(tx, input.userId, q.pointsApplied, created.id, orderNumber);
     if (input.userId) await tx.cartItem.deleteMany({ where: { userId: input.userId } });
     return created;
   });
@@ -177,6 +182,9 @@ export async function updateOrderStatus(orderId: string, status: string, note?: 
     });
   });
   if (notify && order.status !== status) sendOrderEmail(orderId, "status").catch((e) => console.error("[mail]", e));
+  // King Points: credit on delivery, give back / take back on cancellation.
+  if (status === "DELIVERED") await settleOrderRewards(orderId).catch((e) => console.error("[rewards]", e));
+  if (status === "CANCELLED" && order.status !== "CANCELLED") await reverseOrderRewards(orderId, "was cancelled").catch((e) => console.error("[rewards]", e));
   return updated;
 }
 

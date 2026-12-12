@@ -6,7 +6,7 @@ import { ORDER_STATUS_LABEL, PAYMENT_METHOD_LABEL, PAYMENT_STATUS_LABEL } from "
 export type OrderData = {
   orderNumber: string; status: string; paymentStatus: string; paymentMethod: string; deliveryMethod: string; createdAt: string | Date;
   fullName: string; phone: string; email: string; addressLine1: string; addressLine2: string | null; city: string; state: string;
-  subtotal: number; discount: number; shippingFee: number; total: number; couponCode: string | null;
+  subtotal: number; discount: number; shippingFee: number; total: number; couponCode: string | null; pointsDiscount?: number; pointsRedeemed?: number; pointsEarned?: number;
   items: { id: string; name: string; image: string | null; unitPrice: number; quantity: number }[];
   events: { id: string; status: string; note: string | null; createdAt: string | Date }[];
 };
@@ -91,6 +91,8 @@ export function OrderDetail({ order, bank }: { order: OrderData; bank?: { bankNa
           <dl className="mt-3 space-y-2 border-t border-line pt-3 text-sm">
             <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{formatNaira(order.subtotal)}</dd></div>
             {order.discount > 0 && <div className="flex justify-between text-success"><dt>Discount {order.couponCode && `(${order.couponCode})`}</dt><dd>−{formatNaira(order.discount)}</dd></div>}
+            {!!order.pointsDiscount && <div className="flex justify-between text-violet"><dt>King Points ({order.pointsRedeemed} pts)</dt><dd>−{formatNaira(order.pointsDiscount)}</dd></div>}
+            {!!order.pointsEarned && <div className="flex justify-between text-violet"><dt>King Points earned</dt><dd>+{order.pointsEarned}</dd></div>}
             <div className="flex justify-between"><dt className="text-muted">Delivery</dt><dd>{order.deliveryMethod === "PICKUP" ? "Store pickup" : order.shippingFee ? formatNaira(order.shippingFee) : "Free"}</dd></div>
             <div className="flex justify-between text-base font-bold"><dt>Total</dt><dd className="font-display text-navy">{formatNaira(order.total)}</dd></div>
           </dl>

@@ -1,5 +1,5 @@
 import { ApiError, ok, route } from "@/lib/api";
-import { saveImage } from "@/lib/storage";
+import { cloudinaryEnabled, saveImage } from "@/lib/storage";
 
 export const POST = route(async (req) => {
   const form = await req.formData();
@@ -8,12 +8,11 @@ export const POST = route(async (req) => {
   const urls: string[] = [];
   for (const f of files.slice(0, 10)) {
     try {
-      urls.push(await saveImage(f));
+      urls.push(await saveImage(f, "PRODUCT"));
     } catch (e) {
       throw new ApiError(400, (e as Error).message);
     }
   }
-  // persistent=false warns the admin that photos live on the server disk (lost on free hosts after restarts).
-  const persistent = !!(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
-  return ok({ urls, persistent }, 201);
+  // Photos are now always kept (Cloudinary, or the database when Cloudinary isn't set up).
+  return ok({ urls, persistent: true, storage: cloudinaryEnabled() ? "cloudinary" : "database" }, 201);
 }, { auth: "staff" });

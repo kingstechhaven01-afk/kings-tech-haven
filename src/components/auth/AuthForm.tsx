@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Eye, EyeOff, Gift, Loader2 } from "lucide-react";
 import { api, ClientError } from "@/lib/client";
 import { useStore } from "../store/StoreProvider";
 import { BirthdayPicker, birthdayPayload, emptyBirthday } from "../celebrations/BirthdayPicker";
@@ -13,7 +13,15 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
   const sp = useSearchParams();
   const { setUser, toast } = useStore();
-  const [f, setF] = useState({ firstName: "", lastName: "", email: "", phone: "", password: "" });
+  const [f, setF] = useState({ firstName: "", lastName: "", email: "", phone: "", password: "", referralCode: "" });
+  const [showRef, setShowRef] = useState(false);
+  // Invite link (?ref=CODE or the cookie set by /r/CODE) fills in the referral code.
+  useEffect(() => {
+    if (mode !== "register") return;
+    const fromCookie = document.cookie.split(/;\s*/).find((c) => c.startsWith("kth_ref="))?.slice(8);
+    const code = (sp.get("ref") || (fromCookie ? decodeURIComponent(fromCookie) : "")).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+    if (code) { setF((x) => ({ ...x, referralCode: code })); setShowRef(true); }
+  }, [mode, sp]);
   const [show, setShow] = useState(false);
   const [birthday, setBirthday] = useState(emptyBirthday);
   const [busy, setBusy] = useState(false);
@@ -30,9 +38,10 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setFieldErr({});
     try {
       const payload = mode === "login" ? { email: f.email, password: f.password } : { ...f, birthday: birthdayPayload(birthday) };
-      const { user } = await api<{ user: U }>(`/auth/${mode}`, { method: "POST", json: payload });
+      const { user, rewards } = await api<{ user: U; rewards?: { signupBonus: number; friendReward: number } }>(`/auth/${mode}`, { method: "POST", json: payload });
       setUser(user);
-      toast({ title: mode === "login" ? `Welcome back, ${user.firstName}!` : `Welcome to King's Tech Haven, ${user.firstName}!`, tone: "success" });
+      const bonus = (rewards?.signupBonus ?? 0) + (rewards?.friendReward ?? 0);
+      toast({ title: mode === "login" ? `Welcome back, ${user.firstName}!` : `Welcome to King's Tech Haven, ${user.firstName}!`, body: bonus ? `${bonus} King Points have been added to your account.` : undefined, tone: "success" });
       router.replace(safeNext ?? (user.role === "CUSTOMER" ? "/account" : "/admin"));
       router.refresh();
     } catch (err) {
@@ -60,6 +69,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           <BirthdayPicker idPrefix="rg-bday" value={birthday} onChange={setBirthday} />
         </div>
       )}
+      {mode === "register" && (showRef ? (
+        <div><label htmlFor="rc" className="label">Referral code (optional)</label><input id="rc" className="input uppercase tracking-wider" value={f.referralCode} onChange={(e) => setF((x) => ({ ...x, referralCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20) }))} autoComplete="off" />{f.referralCode && <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-violet"><Gift size={12} /> Your welcome gift will be added when you join.</p>}{fe("referralCode")}</div>
+      ) : (
+        <button type="button" onClick={() => setShowRef(true)} className="flex items-center gap-1.5 text-xs font-semibold text-blue"><Gift size={13} /> Have a referral code?</button>
+      ))}
       <div>
         <label htmlFor="pw" className="label">Password</label>
         <div className="relative">

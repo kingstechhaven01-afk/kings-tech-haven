@@ -32,6 +32,12 @@ model User {
   wishlist     WishlistItem[]
   cartItems    CartItem[]
   reviews      Review[]
+  // Stage 2: rewards, referrals and alerts
+  loyalty       LoyaltyAccount?
+  pointsHistory PointsTransaction[]
+  referralsMade Referral[]       @relation("Referrer")
+  referredBy    Referral?        @relation("Referred")
+  notifications Notification[]
 }
 
 model Address {
@@ -153,8 +159,16 @@ model Review {
   rating    Int
   title     String?
   body      String
-  isVisible Boolean  @default(true)
+  isVisible Boolean  @default(true) // true only when status is APPROVED
+  status          String    @default("APPROVED") // PENDING | APPROVED | REJECTED
+  images          String    @default("[]") // JSON list of photo URLs from the customer
+  isVerifiedBuyer Boolean   @default(false) // bought this product from us
+  adminReply      String? // the store's public reply
+  pointsAwarded   Int       @default(0)
+  moderatedAt     DateTime?
   createdAt DateTime @default(now())
+
+  @@index([status])
 }
 
 model WishlistItem {
@@ -163,6 +177,8 @@ model WishlistItem {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   productId String
   product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  priceWhenSaved Int? // price when the customer saved it; used for price-drop alerts
+  lastAlertPrice Int? // last price we alerted them about (so each drop alerts once)
   createdAt DateTime @default(now())
 
   @@unique([userId, productId])
@@ -206,6 +222,10 @@ model Order {
   paidAt           DateTime?
   status           String       @default("PENDING") // see ORDER_STATUSES
   source           String       @default("WEB") // WEB | ANDROID | IOS | ADMIN
+  pointsRedeemed   Int          @default(0) // King Points the customer spent on this order
+  pointsDiscount   Int          @default(0) // Naira value of those points (already taken off total)
+  pointsEarned     Int          @default(0) // points credited when the order was delivered
+  rewardsSettledAt DateTime?
   items            OrderItem[]
   events           OrderEvent[]
   createdAt        DateTime     @default(now())
@@ -307,4 +327,73 @@ model Birthday {
   updatedAt       DateTime @updatedAt
 
   @@index([month, day])
+}
+
+// ── Stage 2: King Points loyalty, referrals, alerts and image storage ──
+
+/** A customer's King Points wallet and their personal referral code. */
+model LoyaltyAccount {
+  userId         String   @id
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  referralCode   String   @unique
+  balance        Int      @default(0)
+  lifetimeEarned Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+/** Every change to a points balance, so the history always adds up. */
+model PointsTransaction {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  points    Int // positive = earned, negative = spent or reversed
+  type      String // SIGNUP | ORDER | REDEEM | REDEEM_REFUND | REVERSAL | REFERRAL | REFERRAL_WELCOME | REVIEW | ADJUST
+  note      String?
+  orderId   String?
+  reviewId  String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([orderId])
+}
+
+model Referral {
+  id           String    @id @default(cuid())
+  referrerId   String
+  referrer     User      @relation("Referrer", fields: [referrerId], references: [id], onDelete: Cascade)
+  referredId   String    @unique
+  referred     User      @relation("Referred", fields: [referredId], references: [id], onDelete: Cascade)
+  status       String    @default("PENDING") // PENDING | REWARDED | CANCELLED
+  orderId      String?
+  rewardPoints Int       @default(0)
+  rewardedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([referrerId])
+}
+
+/** In-app alerts (price drops, points earned…). The mobile app can show these as push notifications later. */
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String // PRICE_DROP | POINTS | REFERRAL | REVIEW
+  title     String
+  body      String?
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+}
+
+/** Free photo storage used when Cloudinary keys are not set: photos live in the database so they survive redeploys. */
+model StoredImage {
+  id        String   @id @default(cuid())
+  mime      String
+  data      Bytes
+  size      Int
+  kind      String   @default("PRODUCT") // PRODUCT | REVIEW
+  createdAt DateTime @default(now())
 }

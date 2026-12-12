@@ -6,12 +6,13 @@ import { RevenueChart } from "@/components/admin/RevenueChart";
 import { formatDate, formatNaira } from "@/lib/format";
 import { StatusPill } from "@/components/order/OrderDetail";
 import { ORDER_STATUS_LABEL, PAYMENT_METHOD_LABEL } from "@/lib/constants";
+import { db } from "@/lib/db";
 
 export const metadata = { title: "Dashboard" };
 
 export default async function AdminDashboard({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
   const days = [7, 30, 90].includes(Number((await searchParams).days)) ? Number((await searchParams).days) : 30;
-  const a = await getAnalytics(days);
+  const [a, pendingReviews] = await Promise.all([getAnalytics(days), db.review.count({ where: { status: "PENDING" } })]);
   const methodTotal = Object.values(a.byMethod).reduce((s, v) => s + v, 0) || 1;
   const tiles = [
     { label: "Revenue (paid)", value: formatNaira(a.revenue), icon: Wallet, change: a.revenueChange },
@@ -27,6 +28,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
         subtitle={`Sales and activity for the last ${days} days`}
         action={<div className="flex rounded-full border border-line bg-white p-1 text-xs font-semibold">{[7, 30, 90].map((d) => <Link key={d} href={`/admin?days=${d}`} className={`rounded-full px-3 py-1.5 ${d === days ? "bg-navy text-white" : "text-navy hover:bg-cloud"}`}>{d} days</Link>)}</div>}
       />
+      {pendingReviews > 0 && <Link href="/admin/reviews" className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 hover:bg-amber-100"><span>⭐ {pendingReviews} customer review{pendingReviews === 1 ? "" : "s"} waiting for your approval</span><ArrowUpRight size={16} /></Link>}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         {tiles.map((t) => {
           const body = (

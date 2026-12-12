@@ -8,6 +8,7 @@ import { ScrollStory } from "@/components/home/ScrollStory";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Marquee } from "@/components/motion/Marquee";
 import { ProductRail } from "@/components/product/ProductRail";
+import { RecentlyViewed } from "@/components/product/RecentlyViewed";
 import { AskAiBanner } from "@/components/assistant/AskAiBanner";
 import { getHomeData } from "@/lib/services/catalog";
 import { getSettings } from "@/lib/settings";
@@ -71,6 +72,7 @@ export default async function HomePage() {
 
       <BentoCategories categories={cats} />
       <ProductRail eyebrow="Customers love these" title="Best sellers" href="/shop?sort=popular" products={bestSellers} />
+      <RecentlyViewed />
       <DealOfTheDay deals={deals} fallback={bestSellers} />
       <ScrollStory />
 
