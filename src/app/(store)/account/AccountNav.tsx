@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Crown, Heart, LayoutDashboard, LogOut, MapPin, Package, Shield, UserCog } from "lucide-react";
+import { Crown, Heart, LayoutDashboard, LogOut, MapPin, Package, Shield, UserCog, Wrench } from "lucide-react";
 import { api } from "@/lib/client";
 import { useStore } from "@/components/store/StoreProvider";
 
@@ -12,6 +12,7 @@ export function AccountNav({ name, email, isStaff }: { name: string; email: stri
   const links = [
     { href: "/account", label: "Overview", icon: LayoutDashboard },
     { href: "/account/orders", label: "My orders", icon: Package },
+    { href: "/account/bookings", label: "Service bookings", icon: Wrench },
     { href: "/account/rewards", label: "King Points", icon: Crown },
     { href: "/wishlist", label: "Wishlist", icon: Heart },
     { href: "/account/addresses", label: "Addresses", icon: MapPin },

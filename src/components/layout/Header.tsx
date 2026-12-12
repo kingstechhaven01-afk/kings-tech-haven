@@ -18,6 +18,7 @@ const NAV = [
   { href: "/category/gaming", label: "Gaming" },
   { href: "/category/accessories", label: "Accessories", mega: true },
   { href: "/shop?sale=1", label: "Deals" },
+  { href: "/services", label: "Services" },
   { href: "/compare", label: "Compare" },
   { href: "/contact", label: "Support" },
 ];

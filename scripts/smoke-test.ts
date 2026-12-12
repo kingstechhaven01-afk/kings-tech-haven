@@ -200,6 +200,72 @@ function expect(cond: unknown, msg: string) { if (!cond) throw new Error(msg); }
     const c = await call("/admin/loyalty/adjust", { token, json: { email: friendEmail, points: 25, note: "hack" } }); expect(c.status === 403, `customer got ${c.status}`);
   });
 
+  console.log("\nServices & bookings");
+  let svc: any, bookingRef = "", bookingId = "";
+  const tomorrow = new Date(Date.now() + 36 * 3600_000).toISOString().slice(0, 10);
+  await test("services list (starter services added)", async () => { const r = await call("/services"); expect(r.data.length >= 10 && r.data[0].priceLabel, "no services"); svc = r.data.find((x: any) => x.slug === "laptop-repair") ?? r.data[0]; });
+  await test("booking needs an address for pickup", async () => {
+    const r = await call("/bookings", { json: { service: svc.slug, fullName: "Ada Obi", email: "ada@example.com", phone: "08031234567", device: "HP EliteBook 840 G5", issue: "Screen flickers", preferredDate: tomorrow, preferredTime: "MORNING", mode: "PICKUP" } });
+    expect(r.status === 422, `status ${r.status}`);
+  });
+  await test("past dates are refused", async () => {
+    const r = await call("/bookings", { json: { service: svc.slug, fullName: "Ada Obi", email: "ada@example.com", phone: "08031234567", device: "HP", issue: "Screen flickers", preferredDate: "2020-01-01", preferredTime: "MORNING", mode: "WALK_IN" } });
+    expect(r.status === 422, `status ${r.status}`);
+  });
+  await test("signed-in customer books a repair", async () => {
+    const r = await call("/bookings", { token, json: { service: svc.slug, fullName: "Test Buyer", email, phone: "08031234567", device: "HP EliteBook 840 G5", issue: "Screen flickers and battery drains fast", preferredDate: tomorrow, preferredTime: "AFTERNOON", mode: "WALK_IN" } });
+    expect(r.status === 201 && /^SRV-[A-Z0-9]{6}$/.test(r.data.reference), JSON.stringify(r.body)); bookingRef = r.data.reference;
+  });
+  await test("booking shows in the customer's account and by reference", async () => {
+    const mine = await call("/bookings", { token }); expect(mine.data.some((b: any) => b.reference === bookingRef), "not in account");
+    const pub = await call(`/bookings/${bookingRef}`); expect(pub.data.serviceName && pub.data.adminNote === undefined, "public view");
+  });
+  await test("admin sees booking, sets price + status", async () => {
+    const l = await call("/admin/bookings", { token: adminToken }); const b = l.data.find((x: any) => x.reference === bookingRef); expect(b, "not in admin"); bookingId = b.id;
+    const u = await call(`/admin/bookings/${bookingId}`, { method: "PATCH", token: adminToken, json: { status: "CONFIRMED", quotedPrice: 25000, adminNote: "Screen in stock" } });
+    expect(u.data.status === "CONFIRMED" && u.data.quotedPrice === 25000, JSON.stringify(u.body));
+    const pub = await call(`/bookings/${bookingRef}`); expect(pub.data.quotedPrice === 25000 && pub.data.statusLabel === "Confirmed", "customer view");
+  });
+  await test("customer cannot open admin bookings", async () => { const r = await call("/admin/bookings", { token }); expect(r.status === 403, `status ${r.status}`); });
+  await test("admin adds, edits and hides a service", async () => {
+    const c = await call("/admin/services", { token: adminToken, json: { name: "Smoke Test Service", category: "REPAIR", summary: "A test service for checks", priceType: "FIXED", price: 7000, isActive: true } });
+    expect(c.status === 201, JSON.stringify(c.body));
+    const bad = await call("/admin/services", { token: adminToken, json: { name: "No price", category: "REPAIR", summary: "Missing a price here", priceType: "FIXED", price: null } }); expect(bad.status === 422, `no-price ${bad.status}`);
+    await call(`/admin/services/${c.data.id}`, { method: "PUT", token: adminToken, json: { name: "Smoke Test Service", category: "REPAIR", summary: "A test service for checks", priceType: "FIXED", price: 7000, isActive: false } });
+    const pub = await call("/services"); expect(!pub.data.some((x: any) => x.id === c.data.id), "hidden service still public");
+    await call(`/admin/services/${c.data.id}`, { method: "DELETE", token: adminToken });
+  });
+
+  console.log("\nSponsored ads");
+  let adId = "", boostId = "";
+  await test("admin creates a home banner; it appears with a click counter link", async () => {
+    const bad = await call("/admin/ads", { token: adminToken, json: { advertiser: "Oraimo", slot: "HOME_TOP", title: "FreePods", href: "javascript:alert(1)" } }); expect(bad.status === 422, `bad link ${bad.status}`);
+    const r = await call("/admin/ads", { token: adminToken, json: { advertiser: "Oraimo Nigeria", slot: "HOME_TOP", title: "FreePods 4", href: "/category/accessories", isActive: true, priority: 5 } });
+    expect(r.status === 201, JSON.stringify(r.body)); adId = r.data.id;
+    const pub = await call("/ads?slot=HOME_TOP"); expect(pub.data[0]?.id === adId && pub.data[0].href === `/api/v1/ads/${adId}/click`, JSON.stringify(pub.data));
+  });
+  await test("views and clicks are counted; click forwards to the link", async () => {
+    await call("/ads/impressions", { json: { ids: [adId, adId] } });
+    const res = await fetch(`${BASE}/api/v1/ads/${adId}/click`, { redirect: "manual" }); expect(res.status === 302 && (res.headers.get("location") ?? "").endsWith("/category/accessories"), `redirect ${res.status} ${res.headers.get("location")}`);
+    const l = await call("/admin/ads", { token: adminToken }); const a = l.data.find((x: any) => x.id === adId); expect(a.impressions === 1 && a.clicks === 1, `${a.impressions}/${a.clicks}`);
+  });
+  await test("ended ads stop showing", async () => {
+    await call(`/admin/ads/${adId}`, { method: "PUT", token: adminToken, json: { advertiser: "Oraimo Nigeria", slot: "HOME_TOP", title: "FreePods 4", href: "/category/accessories", isActive: true, endsAt: "2025-01-31" } });
+    const pub = await call("/ads?slot=HOME_TOP"); expect(!pub.data.some((x: any) => x.id === adId), "expired ad still live");
+  });
+  await test("sponsored product boost shows on its own category only", async () => {
+    const r = await call("/admin/ads", { token: adminToken, json: { advertiser: "HP Nigeria", slot: "PRODUCT_BOOST", title: "HP boost", productId: product.id } });
+    expect(r.status === 201, JSON.stringify(r.body)); boostId = r.data.id;
+    const here = await call("/ads?slot=PRODUCT_BOOST&category=laptops"); expect(here.data.some((p: any) => p.adId === boostId), "not on laptops");
+    const there = await call("/ads?slot=PRODUCT_BOOST&category=smartphones"); expect(!there.data.some((p: any) => p.adId === boostId), "laptop boosted on phones");
+  });
+  await test("customer cannot manage ads; rate card + advertiser enquiry", async () => {
+    const c = await call("/admin/ads", { token, json: { advertiser: "x", slot: "HOME_TOP", title: "x", href: "/" } }); expect(c.status === 403, `customer ${c.status}`);
+    const card = await call("/admin/ads/rate-card"); expect(card.data.rows.length > 0, "rate card");
+    const e = await call("/advertise", { json: { name: "Brand Rep", company: "Oraimo", email: "rep@example.com", phone: "08030000000", interest: "Home page top banner" } }); expect(e.status === 201, JSON.stringify(e.body));
+    for (const id of [adId, boostId]) await call(`/admin/ads/${id}`, { method: "DELETE", token: adminToken });
+  });
+
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 })();

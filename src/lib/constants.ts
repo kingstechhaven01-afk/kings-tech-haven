@@ -80,3 +80,42 @@ export const POINTS_TYPE_LABEL: Record<string, string> = {
   REVIEW: "Review reward",
   ADJUST: "Adjustment by store",
 };
+
+// ---- Services booking ----
+export const SERVICE_CATEGORIES = ["REPAIR", "SETUP", "SOFTWARE", "INSTALLATION", "PROTECTION", "BUSINESS"] as const;
+export const SERVICE_CATEGORY_LABEL: Record<string, string> = {
+  REPAIR: "Repairs",
+  SETUP: "Setup & data transfer",
+  SOFTWARE: "Software",
+  INSTALLATION: "CCTV, solar & networks",
+  PROTECTION: "Protection plans",
+  BUSINESS: "Business IT",
+};
+export const SERVICE_PRICE_TYPES = ["FIXED", "FROM", "QUOTE"] as const;
+export const BOOKING_STATUSES = ["NEW", "CONFIRMED", "IN_PROGRESS", "READY", "COMPLETED", "CANCELLED"] as const;
+export const BOOKING_STATUS_LABEL: Record<string, string> = {
+  NEW: "Received",
+  CONFIRMED: "Confirmed",
+  IN_PROGRESS: "Being worked on",
+  READY: "Ready for collection",
+  COMPLETED: "Completed",
+  CANCELLED: "Cancelled",
+};
+export const BOOKING_MODES = ["WALK_IN", "PICKUP", "ON_SITE"] as const;
+export const BOOKING_MODE_LABEL: Record<string, string> = {
+  WALK_IN: "I'll bring it to the shop",
+  PICKUP: "Pick it up from me (Benin City)",
+  ON_SITE: "Come to my home / office",
+};
+export const BOOKING_TIMES = ["MORNING", "AFTERNOON", "EVENING"] as const;
+export const BOOKING_TIME_LABEL: Record<string, string> = { MORNING: "Morning (9am – 12pm)", AFTERNOON: "Afternoon (12pm – 4pm)", EVENING: "Evening (4pm – 7pm)" };
+
+// ---- Sponsored placements ----
+export const AD_SLOTS = ["HOME_TOP", "HOME_MIDDLE", "CATEGORY_BANNER", "PRODUCT_BOOST"] as const;
+export type AdSlot = (typeof AD_SLOTS)[number];
+export const AD_SLOT_LABEL: Record<string, string> = {
+  HOME_TOP: "Home page: top banner",
+  HOME_MIDDLE: "Home page: middle banners",
+  CATEGORY_BANNER: "Category page banner",
+  PRODUCT_BOOST: "Sponsored product (top of listings)",
+};

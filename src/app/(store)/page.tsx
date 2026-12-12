@@ -16,6 +16,10 @@ import { db } from "@/lib/db";
 import { SITE } from "@/lib/site";
 import { FestiveSpecial } from "@/components/celebrations/FestiveSpecial";
 import { activePromo, activeSeason, getCampaigns, publicPromo } from "@/lib/campaigns";
+import { getAds } from "@/lib/services/ads";
+import { listServices, servicePriceLabel } from "@/lib/services/bookings";
+import { SponsoredBanner } from "@/components/ads/SponsoredBanner";
+import { ServiceIcon } from "@/components/services/ServiceIcon";
 
 export const revalidate = 300;
 
@@ -30,12 +34,16 @@ const TRUST = [
 ];
 
 export default async function HomePage() {
-  const [{ bestSellers, newArrivals, deals, categories, brands }, s, productCount, campaigns] = await Promise.all([
+  const [{ bestSellers, newArrivals, deals, categories, brands }, s, productCount, campaigns, topAds, midAds, services] = await Promise.all([
     getHomeData(),
     getSettings(),
     db.product.count({ where: { status: "ACTIVE" } }),
     getCampaigns(),
+    getAds("HOME_TOP").catch(() => []),
+    getAds("HOME_MIDDLE", { take: 2 }).catch(() => []),
+    listServices().catch(() => []),
   ]);
+  const homeServices = [...services.filter((x) => x.isFeatured), ...services.filter((x) => !x.isFeatured)].slice(0, 4);
   const season = activeSeason(campaigns);
   const promo = publicPromo(activePromo(campaigns));
   const jsonLd = {
@@ -70,8 +78,15 @@ export default async function HomePage() {
         </Marquee>
       </div>
 
+      {topAds[0] && <section className="container-x pt-8" data-reveal><SponsoredBanner ad={topAds[0]} /></section>}
+
       <BentoCategories categories={cats} />
       <ProductRail eyebrow="Customers love these" title="Best sellers" href="/shop?sort=popular" products={bestSellers} />
+      {midAds.length > 0 && (
+        <section className={`container-x grid gap-4 py-6 ${midAds.length > 1 ? "md:grid-cols-2" : ""}`}>
+          {midAds.map((a) => <div key={a.id} data-reveal><SponsoredBanner ad={a} size={midAds.length > 1 ? "card" : "wide"} /></div>)}
+        </section>
+      )}
       <RecentlyViewed />
       <DealOfTheDay deals={deals} fallback={bestSellers} />
       <ScrollStory />
@@ -99,6 +114,27 @@ export default async function HomePage() {
           <div className="absolute top-1/2 -right-4 z-10 aspect-square w-[54%] -translate-y-1/2 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-110 group-hover:rotate-2"><Image src="/products/laptop-silver.svg" alt="" fill sizes="25vw" className="object-contain" /></div>
         </Link>
       </section>
+
+      {homeServices.length > 0 && (
+        <section className="container-x py-10">
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div><p className="eyebrow" data-reveal>Repairs, setup &amp; installation</p><h2 className="h-display mt-2 text-3xl sm:text-4xl" data-reveal>Our technicians, at your service.</h2></div>
+            <Link href="/services" className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-blue sm:flex">All services <ArrowUpRight size={15} /></Link>
+          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {homeServices.map((x, i) => (
+              <li key={x.id} data-reveal style={{ "--i": i } as React.CSSProperties}>
+                <Link href={`/services/book?service=${x.slug}`} data-spotlight className="card group flex h-full flex-col p-4 transition hover:border-blue/40 sm:p-5">
+                  <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-blue to-violet text-white"><ServiceIcon name={x.icon} size={20} /></span>
+                  <span className="mt-4 text-sm font-semibold text-navy group-hover:text-blue sm:text-[15px]">{x.name}</span>
+                  <span className="mt-auto pt-2 text-xs font-bold text-blue">{servicePriceLabel(x)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/services" className="btn-outline mt-4 w-full sm:hidden">See all services</Link>
+        </section>
+      )}
 
       <ProductRail eyebrow="Limited time" title="Hot deals" href="/shop?sale=1" products={deals} />
       <AskAiBanner />

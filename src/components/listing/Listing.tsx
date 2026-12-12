@@ -5,12 +5,22 @@ import { SORT_OPTIONS } from "@/lib/constants";
 import { ProductGrid } from "../product/ProductCard";
 import { ActiveFilters, Filters, MobileFilters, SortSelect } from "./Filters";
 import { EmptyState } from "../ui/EmptyState";
+import { getAds, getSponsoredProducts } from "@/lib/services/ads";
+import { SponsoredProducts } from "../ads/SponsoredProducts";
+import { SponsoredBanner } from "../ads/SponsoredBanner";
 
 type SP = Record<string, string | string[] | undefined>;
 
 export async function Listing({ searchParams, category, basePath }: { searchParams: SP; category?: string; basePath: string }) {
   const q = parseProductQuery({ ...searchParams, ...(category ? { category } : {}) });
-  const [result, facets] = await Promise.all([listProducts(q), getFacets(q)]);
+  // Sponsored placements only on the first page of an unfiltered/sorted browse, never on search-like filtered views.
+  const showAds = (q.page ?? 1) <= 1 && !searchParams.q;
+  const [result, facets, sponsored, banners] = await Promise.all([
+    listProducts(q),
+    getFacets(q),
+    showAds ? getSponsoredProducts({ category }).catch(() => []) : Promise.resolve([]),
+    showAds && category ? getAds("CATEGORY_BANNER", { category }).catch(() => []) : Promise.resolve([]),
+  ]);
   const active = ["brand", "processor", "ram", "storage", "condition", "min", "stock", "sale"].filter((k) => searchParams[k]).length;
 
   const pageHref = (n: number) => {
@@ -33,6 +43,8 @@ export async function Listing({ searchParams, category, basePath }: { searchPara
           </div>
         </div>
         <ActiveFilters />
+        {banners[0] && <div className="mb-6"><SponsoredBanner ad={banners[0]} size="slim" /></div>}
+        <SponsoredProducts items={sponsored} />
         {result.items.length ? (
           <ProductGrid products={result.items} />
         ) : (

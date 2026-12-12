@@ -71,3 +71,45 @@ export async function notifyOwnerOfOrder(orderId: string, kind: "placed" | "paid
   const results = await Promise.allSettled(tasks);
   for (const r of results) if (r.status === "rejected") console.error("[order-alert]", r.reason);
 }
+
+/**
+ * General owner alert (service bookings, advertiser enquiries…) through the same free ntfy channel
+ * and optional Telegram bot as order alerts. Never throws.
+ */
+export async function notifyOwner(a: { title: string; body: string; click?: string; whatsapp?: string; tags?: string }) {
+  try {
+    const tasks: Promise<unknown>[] = [];
+    const topic = await getOrderAlertTopic();
+    const actions = [a.whatsapp && `view, WhatsApp customer, ${waLink(a.whatsapp)}`, a.click && `view, Open, ${a.click}`].filter(Boolean).join("; ");
+    tasks.push(
+      fetch(`https://ntfy.sh/${topic}`, {
+        method: "POST",
+        body: a.body,
+        headers: {
+          Title: a.title.replace(/[^\x20-\x7E]/g, "N"),
+          Priority: "high",
+          Tags: a.tags ?? "bell",
+          ...(a.click ? { Click: a.click } : {}),
+          ...(actions ? { Actions: actions } : {}),
+        },
+        signal: AbortSignal.timeout(10_000),
+      }),
+    );
+    const tg = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+    if (tg && chat)
+      tasks.push(
+        fetch(`https://api.telegram.org/bot${tg}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chat, text: [a.title, "", a.body, a.whatsapp && `WhatsApp customer: ${waLink(a.whatsapp)}`, a.click && `Open: ${a.click}`].filter(Boolean).join("\n"), disable_web_page_preview: true }),
+          signal: AbortSignal.timeout(10_000),
+        }),
+      );
+    const results = await Promise.allSettled(tasks);
+    for (const r of results) if (r.status === "rejected") console.error("[owner-alert]", r.reason);
+  } catch (e) {
+    console.error("[owner-alert]", e);
+  }
+}
+
+export { waLink };

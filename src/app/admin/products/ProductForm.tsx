@@ -7,6 +7,7 @@ import { api } from "@/lib/client";
 import { PRODUCT_CONDITIONS, CONDITION_LABEL } from "@/lib/constants";
 import { Panel } from "@/components/admin/ui";
 import { useStore } from "@/components/store/StoreProvider";
+import { shrinkPhoto } from "@/lib/shrink-photo";
 
 export type ProductFormValue = {
   id?: string; name: string; slug: string; sku: string; shortDescription: string; description: string; price: string; compareAtPrice: string; stock: string; lowStockAlert: string;
@@ -178,24 +179,4 @@ export function ProductForm({ initial, categories, brands }: { initial: ProductF
       </div>
     </form>
   );
-}
-
-/** Phone photos are often 5–12MB: resize to max 1600px and save as JPEG (~300KB) before uploading. */
-async function shrinkPhoto(file: File): Promise<File> {
-  if (!file.type.startsWith("image/") || file.size < 900_000) return file;
-  try {
-    const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bmp.width * scale);
-    canvas.height = Math.round(bmp.height * scale);
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.86));
-    return blob ? new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
-  } catch {
-    return file; // browser can't read this format; let the server decide
-  }
 }

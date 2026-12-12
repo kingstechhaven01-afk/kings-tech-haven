@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { NIGERIAN_STATES, ORDER_STATUSES, PAYMENT_METHODS, PAYMENT_STATUSES, PRODUCT_CONDITIONS, PRODUCT_STATUSES } from "./constants";
+import { AD_SLOTS, BOOKING_MODES, BOOKING_STATUSES, BOOKING_TIMES, NIGERIAN_STATES, ORDER_STATUSES, PAYMENT_METHODS, PAYMENT_STATUSES, PRODUCT_CONDITIONS, PRODUCT_STATUSES, SERVICE_CATEGORIES, SERVICE_PRICE_TYPES } from "./constants";
 
 const phone = z
   .string()
@@ -194,4 +194,77 @@ export const orderUpdateSchema = z.object({
 export const customerUpdateSchema = z.object({
   isActive: z.boolean().optional(),
   role: z.enum(["CUSTOMER", "STAFF", "ADMIN"]).optional(),
+});
+
+// ---- Services booking ----
+
+const optText = (max: number) => z.preprocess((v) => (v === "" || v === undefined ? null : v), z.string().trim().max(max).nullable());
+const optInt = z.preprocess((v) => (v === "" || v === undefined || v === null ? null : Number(v)), z.number().int().min(0).max(1_000_000_000).nullable());
+/** Links: a page on this site ("/shop") or a full https:// address. */
+const link = z.preprocess(
+  (v) => (v === "" || v === undefined ? null : v),
+  z.string().trim().max(500).refine((s) => s.startsWith("/") && !s.startsWith("//") || /^https?:\/\/[^\s]+$/i.test(s), "Use a page like /shop or a full https:// link").nullable(),
+);
+const dayString = z.preprocess((v) => (v === "" || v === undefined ? null : typeof v === "string" ? v.slice(0, 10) : v), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date").nullable());
+
+export const serviceSchema = z.object({
+  name: z.string().trim().min(2, "Name is required").max(100),
+  category: z.enum(SERVICE_CATEGORIES),
+  summary: z.string().trim().min(5, "Add a one-line summary").max(200),
+  description: optText(3000),
+  priceType: z.enum(SERVICE_PRICE_TYPES),
+  price: optInt,
+  duration: optText(60),
+  icon: optText(40),
+  image: optText(500),
+  depositAmount: optInt.transform((v) => v ?? 0),
+  isActive: z.boolean().default(true),
+  isFeatured: z.boolean().default(false),
+  sortOrder: optInt.transform((v) => v ?? 0),
+}).refine((s) => s.priceType === "QUOTE" || (s.price ?? 0) > 0, { message: "Enter a price, or choose 'Ask for a quote'", path: ["price"] });
+
+export const bookingSchema = z.object({
+  service: z.string().trim().min(1, "Choose a service").max(120), // slug
+  fullName: z.string().trim().min(2, "Enter your name").max(100),
+  email: z.string().trim().toLowerCase().email("Enter a valid email address"),
+  phone,
+  device: z.string().trim().min(2, "Tell us the device (brand and model)").max(150),
+  issue: z.string().trim().min(5, "Tell us a little about what you need").max(2000),
+  preferredDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date"),
+  preferredTime: z.enum(BOOKING_TIMES),
+  mode: z.enum(BOOKING_MODES),
+  address: optText(300),
+  source: z.enum(["WEB", "ANDROID", "IOS"]).default("WEB"),
+}).refine((b) => b.mode === "WALK_IN" || (b.address?.length ?? 0) >= 5, { message: "Enter the address for pickup / visit", path: ["address"] });
+
+export const bookingUpdateSchema = z.object({
+  status: z.enum(BOOKING_STATUSES).optional(),
+  quotedPrice: optInt.optional(),
+  adminNote: optText(2000).optional(),
+  depositStatus: z.enum(["NONE", "PENDING", "PAID"]).optional(),
+});
+
+// ---- Sponsored placements ----
+export const adSchema = z.object({
+  advertiser: z.string().trim().min(2, "Who is the advertiser?").max(100),
+  slot: z.enum(AD_SLOTS),
+  title: z.string().trim().min(2, "Add a headline").max(120),
+  subtitle: optText(240),
+  cta: optText(40),
+  image: optText(500),
+  href: link,
+  categorySlug: optText(80),
+  productId: optText(40),
+  startsAt: dayString,
+  endsAt: dayString,
+  isActive: z.boolean().default(true),
+  priority: optInt.transform((v) => v ?? 0),
+  amountPaid: optInt,
+  notes: optText(1000),
+}).refine((a) => a.slot !== "PRODUCT_BOOST" || !!a.productId, { message: "Choose the product to boost", path: ["productId"] })
+  .refine((a) => a.slot === "PRODUCT_BOOST" || !!a.href, { message: "Add the link people go to when they tap the ad", path: ["href"] });
+
+export const rateCardSchema = z.object({
+  intro: z.string().trim().max(1000),
+  rows: z.array(z.object({ slot: z.string().trim().min(1).max(80), price: z.string().trim().max(60), period: z.string().trim().max(60), note: z.string().trim().max(200) })).max(12),
 });

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BadgeCheck, Crown, MapPin, MessageSquareReply, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Crown, MapPin, MessageSquareReply, RotateCcw, ShieldCheck, ShieldPlus, Truck } from "lucide-react";
+import Link from "next/link";
+import { getService } from "@/lib/services/bookings";
 import { getProductBySlug, getRelatedProducts } from "@/lib/services/catalog";
 import { getSettings } from "@/lib/settings";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -40,6 +42,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const p = await getProductBySlug(slug);
   if (!p) notFound();
   const [related, s, zones, campaigns, loyalty] = await Promise.all([getRelatedProducts(p), getSettings(), db.deliveryZone.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, take: 3 }), getCampaigns(), getLoyaltySettings()]);
+  // Protection plan add-on for devices (not small accessories). Priced by device value when the shop confirms.
+  const plan = p.price >= 40_000 ? await getService("device-protection-plan").catch(() => null) : null;
   const promo = publicPromo(activePromo(campaigns));
   const giftPromo = promo && qualifiesForPromo(promo, p) ? promo : null;
   const earn = pointsFor(p.price, loyalty);
@@ -108,6 +112,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <BuyBox p={{ id: p.id, slug: p.slug, name: p.name, price: p.price, stock: p.stock, image: p.images[0]?.url ?? null }} />
           <OrderOnWhatsApp whatsapp={s.whatsapp} name={p.name} price={p.price} slug={p.slug} className="mt-3" />
+          {plan && (
+            <Link href={`/services/book?service=${plan.slug}&device=${encodeURIComponent(p.name)}`} className="group mt-3 flex items-center gap-3 rounded-[20px] border border-violet/20 bg-violet-50 p-3.5 transition hover:border-violet/40">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue to-violet text-white"><ShieldPlus size={19} /></span>
+              <span className="min-w-0 flex-1 text-sm">
+                <span className="block font-semibold text-navy">Protect it for 12 months</span>
+                <span className="block text-xs text-muted">Covers cracked screens and spills. Priced by device value; add within 7 days of buying.</span>
+              </span>
+              <ArrowUpRight size={17} className="shrink-0 text-violet transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          )}
 
           <div className="mt-6 divide-y divide-line rounded-[24px] border border-line">
             <div className="flex gap-3 p-4"><Truck size={20} className="shrink-0 text-blue" /><div className="text-sm"><p className="font-semibold text-navy">Delivery</p><p className="text-muted">{zones.map((z) => `${z.name}: ${z.etaText}`).join(" · ")}. Fee depends on your location and shows at checkout.</p></div></div>

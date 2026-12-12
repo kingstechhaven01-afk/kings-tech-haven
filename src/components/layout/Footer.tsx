@@ -6,9 +6,9 @@ import { SocialLinks } from "./SocialLinks";
 import type { StoreSettings } from "@/lib/site";
 
 const COLS = [
-  { title: "Shop", links: [["All products", "/shop"], ["Laptops", "/category/laptops"], ["Smartphones", "/category/smartphones"], ["Tablets", "/category/tablets"], ["Gaming", "/category/gaming"], ["Accessories", "/category/accessories"]] },
+  { title: "Shop", links: [["All products", "/shop"], ["Laptops", "/category/laptops"], ["Smartphones", "/category/smartphones"], ["Tablets", "/category/tablets"], ["Gaming", "/category/gaming"], ["Accessories", "/category/accessories"], ["Repairs & services", "/services"], ["Book a repair", "/services/book"]] },
   { title: "Customer care", links: [["Track your order", "/track-order"], ["My account", "/account"], ["King Points rewards", "/rewards"], ["Refer a friend", "/account/rewards"], ["Wishlist", "/wishlist"], ["Compare products", "/compare"], ["FAQs", "/faq"], ["Contact us", "/contact"]] },
-  { title: "Company", links: [["About King's Tech Haven", "/about"], ["Warranty & returns", "/warranty-returns"], ["Privacy policy", "/privacy"], ["Terms of service", "/terms"]] },
+  { title: "Company", links: [["About King's Tech Haven", "/about"], ["Advertise with us", "/advertise"], ["Warranty & returns", "/warranty-returns"], ["Privacy policy", "/privacy"], ["Terms of service", "/terms"]] },
 ];
 
 export function Footer({ s }: { s: StoreSettings }) {
