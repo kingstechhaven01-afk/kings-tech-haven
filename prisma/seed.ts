@@ -87,7 +87,8 @@ async function main() {
   }
   let i = 0;
   for (const c of SUBCATEGORIES) {
-    const data = { ...c, parentId: catIds.accessories, sortOrder: ++i };
+    const parentId = c.slug === "chairs" || c.slug === "desk-lighting" ? catIds.office : c.slug === "monitor-accessories" ? catIds.monitors : catIds.accessories;
+    const data = { slug: c.slug, name: c.name, image: c.image, parentId, sortOrder: ++i };
     const row = await db.category.upsert({ where: { slug: c.slug }, create: data, update: data });
     catIds[c.slug] = row.id;
   }
