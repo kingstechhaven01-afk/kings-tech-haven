@@ -14,7 +14,7 @@
  */
 import { MORE_MARKET } from "./more-products";
 
-export const CATALOG_VERSION = "2026-12-19-master-catalogue-v2";
+export const CATALOG_VERSION = "2026-12-19-master-catalogue-v3-photo-cleanup";
 
 export type MarketInfo = { market: number; est?: boolean; source: string; photos: string[] };
 
