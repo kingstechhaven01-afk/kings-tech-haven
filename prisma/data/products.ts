@@ -4,8 +4,8 @@
  * in ./market-prices.ts using the markup rules in ./pricing-rules.ts. Real product photos also come
  * from ./market-prices.ts (the drawings listed in `images` are only the fallback).
  */
-import { BULK_NOTE, listPrice } from "./pricing-rules";
-import { MARKET } from "./market-prices";
+import { BULK_NOTE } from "./pricing-rules";
+import { SUPPLIER_SELLING_PRICES } from "./market-prices";
 import { MORE_PRODUCTS } from "./more-products";
 
 export type SeedProduct = {
@@ -425,12 +425,13 @@ const BASE_PRODUCTS: SeedProduct[] = [
 const BULK_CATEGORIES = new Set(["laptops", "smartphones", "tablets", "gaming"]);
 
 export const SAMPLE_PRODUCTS: SeedProduct[] = [...BASE_PRODUCTS, ...MORE_PRODUCTS].map((p) => {
-  const m = MARKET[p.sku];
-  if (!m) return p;
+  const quote = SUPPLIER_SELLING_PRICES[p.sku];
   return {
     ...p,
-    price: listPrice(m.market),
-    compareAtPrice: undefined, // no made-up "was" prices
+    // Do not publish old demo prices or broad market estimates as KTH quotes.
+    // Zero is rendered as “Request current price” until an exact supplier quote is confirmed.
+    price: quote?.sellingPrice ?? 0,
+    compareAtPrice: undefined,
     description: BULK_CATEGORIES.has(p.category) ? `${p.description}\n\n${BULK_NOTE}` : p.description,
   };
 });
