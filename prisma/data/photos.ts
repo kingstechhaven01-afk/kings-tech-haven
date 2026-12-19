@@ -53,30 +53,7 @@ function tokens(s: string) {
     .filter((t) => t.length > 1 && !STOP.has(t));
 }
 
-async function fromJumia(name: string, timeoutMs: number): Promise<string | null> {
-  // Marketplace search results are not reliable enough to assign product photos automatically.\n  return null;\n  const want = tokens(name).slice(0, 7);
-  const slug = want.join("-");
-  try {
-    const html = await (await get(`https://www.jumia.com.ng/slp/${encodeURIComponent(slug)}/`, timeoutMs)).text();
-    const imgs = html.match(/<img[^>]+data-src="https:\/\/ng\.jumia\.is\/[^"]+"[^>]*>/gi) ?? [];
-    for (const tag of imgs) {
-      const src = attr(tag, "data-src");
-      const alt = decode(attr(tag, "alt") ?? "");
-      if (!src || !alt || JUNK.test(alt) && !JUNK.test(name)) continue;
-      const have = new Set(tokens(alt));
-      const hits = want.filter((t) => have.has(t)).length;
-      if (hits / want.length < 0.75) continue;
-      const big = decode(src).replace(/fit-in\/\d+x\d+/, "fit-in/680x680");
-      const ok = await isImage(big, timeoutMs);
-      if (ok) return ok;
-    }
-  } catch {
-    /* nothing */
-  }
-  return null;
-}
-
-export async function firstWorkingPhoto(candidates: string[], timeoutMs = 8_000): Promise<string | null> {
+async function fromJumia(_name: string, _timeoutMs: number): Promise<string | null> {\n  return null;\n}\n\nexport async function firstWorkingPhoto(candidates: string[], timeoutMs = 8_000): Promise<string | null> {
   for (const c of candidates) {
     const found = c.startsWith("page:")
       ? await fromPage(c.slice(5), timeoutMs)
