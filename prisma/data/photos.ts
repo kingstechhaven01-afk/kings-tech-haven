@@ -96,8 +96,8 @@ async function fromPageMany(url: string, limit: number, timeoutMs: number): Prom
     const og = html.match(/<meta[^>]+property="og:image"[^>]*>/i)?.[0] ?? html.match(/<meta[^>]+name="twitter:image"[^>]*>/i)?.[0];
     const main = og && attr(og, "content");
     if (main) candidates.add(decode(main));
-    for (const match of html.matchAll(/https?:\\/\\/ng\\.jumia\\.is\\/[^"'\\s<>]+/gi)) {
-      candidates.add(decode(match[0].replace(/\\\\\\//g, "/").replace(/\\u0026/g, "&")));
+    for (const match of html.matchAll(/https?:\/\/ng\.jumia\.is\/[^"'\s<>]+/gi)) {
+      candidates.add(decode(match[0].replace(/\\\//g, "/").replace(/\\u0026/g, "&")));
       if (candidates.size >= limit * 4) break;
     }
     const found: string[] = [];
