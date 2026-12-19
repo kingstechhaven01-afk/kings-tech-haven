@@ -10,16 +10,18 @@ import { useStore } from "../store/StoreProvider";
 import { discountPercent, formatStorage } from "@/lib/format";
 import { CONDITION_LABEL } from "@/lib/constants";
 import { PromoBadge } from "../celebrations/PromoContext";
+import { DEFAULT_SETTINGS } from "@/lib/site";
 
 export function ProductCard({ p, priority = false }: { p: P; priority?: boolean }) {
   const { addToCart, wishlist, toggleWishlist, compare, toggleCompare } = useStore();
-  const img = p.images[0]?.url ?? "/products/laptop-silver.svg";
+  const img = p.images[0]?.url ?? "/products/photo-pending.svg";
   const saved = wishlist.includes(p.id);
   const comparing = compare.includes(p.slug);
   const off = discountPercent(p.price, p.compareAtPrice);
   const spec = [p.processor, p.ramGb && `${p.ramGb}GB RAM`, formatStorage(p.storageGb)].filter(Boolean).join(" · ");
   const needsQuote = p.price <= 0;
   const out = p.stock <= 0 || needsQuote;
+  const enquiryHref = "https://wa.me/" + DEFAULT_SETTINGS.whatsapp + "?text=" + encodeURIComponent("Hello King’s Tech Haven, please confirm the current price and availability for " + p.name + ".");
   const alt = p.images[1]?.url;
 
   return (
@@ -29,6 +31,8 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
         {off > 0 && <span className="rounded-md bg-violet px-2 py-0.5 text-[10px] font-bold text-white">−{off}%</span>}
         {p.isNewArrival && !p.isBestSeller && <span className="rounded-md bg-navy px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">New</span>}
         {p.condition !== "NEW" && <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">{CONDITION_LABEL[p.condition]}</span>}
+        {(p.category.slug === "laptops" || p.category.parent?.slug === "laptops") && <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">Free bag + wireless mouse</span>}
+        {(p.category.slug === "smartphones" || p.category.parent?.slug === "smartphones") && <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">Free pouch + screen guard</span>}
         <PromoBadge product={p} />
       </div>
       <div className="absolute top-4 right-4 z-10 flex flex-col gap-1.5">
@@ -77,19 +81,18 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
         {p.ratingCount > 0 && <Stars value={p.ratingAvg} count={p.ratingCount} />}
         <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
           <Price price={p.price} compareAt={p.compareAtPrice} />
-          <button
+          {out ? <a href={enquiryHref} target="_blank" rel="noopener noreferrer" className="kth-cart-btn relative z-10 flex h-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] px-3 text-xs font-semibold text-white">Enquire</a> : <button
             type="button"
-            disabled={out}
             onClick={() => addToCart({ productId: p.id, slug: p.slug, name: p.name, price: p.price, image: img })}
-            className="kth-cart-btn relative z-10 flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-navy px-3 text-white transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-gradient-to-r hover:from-blue hover:to-violet active:scale-95 disabled:bg-line disabled:text-muted"
-            aria-label={needsQuote ? "Request current price" : out ? "Out of stock" : `Add ${p.name} to cart`}
-            title={needsQuote ? "Request current price" : out ? "Out of stock" : "Add to cart"}
+            className="kth-cart-btn relative z-10 flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-navy px-3 text-white transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-gradient-to-r hover:from-blue hover:to-violet active:scale-95"
+            aria-label={`Add ${p.name} to cart`}
+            title="Add to cart"
           >
             <ShoppingBag size={16} className="shrink-0" />
             <span className="hidden max-w-0 overflow-hidden text-xs font-semibold whitespace-nowrap transition-all duration-500 ease-[var(--ease-out-expo)] lg:inline lg:group-hover:max-w-[40px]">Add</span>
-          </button>
+          </button>}
         </div>
-        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Contact us for today’s price</p> : out ? <p className="text-[11px] font-semibold text-danger">Out of stock</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
+        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Message us for pricing and sourcing</p> : out ? <p className="text-[11px] font-semibold text-blue">Availability on request</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
       </div>
     </article>
   );

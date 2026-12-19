@@ -20,6 +20,7 @@ import { getAds } from "@/lib/services/ads";
 import { listServices, servicePriceLabel } from "@/lib/services/bookings";
 import { SponsoredBanner } from "@/components/ads/SponsoredBanner";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
+import { StoreGifts } from "@/components/home/StoreGifts";
 
 export const revalidate = 300;
 
@@ -64,6 +65,7 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero featured={featured} productCount={productCount} tagline={s.tagline} />
+      <StoreGifts />
 
       <FestiveSpecial promo={promo} season={season ? { theme: season.theme, greeting: season.greeting } : null} />
 

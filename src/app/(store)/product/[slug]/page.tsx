@@ -102,6 +102,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className={`mt-2 flex items-center gap-1.5 text-sm font-semibold ${p.stock > 3 ? "text-success" : p.stock > 0 ? "text-warning" : "text-danger"}`}>
             <span className="size-2 rounded-full bg-current" />{p.price <= 0 ? "Current price and availability need confirmation" : p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? `Only ${p.stock} left in stock` : "Out of stock. WhatsApp us to pre-order."}
           </p>
+          {(p.category.slug === "laptops" || p.category.parent?.slug === "laptops") && <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900"><strong>Complimentary gifts:</strong> Free laptop bag and wireless mouse with every laptop purchase.</div>}
+          {(p.category.slug === "smartphones" || p.category.parent?.slug === "smartphones") && <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900"><strong>Complimentary gifts:</strong> Free phone pouch and screen guard with every phone purchase.</div>}
           {giftPromo && <PromoGiftNote promo={giftPromo} />}
 
           <ul className="my-5 grid grid-cols-2 gap-2 text-[13px]">
