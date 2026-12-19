@@ -18,7 +18,8 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
   const comparing = compare.includes(p.slug);
   const off = discountPercent(p.price, p.compareAtPrice);
   const spec = [p.processor, p.ramGb && `${p.ramGb}GB RAM`, formatStorage(p.storageGb)].filter(Boolean).join(" · ");
-  const out = p.stock <= 0;
+  const needsQuote = p.price <= 0;
+  const out = p.stock <= 0 || needsQuote;
   const alt = p.images[1]?.url;
 
   return (
@@ -81,14 +82,14 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
             disabled={out}
             onClick={() => addToCart({ productId: p.id, slug: p.slug, name: p.name, price: p.price, image: img })}
             className="kth-cart-btn relative z-10 flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-navy px-3 text-white transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-gradient-to-r hover:from-blue hover:to-violet active:scale-95 disabled:bg-line disabled:text-muted"
-            aria-label={out ? "Out of stock" : `Add ${p.name} to cart`}
-            title={out ? "Out of stock" : "Add to cart"}
+            aria-label={needsQuote ? "Request current price" : out ? "Out of stock" : `Add ${p.name} to cart`}
+            title={needsQuote ? "Request current price" : out ? "Out of stock" : "Add to cart"}
           >
             <ShoppingBag size={16} className="shrink-0" />
             <span className="hidden max-w-0 overflow-hidden text-xs font-semibold whitespace-nowrap transition-all duration-500 ease-[var(--ease-out-expo)] lg:inline lg:group-hover:max-w-[40px]">Add</span>
           </button>
         </div>
-        {out ? <p className="text-[11px] font-semibold text-danger">Out of stock</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
+        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Contact us for today’s price</p> : out ? <p className="text-[11px] font-semibold text-danger">Out of stock</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
       </div>
     </article>
   );
