@@ -10,8 +10,10 @@ const CATEGORIES = [
   { slug: "laptops", name: "Laptops", description: "New and UK-used laptops for work, school and creativity.", image: "/products/laptop-silver.svg", sortOrder: 1 },
   { slug: "smartphones", name: "Smartphones", description: "iPhone, Samsung, Google, Tecno, Infinix and more.", image: "/products/phone-titanium.svg", sortOrder: 2 },
   { slug: "tablets", name: "Tablets", description: "iPad and Android tablets for learning, notes and entertainment.", image: "/products/tablet-silver.svg", sortOrder: 3 },
-  { slug: "gaming", name: "Gaming PCs & Accessories", description: "Gaming laptops, custom PCs, consoles, controllers and monitors.", image: "/products/desktop-gaming.svg", sortOrder: 4 },
-  { slug: "accessories", name: "Computer Accessories", description: "Audio, wearables, keyboards, mice, power, storage and networking.", image: "/products/headphones-black.svg", sortOrder: 5 },
+  { slug: "gaming", name: "Gaming PCs & Components", description: "Gaming laptops, custom PCs, components, consoles and controllers.", image: "/products/desktop-gaming.svg", sortOrder: 4 },
+  { slug: "monitors", name: "Monitors & Displays", description: "Office monitors, gaming monitors and display accessories.", image: null, sortOrder: 5 },
+  { slug: "office", name: "Office & Desk Setup", description: "Office chairs, desks, lighting and workstation essentials.", image: null, sortOrder: 6 },
+  { slug: "accessories", name: "Computer Accessories", description: "Audio, wearables, keyboards, mice, mouse mats, power, storage and networking.", image: "/products/headphones-black.svg", sortOrder: 7 },
 ];
 const SUBCATEGORIES = [
   { slug: "audio", name: "Audio", image: "/products/headphones-black.svg" },
@@ -19,6 +21,15 @@ const SUBCATEGORIES = [
   { slug: "keyboards-mice", name: "Keyboards & Mice", image: "/products/keyboard-black.svg" },
   { slug: "power", name: "Power & Charging", image: "/products/powerbank-black.svg" },
   { slug: "storage-networking", name: "Storage & Networking", image: "/products/ssd-black.svg" },
+  { slug: "mice", name: "Mice", image: null },
+  { slug: "mouse-mats", name: "Mouse Mats", image: null },
+  { slug: "keyboards", name: "Keyboards", image: null },
+  { slug: "webcams", name: "Webcams & Cameras", image: null },
+  { slug: "microphones", name: "Microphones", image: null },
+  { slug: "headsets", name: "Headsets", image: null },
+  { slug: "monitor-accessories", name: "Monitor Accessories", image: null },
+  { slug: "chairs", name: "Office & Gaming Chairs", image: null },
+  { slug: "desk-lighting", name: "Desk & Lighting", image: null },
 ];
 
 const ZONES = [
