@@ -125,8 +125,6 @@ async function main() {
     if (quote) {
       const pricing = { marketPrice: quote.supplierPrice, floorPrice: quote.floorPrice, isEstimate: false, source: quote.source, checkedAt: new Date(quote.quotedAt) };
       await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
-    } else {
-      await db.productPricing.deleteMany({ where: { productId: prod.id } });
     }
     // Keep admin-managed and previously resolved real galleries across deploys.
     if ((await db.productImage.count({ where: { productId: prod.id } })) === 0) {
