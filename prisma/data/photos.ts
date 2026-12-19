@@ -53,7 +53,11 @@ function tokens(s: string) {
     .filter((t) => t.length > 1 && !STOP.has(t));
 }
 
-async function fromJumia(_name: string, _timeoutMs: number): Promise<string | null> {\n  return null;\n}\n\nexport async function firstWorkingPhoto(candidates: string[], timeoutMs = 8_000): Promise<string | null> {
+async function fromJumia(_name: string, _timeoutMs: number): Promise<string | null> {
+  return null;
+}
+
+export async function firstWorkingPhoto(candidates: string[], timeoutMs = 8_000): Promise<string | null> {
   for (const c of candidates) {
     const found = c.startsWith("page:")
       ? await fromPage(c.slice(5), timeoutMs)
