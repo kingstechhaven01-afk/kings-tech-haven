@@ -14,7 +14,7 @@
  */
 import { PrismaClient } from "@prisma/client";
 import { SAMPLE_PRODUCTS, type SeedProduct } from "../prisma/data/products";
-import { CATALOG_VERSION, MARKET } from "../prisma/data/market-prices";
+import { CATALOG_VERSION, MARKET, SUPPLIER_SELLING_PRICES } from "../prisma/data/market-prices";
 import { floorPrice } from "../prisma/data/pricing-rules";
 import { resolvePhotos } from "../prisma/data/photos";
 
@@ -87,9 +87,15 @@ async function main() {
     }
     if (!prod) continue;
 
-    if (m && fullRun) {
-      const pricing = { marketPrice: m.market, floorPrice: floorPrice(m.market), isEstimate: !!m.est, source: m.source, checkedAt: new Date() };
-      await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
+    if (fullRun) {
+      const quote = SUPPLIER_SELLING_PRICES[p.sku];
+      if (quote) {
+        const pricing = { marketPrice: quote.supplierPrice, floorPrice: quote.floorPrice, isEstimate: false, source: quote.source, checkedAt: new Date(quote.quotedAt) };
+        await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
+      } else {
+        // Clear stale market estimates from the private admin pricing table as well.
+        await db.productPricing.deleteMany({ where: { productId: prod.id } });
+      }
     }
     const photo = photos[p.sku];
     if (photo) {
