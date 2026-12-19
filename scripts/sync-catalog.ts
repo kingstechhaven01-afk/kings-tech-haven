@@ -15,7 +15,7 @@
 import { PrismaClient } from "@prisma/client";
 import { SAMPLE_PRODUCTS, type SeedProduct } from "../prisma/data/products";
 import { CATALOG_VERSION, MARKET, SUPPLIER_SELLING_PRICES } from "../prisma/data/market-prices";
-import { resolvePhotos } from "../prisma/data/photos";
+import { workingPhotos } from "../prisma/data/photos";
 
 const db = new PrismaClient();
 const slugify = (s: string) => s.toLowerCase().replace(/["'″]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -50,7 +50,7 @@ async function main() {
     return;
   }
   console.log(`Catalogue ${CATALOG_VERSION}: ${fullRun ? "full update" : "photo retry"} for ${todo.length} products…`);
-  const photos = await resolvePhotos(todo.map((p) => ({ sku: p.sku, photos: photoCandidates(p) })));
+  const photos = new Map(await Promise.all(todo.map(async (p) => [p.sku, await workingPhotos(photoCandidates(p), 5)] as const)));
 
   let created = 0, updated = 0;
   const noPhoto: string[] = [];
@@ -96,10 +96,10 @@ async function main() {
         await db.productPricing.deleteMany({ where: { productId: prod.id } });
       }
     }
-    const photo = photos[p.sku];
-    if (photo) {
+    const productPhotos = photos.get(p.sku) ?? [];
+    if (productPhotos.length) {
       await db.productImage.deleteMany({ where: { productId: prod.id } });
-      await db.productImage.create({ data: { productId: prod.id, url: photo, alt: p.name, sortOrder: 0 } });
+      await db.productImage.createMany({ data: productPhotos.map((url, n) => ({ productId: prod.id, url, alt: p.name, sortOrder: n })) });
     } else noPhoto.push(p.name);
   }
 
