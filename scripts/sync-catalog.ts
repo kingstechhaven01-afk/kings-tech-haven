@@ -50,7 +50,12 @@ async function main() {
     return;
   }
   console.log(`Catalogue ${CATALOG_VERSION}: ${fullRun ? "full update" : "photo retry"} for ${todo.length} products…`);
-  const photos = new Map(await Promise.all(todo.map(async (p) => [p.sku, await workingPhotos(photoCandidates(p), 5)] as const)));
+  const photos = new Map<string, string[]>();
+  for (let i = 0; i < todo.length; i += 4) {
+    const batch = todo.slice(i, i + 4);
+    const found = await Promise.all(batch.map(async (p) => workingPhotos(photoCandidates(p), 5)));
+    batch.forEach((p, n) => photos.set(p.sku, found[n]));
+  }
 
   let created = 0, updated = 0;
   const noPhoto: string[] = [];
