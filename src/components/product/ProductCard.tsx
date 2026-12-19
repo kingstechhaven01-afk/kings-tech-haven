@@ -13,7 +13,7 @@ import { PromoBadge } from "../celebrations/PromoContext";
 
 export function ProductCard({ p, priority = false }: { p: P; priority?: boolean }) {
   const { addToCart, wishlist, toggleWishlist, compare, toggleCompare } = useStore();
-  const img = p.images[0]?.url ?? "/products/laptop-silver.svg";
+  const img = p.images[0]?.url ?? "/products/photo-pending.svg";
   const saved = wishlist.includes(p.id);
   const comparing = compare.includes(p.slug);
   const off = discountPercent(p.price, p.compareAtPrice);
@@ -29,6 +29,8 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
         {off > 0 && <span className="rounded-md bg-violet px-2 py-0.5 text-[10px] font-bold text-white">−{off}%</span>}
         {p.isNewArrival && !p.isBestSeller && <span className="rounded-md bg-navy px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">New</span>}
         {p.condition !== "NEW" && <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">{CONDITION_LABEL[p.condition]}</span>}
+        {(p.category.slug === "laptops" || p.category.parent?.slug === "laptops") && <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">Free bag + wireless mouse</span>}
+        {(p.category.slug === "smartphones" || p.category.parent?.slug === "smartphones") && <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">Free pouch + screen guard</span>}
         <PromoBadge product={p} />
       </div>
       <div className="absolute top-4 right-4 z-10 flex flex-col gap-1.5">
@@ -89,7 +91,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
             <span className="hidden max-w-0 overflow-hidden text-xs font-semibold whitespace-nowrap transition-all duration-500 ease-[var(--ease-out-expo)] lg:inline lg:group-hover:max-w-[40px]">Add</span>
           </button>
         </div>
-        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Contact us for today’s price</p> : out ? <p className="text-[11px] font-semibold text-danger">Out of stock</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
+        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Message us for pricing and sourcing</p> : out ? <p className="text-[11px] font-semibold text-blue">Availability on request</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
       </div>
     </article>
   );
