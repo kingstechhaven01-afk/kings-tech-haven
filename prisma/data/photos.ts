@@ -88,6 +88,21 @@ export async function firstWorkingPhoto(candidates: string[], timeoutMs = 8_000)
   return null;
 }
 
+/** Resolve several distinct real-photo candidates for a product, up to five. */
+export async function workingPhotos(candidates: string[], limit = 5, timeoutMs = 8_000): Promise<string[]> {
+  const found: string[] = [];
+  for (const candidate of candidates) {
+    const url = candidate.startsWith("page:")
+      ? await fromPage(candidate.slice(5), timeoutMs)
+      : candidate.startsWith("jumia:")
+        ? await fromJumia(candidate.slice(6), timeoutMs)
+        : await isImage(candidate, timeoutMs);
+    if (url && !found.includes(url)) found.push(url);
+    if (found.length >= limit) break;
+  }
+  return found;
+}
+
 /** Checks many products, a few at a time, to be polite to the photo sites. */
 export async function resolvePhotos(entries: { sku: string; photos: string[] }[], parallel = 4) {
   const out: Record<string, string | null> = {};
