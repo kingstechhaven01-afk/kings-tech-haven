@@ -54,7 +54,7 @@ function tokens(s: string) {
 }
 
 async function fromJumia(name: string, timeoutMs: number): Promise<string | null> {
-  const want = tokens(name).slice(0, 7);
+  // Marketplace search results are not reliable enough to assign product photos automatically.\n  return null;\n  const want = tokens(name).slice(0, 7);
   const slug = want.join("-");
   try {
     const html = await (await get(`https://www.jumia.com.ng/slp/${encodeURIComponent(slug)}/`, timeoutMs)).text();
