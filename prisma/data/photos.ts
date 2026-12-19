@@ -88,6 +88,44 @@ export async function firstWorkingPhoto(candidates: string[], timeoutMs = 8_000)
   return null;
 }
 
+/** Extract the main image and gallery images from an exact product page. */
+async function fromPageMany(url: string, limit: number, timeoutMs: number): Promise<string[]> {
+  try {
+    const html = await (await get(url, timeoutMs)).text();
+    const candidates = new Set<string>();
+    const og = html.match(/<meta[^>]+property="og:image"[^>]*>/i)?.[0] ?? html.match(/<meta[^>]+name="twitter:image"[^>]*>/i)?.[0];
+    const main = og && attr(og, "content");
+    if (main) candidates.add(decode(main));
+    for (const match of html.matchAll(/https?:\/\/ng\.jumia\.is\/[^"'\s<>]+/gi)) {
+      candidates.add(decode(match[0].replace(/\\\//g, "/").replace(/\\u0026/g, "&")));
+      if (candidates.size >= limit * 4) break;
+    }
+    const found: string[] = [];
+    for (const candidate of candidates) {
+      const image = await isImage(candidate.replace(/&amp;/g, "&"), timeoutMs);
+      if (image && !found.includes(image)) found.push(image);
+      if (found.length >= limit) break;
+    }
+    return found;
+  } catch {
+    return [];
+  }
+}
+/** Resolve several distinct real-photo candidates for a product, up to five. */
+export async function workingPhotos(candidates: string[], limit = 5, timeoutMs = 8_000): Promise<string[]> {
+  const found: string[] = [];
+  for (const candidate of candidates) {
+    const urls = candidate.startsWith("page:")
+      ? await fromPageMany(candidate.slice(5), limit - found.length, timeoutMs)
+      : [candidate.startsWith("jumia:")
+        ? await fromJumia(candidate.slice(6), timeoutMs)
+        : await isImage(candidate, timeoutMs)];
+    for (const url of urls) if (url && !found.includes(url)) found.push(url);
+    if (found.length >= limit) break;
+  }
+  return found;
+}
+
 /** Checks many products, a few at a time, to be polite to the photo sites. */
 export async function resolvePhotos(entries: { sku: string; photos: string[] }[], parallel = 4) {
   const out: Record<string, string | null> = {};

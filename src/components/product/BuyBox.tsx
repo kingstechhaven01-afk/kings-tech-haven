@@ -24,6 +24,7 @@ export function BuyBox({ p }: { p: { id: string; slug: string; name: string; pri
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  if (p.price <= 0) return <p className="rounded-2xl border border-blue/20 bg-ice px-4 py-3 text-sm font-medium text-navy">Please request the current price before ordering. Use the WhatsApp enquiry button below.</p>;
   return (
     <div ref={ref} className="space-y-3">
       <div className={`fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-40 transition-all duration-500 ease-[var(--ease-out-expo)] md:bottom-0 ${sticky ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"}`} aria-hidden={!sticky}>

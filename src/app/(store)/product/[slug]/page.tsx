@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const plan = p.price >= 40_000 ? await getService("device-protection-plan").catch(() => null) : null;
   const promo = publicPromo(activePromo(campaigns));
   const giftPromo = promo && qualifiesForPromo(promo, p) ? promo : null;
-  const earn = pointsFor(p.price, loyalty);
+  const earn = p.price > 0 ? pointsFor(p.price, loyalty) : 0;
   const reviews = p.reviews.map((r) => ({ ...r, photos: parseImages(r.images) }));
   const allPhotos = reviews.flatMap((r) => r.photos).slice(0, 12);
 
@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     image: p.images.map((i) => (i.url.startsWith("http") ? i.url : `${SITE.url}${i.url}`)),
     description: p.shortDescription,
     brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
-    offers: { "@type": "Offer", priceCurrency: "NGN", price: p.price, availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: `${SITE.url}/product/${p.slug}`, itemCondition: p.condition === "NEW" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" },
+    offers: { "@type": "Offer", priceCurrency: "NGN", ...(p.price > 0 ? { price: p.price } : {}), availability: p.price <= 0 ? "https://schema.org/PreOrder" : p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: `${SITE.url}/product/${p.slug}`, itemCondition: p.condition === "NEW" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" },
     ...(p.ratingCount ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.ratingAvg, reviewCount: p.ratingCount } } : {}),
   };
 
@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="mt-5"><Price price={p.price} compareAt={p.compareAtPrice} size="lg" /></div>
           {earn > 0 && <a href="/rewards" className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet"><Crown size={13} /> Earn {earn.toLocaleString()} King Points ({formatNaira(earn * loyalty.pointValueNaira)}) with this purchase</a>}
           <p className={`mt-2 flex items-center gap-1.5 text-sm font-semibold ${p.stock > 3 ? "text-success" : p.stock > 0 ? "text-warning" : "text-danger"}`}>
-            <span className="size-2 rounded-full bg-current" />{p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? `Only ${p.stock} left in stock` : "Out of stock. WhatsApp us to pre-order."}
+            <span className="size-2 rounded-full bg-current" />{p.price <= 0 ? "Current price and availability need confirmation" : p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? `Only ${p.stock} left in stock` : "Out of stock. WhatsApp us to pre-order."}
           </p>
           {giftPromo && <PromoGiftNote promo={giftPromo} />}
 

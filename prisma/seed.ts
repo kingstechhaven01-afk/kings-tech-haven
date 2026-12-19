@@ -1,8 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { SAMPLE_PRODUCTS } from "./data/products";
-import { MARKET } from "./data/market-prices";
-import { floorPrice } from "./data/pricing-rules";
+import { SUPPLIER_SELLING_PRICES } from "./data/market-prices";
 
 const db = new PrismaClient();
 const slugify = (s: string) => s.toLowerCase().replace(/["'″]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -120,16 +119,19 @@ async function main() {
       soldCount: !LIVE && p.rating ? Math.round(p.rating[1] * 1.6) : 0,
       createdAt: new Date(now - idx * 36e5 * 7),
     };
-    const prod = await db.product.upsert({ where: { sku: p.sku }, create: data, update: data });
-    const m = MARKET[p.sku];
-    if (m) {
-      const pricing = { marketPrice: m.market, floorPrice: floorPrice(m.market), isEstimate: !!m.est, source: m.source };
+    const { price: _seedPrice, stock: _seedStock, ...preservedAdminFields } = data;
+    const prod = await db.product.upsert({ where: { sku: p.sku }, create: data, update: preservedAdminFields });
+    const quote = SUPPLIER_SELLING_PRICES[p.sku];
+    if (quote) {
+      const pricing = { marketPrice: quote.supplierPrice, floorPrice: quote.floorPrice, isEstimate: false, source: quote.source, checkedAt: new Date(quote.quotedAt) };
       await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
     }
-    await db.productImage.deleteMany({ where: { productId: prod.id } });
-    await db.productImage.createMany({
-      data: p.images.map((img, n) => ({ productId: prod.id, url: img.startsWith("http") || img.startsWith("/") ? img : `/products/${img}.svg`, alt: p.name, sortOrder: n })),
-    });
+    // Keep admin-managed and previously resolved real galleries across deploys.
+    if ((await db.productImage.count({ where: { productId: prod.id } })) === 0) {
+      await db.productImage.createMany({
+        data: p.images.map((img, n) => ({ productId: prod.id, url: img.startsWith("http") || img.startsWith("/") ? img : `/products/${img}.svg`, alt: p.name, sortOrder: n })),
+      });
+    }
     const existing = await db.review.count({ where: { productId: prod.id } });
     if (!LIVE && !existing && p.rating) {
       const names = ["Osaro E.", "Chioma N.", "Tunde A.", "Efe O.", "Blessing I.", "Ibrahim M."];

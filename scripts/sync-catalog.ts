@@ -14,9 +14,8 @@
  */
 import { PrismaClient } from "@prisma/client";
 import { SAMPLE_PRODUCTS, type SeedProduct } from "../prisma/data/products";
-import { CATALOG_VERSION, MARKET } from "../prisma/data/market-prices";
-import { floorPrice } from "../prisma/data/pricing-rules";
-import { resolvePhotos } from "../prisma/data/photos";
+import { CATALOG_VERSION, MARKET, MASTER_CATALOG_PRICES, SUPPLIER_SELLING_PRICES } from "../prisma/data/market-prices";
+import { workingPhotos } from "../prisma/data/photos";
 
 const db = new PrismaClient();
 const slugify = (s: string) => s.toLowerCase().replace(/["'″]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -51,7 +50,12 @@ async function main() {
     return;
   }
   console.log(`Catalogue ${CATALOG_VERSION}: ${fullRun ? "full update" : "photo retry"} for ${todo.length} products…`);
-  const photos = await resolvePhotos(todo.map((p) => ({ sku: p.sku, photos: photoCandidates(p) })));
+  const photos = new Map<string, string[]>();
+  for (let i = 0; i < todo.length; i += 4) {
+    const batch = todo.slice(i, i + 4);
+    const found = await Promise.all(batch.map(async (p) => workingPhotos(photoCandidates(p), 5)));
+    batch.forEach((p, n) => photos.set(p.sku, found[n]));
+  }
 
   let created = 0, updated = 0;
   const noPhoto: string[] = [];
@@ -79,7 +83,7 @@ async function main() {
         where: { id: prod.id },
         data: {
           name: p.name, slug: prod.name === p.name ? prod.slug : await freeSlug(p.name, prod.id), shortDescription: p.short, description: p.description,
-          price: p.price, compareAtPrice: null, processor: p.processor ?? null, ramGb: p.ramGb ?? null, storageGb: p.storageGb ?? null,
+          price: MASTER_CATALOG_PRICES[p.sku]?.sellingPrice ?? p.price, compareAtPrice: null, processor: p.processor ?? null, ramGb: p.ramGb ?? null, storageGb: p.storageGb ?? null,
           screenInches: p.screenInches ?? null, gpu: p.gpu ?? null, os: p.os ?? null, color: p.color ?? null, specs: JSON.stringify(p.specs ?? {}),
         },
       });
@@ -87,14 +91,17 @@ async function main() {
     }
     if (!prod) continue;
 
-    if (m && fullRun) {
-      const pricing = { marketPrice: m.market, floorPrice: floorPrice(m.market), isEstimate: !!m.est, source: m.source, checkedAt: new Date() };
-      await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
+    if (fullRun) {
+      const quote = SUPPLIER_SELLING_PRICES[p.sku];
+      if (quote) {
+        const pricing = { marketPrice: quote.supplierPrice, floorPrice: quote.floorPrice, isEstimate: false, source: quote.source, checkedAt: new Date(quote.quotedAt) };
+        await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
+      }
     }
-    const photo = photos[p.sku];
-    if (photo) {
+    const productPhotos = photos.get(p.sku) ?? [];
+    if (productPhotos.length) {
       await db.productImage.deleteMany({ where: { productId: prod.id } });
-      await db.productImage.create({ data: { productId: prod.id, url: photo, alt: p.name, sortOrder: 0 } });
+      await db.productImage.createMany({ data: productPhotos.map((url, n) => ({ productId: prod.id, url, alt: p.name, sortOrder: n })) });
     } else noPhoto.push(p.name);
   }
 
