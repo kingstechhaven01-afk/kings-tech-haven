@@ -20,7 +20,7 @@ import { workingPhotos } from "../prisma/data/photos";
 const db = new PrismaClient();
 const slugify = (s: string) => s.toLowerCase().replace(/["'″]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const FORCE = process.argv.includes("--force");
-const photoCandidates = (p: SeedProduct) => [...(MARKET[p.sku]?.photos ?? []), `jumia:${p.name}`];
+const photoCandidates = (p: SeedProduct) => MARKET[p.sku]?.photos ?? [];
 
 async function freeSlug(name: string, id?: string) {
   const base = slugify(name);
