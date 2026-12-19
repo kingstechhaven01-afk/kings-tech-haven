@@ -96,9 +96,6 @@ async function main() {
       if (quote) {
         const pricing = { marketPrice: quote.supplierPrice, floorPrice: quote.floorPrice, isEstimate: false, source: quote.source, checkedAt: new Date(quote.quotedAt) };
         await db.productPricing.upsert({ where: { productId: prod.id }, create: { productId: prod.id, ...pricing }, update: pricing });
-      } else {
-        // Clear stale market estimates from the private admin pricing table as well.
-        await db.productPricing.deleteMany({ where: { productId: prod.id } });
       }
     }
     const productPhotos = photos.get(p.sku) ?? [];
