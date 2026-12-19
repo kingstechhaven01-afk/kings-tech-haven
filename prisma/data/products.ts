@@ -427,8 +427,7 @@ const BULK_CATEGORIES = new Set(["laptops", "smartphones", "tablets", "gaming"])
 export const SAMPLE_PRODUCTS: SeedProduct[] = [...BASE_PRODUCTS, ...MORE_PRODUCTS].map((p) => {
   return {
     ...p,
-    // Do not publish old demo prices or broad market estimates as KTH quotes.
-    // Zero is rendered as “Request current price” until an exact supplier quote is confirmed.
+    // Use a matching price from the KTH master workbook. Otherwise retain the existing catalogue price.
     price: MASTER_CATALOG_PRICES[p.sku]?.sellingPrice ?? p.price,
     compareAtPrice: undefined,
     description: BULK_CATEGORIES.has(p.category) ? `${p.description}\n\n${BULK_NOTE}` : p.description,
