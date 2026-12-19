@@ -14,13 +14,13 @@
  */
 import { PrismaClient } from "@prisma/client";
 import { SAMPLE_PRODUCTS, type SeedProduct } from "../prisma/data/products";
-import { CATALOG_VERSION, MARKET, SUPPLIER_SELLING_PRICES } from "../prisma/data/market-prices";
+import { CATALOG_VERSION, MARKET, MASTER_CATALOG_PRICES, SUPPLIER_SELLING_PRICES } from "../prisma/data/market-prices";
 import { workingPhotos } from "../prisma/data/photos";
 
 const db = new PrismaClient();
 const slugify = (s: string) => s.toLowerCase().replace(/["'″]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const FORCE = process.argv.includes("--force");
-const photoCandidates = (p: SeedProduct) => MARKET[p.sku]?.photos ?? [];
+const photoCandidates = (p: SeedProduct) => [...(MARKET[p.sku]?.photos ?? []), `jumia:${p.name}`];
 
 async function freeSlug(name: string, id?: string) {
   const base = slugify(name);
@@ -83,7 +83,7 @@ async function main() {
         where: { id: prod.id },
         data: {
           name: p.name, slug: prod.name === p.name ? prod.slug : await freeSlug(p.name, prod.id), shortDescription: p.short, description: p.description,
-          price: p.price, compareAtPrice: null, processor: p.processor ?? null, ramGb: p.ramGb ?? null, storageGb: p.storageGb ?? null,
+          price: MASTER_CATALOG_PRICES[p.sku]?.sellingPrice ?? p.price, compareAtPrice: null, processor: p.processor ?? null, ramGb: p.ramGb ?? null, storageGb: p.storageGb ?? null,
           screenInches: p.screenInches ?? null, gpu: p.gpu ?? null, os: p.os ?? null, color: p.color ?? null, specs: JSON.stringify(p.specs ?? {}),
         },
       });
