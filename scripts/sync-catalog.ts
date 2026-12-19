@@ -102,7 +102,10 @@ async function main() {
     if (productPhotos.length) {
       await db.productImage.deleteMany({ where: { productId: prod.id } });
       await db.productImage.createMany({ data: productPhotos.map((url, n) => ({ productId: prod.id, url, alt: p.name, sortOrder: n })) });
-    } else {\n      await db.productImage.deleteMany({ where: { productId: prod.id, url: { contains: "jumia." } } });\n      noPhoto.push(p.name);\n    }
+    } else {
+      await db.productImage.deleteMany({ where: { productId: prod.id, url: { contains: "jumia." } } });
+      noPhoto.push(p.name);
+    }
   }
 
   const found = todo.length - noPhoto.length;
