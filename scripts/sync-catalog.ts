@@ -15,7 +15,6 @@
 import { PrismaClient } from "@prisma/client";
 import { SAMPLE_PRODUCTS, type SeedProduct } from "../prisma/data/products";
 import { CATALOG_VERSION, MARKET, SUPPLIER_SELLING_PRICES } from "../prisma/data/market-prices";
-import { floorPrice } from "../prisma/data/pricing-rules";
 import { resolvePhotos } from "../prisma/data/photos";
 
 const db = new PrismaClient();
