@@ -23,6 +23,8 @@ jobs:
         run: npm ci
       - name: Generate Prisma client
         run: npx prisma generate
+      - name: Initialize disposable build database
+        run: npx prisma db push --skip-generate
       - name: Type check
         run: npx tsc --noEmit
       - name: Build storefront
