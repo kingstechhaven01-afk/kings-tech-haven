@@ -59,7 +59,7 @@ export function Hero({ featured, productCount, tagline }: { featured: P[]; produ
           </div>
 
           <dl className="mt-12 grid max-w-lg animate-[fade-up_.8s_.8s_var(--ease-out-expo)_both] grid-cols-3 gap-4 border-t border-white/10 pt-6">
-            <div><dt className="text-[11px] tracking-wide text-white/50 uppercase">In stock</dt><dd className="font-display text-2xl font-extrabold sm:text-3xl"><Counter to={productCount} suffix="+" /></dd></div>
+            <div><dt className="text-[11px] tracking-wide text-white/50 uppercase">Products listed</dt><dd className="font-display text-2xl font-extrabold sm:text-3xl"><Counter to={productCount} /></dd></div>
             <div><dt className="text-[11px] tracking-wide text-white/50 uppercase">Warranty</dt><dd className="font-display text-2xl font-extrabold sm:text-3xl"><Counter to={12} suffix=" mo" /></dd></div>
             <div><dt className="text-[11px] tracking-wide text-white/50 uppercase">States</dt><dd className="font-display text-2xl font-extrabold sm:text-3xl"><Counter to={36} /></dd></div>
           </dl>
