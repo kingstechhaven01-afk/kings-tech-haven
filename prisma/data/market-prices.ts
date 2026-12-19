@@ -14,7 +14,7 @@
  */
 import { MORE_MARKET } from "./more-products";
 
-export const CATALOG_VERSION = "2026-12-09b";
+export const CATALOG_VERSION = "2026-12-19-real-quotes-v1";
 
 export type MarketInfo = { market: number; est?: boolean; source: string; photos: string[] };
 
@@ -223,6 +223,19 @@ export const PHOTO_HOSTS = [
   "static.tp-link.com",
   "ng.jumia.is",
 ];
+
+// Confirmed selling prices from the latest KTH master price workbook.
+// Only exact model/specification matches with recent supplier quotes belong here.
+// Missing or stale quotes are shown as price-on-request, never as demo estimates.
+export const SUPPLIER_SELLING_PRICES: Record<string, { sellingPrice: number; supplierPrice: number; floorPrice: number; source: string; quotedAt: string }> = {
+  "KTH-LP-DL5510": {
+    supplierPrice: 250_000,
+    sellingPrice: 370_000,
+    floorPrice: 320_000,
+    quotedAt: "2026-12-14",
+    source: "DORZINETECH WhatsApp quote, 14 Dec 2026: Dell Latitude 5510, Core i5-10310U 10th Gen, 8GB RAM, 256GB SSD, 15-inch FHD. Supplier ₦250,000 + ₦120,000 KTH markup.",
+  },
+};
 
 // The catalogue expansion lives in ./more-products.ts.
 Object.assign(MARKET, MORE_MARKET);
