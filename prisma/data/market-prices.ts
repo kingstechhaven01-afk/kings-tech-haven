@@ -14,7 +14,7 @@
  */
 import { MORE_MARKET } from "./more-products";
 
-export const CATALOG_VERSION = "2026-12-19-real-quotes-v1";
+export const CATALOG_VERSION = "2026-12-19-master-catalogue-v2";
 
 export type MarketInfo = { market: number; est?: boolean; source: string; photos: string[] };
 
@@ -224,6 +224,15 @@ export const PHOTO_HOSTS = [
   "ng.jumia.is",
 ];
 
+// Selling prices transcribed from exact model/specification matches in the KTH MASTER PRICE LIST sheet.
+// These are KTH listed prices, not supplier costs. The master workbook remains the source of truth.
+export const MASTER_CATALOG_PRICES: Record<string, { sellingPrice: number; source: string; quotedAt: string }> = {
+  "KTH-LP-DL5420": { sellingPrice: 420_000, quotedAt: "2026-11-09", source: "KTH Master Price List: Dell Latitude 5420, non-touchscreen, Core i5-1135G7 11th Gen, 8GB RAM, 256GB SSD. Listed price ₦420,000." },
+  "KTH-LP-DL5510": { sellingPrice: 370_000, quotedAt: "2026-12-14", source: "KTH Master Price List: Dell Latitude 5510, non-touchscreen, Core i5-10310U 10th Gen, 8GB RAM, 256GB SSD. Listed price ₦370,000." },
+  "KTH-LP-HPX3601030G8": { sellingPrice: 700_000, quotedAt: "2026-04-29", source: "KTH Master Price List: HP EliteBook x360 1030 G8, touchscreen, Core i7-1185G7 11th Gen, 16GB RAM, 512GB SSD. Listed price ₦700,000." },
+  "KTH-LP-T14S": { sellingPrice: 420_000, quotedAt: "2026-06-19", source: "KTH Master Price List: Lenovo ThinkPad T14s Gen 1, non-touchscreen, Core i5-10210U 10th Gen, 8GB RAM, 256GB SSD. Listed price ₦420,000." },
+  "KTH-LP-MBA-M1-UK": { sellingPrice: 840_000, quotedAt: "2025-03-26", source: "KTH Master Price List: Apple MacBook Air M1, 8GB RAM, 256GB SSD. Listed price ₦840,000." },
+};
 // Confirmed selling prices from the latest KTH master price workbook.
 // Only exact model/specification matches with recent supplier quotes belong here.
 // Missing or stale quotes are shown as price-on-request, never as demo estimates.
