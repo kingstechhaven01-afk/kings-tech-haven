@@ -20,7 +20,7 @@ import { workingPhotos } from "../prisma/data/photos";
 const db = new PrismaClient();
 const slugify = (s: string) => s.toLowerCase().replace(/["'″]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const FORCE = process.argv.includes("--force");
-const photoCandidates = (p: SeedProduct) => [...(MARKET[p.sku]?.photos ?? []), `jumia:${p.name}`];
+const photoCandidates = (p: SeedProduct) => (MARKET[p.sku]?.photos ?? []).filter((candidate) => !candidate.toLowerCase().includes("jumia"));
 
 async function freeSlug(name: string, id?: string) {
   const base = slugify(name);
@@ -43,7 +43,7 @@ async function main() {
   const bySku = new Map(existing.map((e) => [e.sku, e]));
   const todo = SAMPLE_PRODUCTS.filter((p) => {
     const row = bySku.get(p.sku);
-    return fullRun || !row || !row.images.some((i) => i.url.startsWith("http"));
+    return fullRun || !row || !row.images.some((i) => i.url.startsWith("http")) || row.images.some((i) => /(^|\.)jumia\./i.test(new URL(i.url).hostname));
   });
   if (!todo.length) {
     console.log(`Catalogue ${CATALOG_VERSION} applied and every product has a photo - nothing to do.`);
@@ -102,7 +102,7 @@ async function main() {
     if (productPhotos.length) {
       await db.productImage.deleteMany({ where: { productId: prod.id } });
       await db.productImage.createMany({ data: productPhotos.map((url, n) => ({ productId: prod.id, url, alt: p.name, sortOrder: n })) });
-    } else noPhoto.push(p.name);
+    } else {\n      await db.productImage.deleteMany({ where: { productId: prod.id, url: { contains: "jumia." } } });\n      noPhoto.push(p.name);\n    }
   }
 
   const found = todo.length - noPhoto.length;
