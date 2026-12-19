@@ -102,7 +102,7 @@ async function main() {
     if (productPhotos.length) {
       await db.productImage.deleteMany({ where: { productId: prod.id } });
       await db.productImage.createMany({ data: productPhotos.map((url, n) => ({ productId: prod.id, url, alt: p.name, sortOrder: n })) });
-    } else noPhoto.push(p.name);
+    } else {\n      await db.productImage.deleteMany({ where: { productId: prod.id, url: { contains: "jumia." } } });\n      noPhoto.push(p.name);\n    }
   }
 
   const found = todo.length - noPhoto.length;
