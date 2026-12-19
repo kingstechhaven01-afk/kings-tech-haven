@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 export function Gallery({ images, name }: { images: { url: string; alt: string | null }[]; name: string }) {
-  const list = images.length ? images : [{ url: "/products/laptop-silver.svg", alt: name }];
+  const list = images.length ? images : [{ url: "/products/photo-pending.svg", alt: `Photo being sourced for ${name}` }];
   const [i, setI] = useState(0);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   return (
