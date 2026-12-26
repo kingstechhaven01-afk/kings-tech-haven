@@ -12,9 +12,10 @@
     "db:reset": "prisma db push --force-reset && tsx prisma/seed.ts && tsx scripts/sync-catalog.ts --force",
     "setup": "prisma db push && tsx prisma/seed.ts && tsx scripts/sync-catalog.ts",
     "catalog:sync": "tsx scripts/sync-catalog.ts",
+    "catalog:kth": "tsx scripts/import-kth-catalogue.ts",
     "test": "tsx scripts/smoke-test.ts",
     "db:prepare": "node scripts/prepare-db.mjs",
-    "deploy-build": "node scripts/prepare-db.mjs && prisma generate && prisma db push --skip-generate && tsx prisma/seed.ts --live && tsx scripts/sync-catalog.ts && next build",
+    "deploy-build": "node scripts/prepare-db.mjs && prisma generate && prisma db push --skip-generate && tsx prisma/seed.ts --live && tsx scripts/import-kth-catalogue.ts && next build",
     "vercel-build": "npm run deploy-build"
   },
   "prisma": {
