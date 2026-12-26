@@ -9,7 +9,7 @@ export const SITE = {
 };
 
 export const DEFAULT_SETTINGS = {
-  tagline: "Big Tech. Big Possibilities.",
+  tagline: "Better Tech. Bigger Possibilities.",
   phone: "08073066957",
   whatsapp: "2348073066957",
   email: "kingstechhaven01@gmail.com",

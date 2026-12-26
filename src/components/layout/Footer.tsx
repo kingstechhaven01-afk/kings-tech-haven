@@ -46,7 +46,11 @@ export function Footer({ s }: { s: StoreSettings }) {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-3 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} King&apos;s Tech Haven. {s.tagline}</p>
+          <p>
+            © {new Date().getFullYear()} King&apos;s Tech Haven. {s.tagline}
+            <br />
+            Registered with SMEDAN · SUID-7120-8736-2918-6579
+          </p>
           <p className="flex flex-wrap items-center gap-2">
             <span>Secure payments:</span>
             {["Paystack", "Flutterwave", "Bank transfer", "Visa", "Mastercard", "Verve"].map((x) => <span key={x} className="rounded-md border border-white/15 px-2 py-0.5 text-[10.5px] text-white/80">{x}</span>)}
