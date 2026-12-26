@@ -1,0 +1,12 @@
+# King's Tech Haven catalogue
+
+The shop catalogue comes from `data/kth-catalogue.csv` (857 products: laptops, phones, P16 setups and accessories).
+It is customer-safe: no supplier names, supplier prices or costs. Keep costs out of this repo.
+
+Deploys run `scripts/import-kth-catalogue.ts`. It creates/updates products by SKU (KTH-0001 ...) and archives
+(hides) every product that is not in the CSV. If the CSV is missing it does nothing.
+
+Photos: put image files in `public/products/kth/` and list the file names in the `photos` column.
+Products without a photo show a drawing until a photo is added.
+
+To publish a new version: change `KTH_VERSION` in the script, or run `npm run catalog:kth -- --force`.
