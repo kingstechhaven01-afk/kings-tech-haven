@@ -4,6 +4,7 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
@@ -13,6 +14,8 @@ const lowMemory = !!process.env.RENDER || process.env.LOW_MEMORY_BUILD === "true
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Vercel previews carry their own sample database file (scripts/vercel-build.mjs).
+  ...(process.env.VERCEL && process.env.DATABASE_URL?.startsWith("file:") && { outputFileTracingIncludes: { "/**": ["./prisma/*.db"] } }),
   ...(lowMemory && {
     typescript: { ignoreBuildErrors: true },
     eslint: { ignoreDuringBuilds: true },

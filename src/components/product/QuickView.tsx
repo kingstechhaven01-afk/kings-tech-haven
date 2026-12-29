@@ -83,7 +83,7 @@ export function QuickView() {
               <h2 className="mt-2 pr-10 text-2xl leading-tight font-extrabold sm:text-3xl">{p.name}</h2>
               {p.ratingCount > 0 && <p className="mt-2 flex items-center gap-2 text-sm"><Stars value={p.ratingAvg} size={14} /><span className="text-muted">{p.ratingAvg.toFixed(1)} · {p.ratingCount} reviews</span></p>}
               <div className="mt-4"><Price price={p.price} compareAt={p.compareAtPrice} size="lg" /></div>
-              <p className={`mt-2 text-sm font-semibold ${p.stock > 3 ? "text-success" : p.stock > 0 ? "text-warning" : "text-danger"}`}>{p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? `Only ${p.stock} left` : "Out of stock"}</p>
+              <p className={`mt-2 text-sm font-semibold ${p.stock > 3 ? "text-success" : p.stock > 0 ? "text-warning" : "text-danger"}`}>{p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? "Confirm availability on WhatsApp" : "Out of stock"}</p>
               {p.shortDescription && <p className="mt-3 line-clamp-3 text-sm text-muted">{p.shortDescription}</p>}
               {specs.length > 0 && <ul className="mt-4 flex flex-wrap gap-1.5">{specs.map((s) => <li key={s} className="rounded-lg border border-line bg-cloud/60 px-2.5 py-1 text-xs font-medium text-navy">{s}</li>)}</ul>}
               <div className="mt-auto pt-6">

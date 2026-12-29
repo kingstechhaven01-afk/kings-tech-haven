@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return {
     title: p.name,
-    description: p.shortDescription ?? p.description?.slice(0, 155),
+    description: `${p.price > 0 ? `${formatNaira(p.price)}. ` : ""}${p.shortDescription ?? p.description?.slice(0, 155) ?? p.name}`.slice(0, 158),
     alternates: { canonical: `/product/${p.slug}` },
     openGraph: { title: p.name, description: p.shortDescription ?? undefined, images: p.images[0] ? [p.images[0].url] : undefined },
   };
@@ -73,7 +73,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     image: p.images.map((i) => (i.url.startsWith("http") ? i.url : `${SITE.url}${i.url}`)),
     description: p.shortDescription,
     brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
-    offers: { "@type": "Offer", priceCurrency: "NGN", ...(p.price > 0 ? { price: p.price } : {}), availability: p.price <= 0 ? "https://schema.org/PreOrder" : p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: `${SITE.url}/product/${p.slug}`, itemCondition: p.condition === "NEW" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" },
+    // No price yet = no offer: search engines reject offers without a price.
+    ...(p.price > 0 ? { offers: { "@type": "Offer", priceCurrency: "NGN", price: p.price, availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: `${SITE.url}/product/${p.slug}`, itemCondition: p.condition === "NEW" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" } } : {}),
     ...(p.ratingCount ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.ratingAvg, reviewCount: p.ratingCount } } : {}),
   };
 
@@ -100,7 +101,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="mt-5"><Price price={p.price} compareAt={p.compareAtPrice} size="lg" /></div>
           {earn > 0 && <a href="/rewards" className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet"><Crown size={13} /> Earn {earn.toLocaleString()} King Points ({formatNaira(earn * loyalty.pointValueNaira)}) with this purchase</a>}
           <p className={`mt-2 flex items-center gap-1.5 text-sm font-semibold ${p.stock > 3 ? "text-success" : p.stock > 0 ? "text-warning" : "text-danger"}`}>
-            <span className="size-2 rounded-full bg-current" />{p.price <= 0 ? "Current price and availability need confirmation" : p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? `Only ${p.stock} left in stock` : "Out of stock. WhatsApp us to pre-order."}
+            <span className="size-2 rounded-full bg-current" />{p.price <= 0 ? "Current price and availability need confirmation" : p.stock > 3 ? "In stock, ready to ship" : p.stock > 0 ? "Confirm availability on WhatsApp before paying" : "Out of stock. WhatsApp us to pre-order."}
           </p>
           {(p.category.slug === "laptops" || p.category.parent?.slug === "laptops") && <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900"><strong>Complimentary gifts:</strong> Free laptop bag and wireless mouse with every laptop purchase.</div>}
           {(p.category.slug === "smartphones" || p.category.parent?.slug === "smartphones") && <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900"><strong>Complimentary gifts:</strong> Free phone pouch and screen guard with every phone purchase.</div>}

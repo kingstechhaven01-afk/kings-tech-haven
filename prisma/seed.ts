@@ -63,7 +63,7 @@ async function main() {
   }
   console.log(LIVE ? "Setting up King's Tech Haven live database…" : "Seeding King's Tech Haven sample data…");
 
-  await db.setting.upsert({ where: { key: "tagline" }, create: { key: "tagline", value: "Big Tech. Big Possibilities." }, update: {} });
+  await db.setting.upsert({ where: { key: "tagline" }, create: { key: "tagline", value: "Better Tech. Bigger Possibilities." }, update: {} });
 
   const adminEmail = (process.env.SEED_ADMIN_EMAIL || "admin@kingstechhaven.com").toLowerCase();
   const adminPw = process.env.SEED_ADMIN_PASSWORD || "ChangeMe!2026";

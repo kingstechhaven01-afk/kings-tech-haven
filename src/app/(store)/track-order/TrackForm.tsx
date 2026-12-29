@@ -3,9 +3,10 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import { api } from "@/lib/client";
+import type { BankInfo } from "@/lib/bank";
 import { OrderDetail, type OrderData } from "@/components/order/OrderDetail";
 
-export function TrackForm({ bank }: { bank: { bankName: string; bankAccountName: string; bankAccountNumber: string } }) {
+export function TrackForm({ bank }: { bank: BankInfo }) {
   const sp = useSearchParams();
   const [orderNumber, setOrderNumber] = useState(sp.get("order") ?? "");
   const [contact, setContact] = useState("");

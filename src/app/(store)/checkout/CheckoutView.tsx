@@ -16,7 +16,7 @@ import { BirthdayPicker, birthdayPayload, emptyBirthday } from "@/components/cel
 
 type Address = { id: string; label: string; fullName: string; phone: string; line1: string; line2: string | null; city: string; state: string };
 type Options = {
-  payments: { PAYSTACK: { enabled: boolean }; FLUTTERWAVE: { enabled: boolean }; BANK_TRANSFER: { enabled: boolean; bankName: string; accountName: string; accountNumber: string }; PAY_ON_DELIVERY: { enabled: boolean; states: string[] } };
+  payments: { PAYSTACK: { enabled: boolean }; FLUTTERWAVE: { enabled: boolean }; BANK_TRANSFER: { enabled: boolean; ready: boolean; bankName: string; accountName: string; accountNumber: string }; PAY_ON_DELIVERY: { enabled: boolean; states: string[] } };
   simulator: boolean;
   pickupAddress: string;
 };
@@ -73,9 +73,9 @@ export function CheckoutView({ user, addresses, askBirthday = false }: { user: {
     ? [
         { id: "PAYSTACK", title: "Pay with Paystack", body: "Card, bank transfer, USSD or bank app", icon: <CreditCard size={20} />, enabled: options.payments.PAYSTACK.enabled || options.simulator, test: !options.payments.PAYSTACK.enabled },
         { id: "FLUTTERWAVE", title: "Pay with Flutterwave", body: "Card, bank account, USSD or mobile money", icon: <Wallet size={20} />, enabled: options.payments.FLUTTERWAVE.enabled || options.simulator, test: !options.payments.FLUTTERWAVE.enabled },
-        { id: "BANK_TRANSFER", title: "Direct bank transfer", body: "Transfer to our account; we confirm and dispatch", icon: <Building2 size={20} />, enabled: true },
+        { id: "BANK_TRANSFER", title: "Direct bank transfer", body: options.payments.BANK_TRANSFER.ready ? "Transfer to our account; we confirm and dispatch" : "Order now. We confirm your item and send our account details on WhatsApp", icon: <Building2 size={20} />, enabled: true },
         { id: "PAY_ON_DELIVERY", title: method === "PICKUP" ? "Pay at pickup" : "Pay on delivery", body: method === "PICKUP" ? "Pay by POS, transfer or cash when you collect" : `Available in ${options.payments.PAY_ON_DELIVERY.states.join(", ")}`, icon: <Store size={20} />, enabled: podAllowed },
-      ]
+      ].filter((o) => o.enabled || o.id === "PAY_ON_DELIVERY") as { id: PM; title: string; body: string; icon: React.ReactNode; enabled: boolean; test?: boolean }[]
     : [];
 
   async function placeOrder(e: React.FormEvent) {
@@ -176,7 +176,7 @@ export function CheckoutView({ user, addresses, askBirthday = false }: { user: {
                     <span className="text-xs text-muted">{o.enabled ? o.body : o.id === "PAY_ON_DELIVERY" ? "Not available for this location" : "Coming soon"}</span>
                     {o.id === "BANK_TRANSFER" && payment === "BANK_TRANSFER" && (
                       <span className="mt-3 block rounded-xl bg-white p-3 text-xs text-navy">
-                        You&apos;ll get our bank details on the next page and by email. Use your order number as the narration. We&apos;ll confirm your payment and dispatch your order.
+                        {options.payments.BANK_TRANSFER.ready ? "You'll get our bank details on the next page and by email. Use your order number as the narration. We'll confirm your payment and dispatch your order." : "Place your order first, then tap the WhatsApp button on the next page. You pay only after we confirm your item is ready."}
                       </span>
                     )}
                   </span>

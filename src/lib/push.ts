@@ -1,4 +1,5 @@
 import webpush from "web-push";
+import { after } from "next/server";
 import { db } from "./db";
 import { SITE } from "./site";
 
@@ -142,7 +143,8 @@ export async function broadcast(msg: PushMessage, audience: Audience = "ALL", se
  * Waits a moment and re-reads the row, so nothing is sent if the database change that created it was undone.
  */
 export function pushNotificationRow(notificationId: string, delayMs = 1500) {
-  setTimeout(async () => {
+  const send = async () => {
+    await new Promise((r) => setTimeout(r, delayMs));
     try {
       const n = await db.notification.findUnique({ where: { id: notificationId } });
       if (!n) return;
@@ -150,5 +152,7 @@ export function pushNotificationRow(notificationId: string, delayMs = 1500) {
     } catch (e) {
       console.error("[push] notification", e);
     }
-  }, delayMs);
+  };
+  // after() keeps serverless hosts (Vercel) running until the push is sent; outside a request, just run it.
+  try { after(send); } catch { void send(); }
 }

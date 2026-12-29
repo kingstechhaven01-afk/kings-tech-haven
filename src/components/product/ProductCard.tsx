@@ -24,16 +24,17 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
   const enquiryHref = "https://wa.me/" + DEFAULT_SETTINGS.whatsapp + "?text=" + encodeURIComponent("Hello King’s Tech Haven, please confirm the current price and availability for " + p.name + ".");
   const alt = p.images[1]?.url;
 
+  const dept = p.category.parent?.slug ?? p.category.slug;
+  const gift = dept === "laptops" ? "Free bag + wireless mouse" : dept === "smartphones" ? "Free pouch + screen guard" : null;
+
   return (
     <article data-tilt="6" data-spotlight className="kth-glow-border group relative flex h-full flex-col rounded-[24px] border border-line bg-white hover:border-transparent hover:shadow-[0_30px_60px_-28px_rgb(21_44_255/.45)]">
       <div className="absolute top-4 left-4 z-10 flex flex-col gap-1">
         {p.isBestSeller && <span className="rounded-md bg-gradient-to-r from-blue to-violet px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">Best seller</span>}
         {off > 0 && <span className="rounded-md bg-violet px-2 py-0.5 text-[10px] font-bold text-white">−{off}%</span>}
-        {p.isNewArrival && !p.isBestSeller && <span className="rounded-md bg-navy px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">New</span>}
+        {p.isNewArrival && !p.isBestSeller && <span className="rounded-md bg-navy px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">Just in</span>}
         {p.condition !== "NEW" && <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">{CONDITION_LABEL[p.condition]}</span>}
-        {(p.category.slug === "laptops" || p.category.parent?.slug === "laptops") && <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">Free bag + wireless mouse</span>}
-        {(p.category.slug === "smartphones" || p.category.parent?.slug === "smartphones") && <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">Free pouch + screen guard</span>}
-        <PromoBadge product={p} />
+        <PromoBadge product={p} fallback={gift && <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">{gift}</span>} />
       </div>
       <div className="absolute top-4 right-4 z-10 flex flex-col gap-1.5">
         <button
@@ -50,7 +51,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
           onClick={() => toggleCompare(p.slug, p.name)}
           aria-label={comparing ? "Remove from compare" : "Add to compare"}
           aria-pressed={comparing}
-          className={`grid size-9 place-items-center rounded-full border bg-white/90 backdrop-blur transition md:opacity-0 md:group-hover:opacity-100 ${comparing ? "border-blue/30 text-blue md:opacity-100" : "border-line text-navy/60 hover:text-blue"}`}
+          className={`hidden size-9 md:grid place-items-center rounded-full border bg-white/90 backdrop-blur transition md:opacity-0 md:group-hover:opacity-100 ${comparing ? "border-blue/30 text-blue md:opacity-100" : "border-line text-navy/60 hover:text-blue"}`}
         >
           <GitCompareArrows size={15} />
         </button>
@@ -59,7 +60,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
           onClick={() => openQuickView(p.slug)}
           aria-label={`Quick view ${p.name}`}
           title="Quick view"
-          className="grid size-9 place-items-center rounded-full border border-line bg-white/90 text-navy/60 backdrop-blur transition hover:text-blue md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+          className="hidden size-9 md:grid place-items-center rounded-full border border-line bg-white/90 text-navy/60 backdrop-blur transition hover:text-blue md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
         >
           <Eye size={15} />
         </button>
@@ -69,6 +70,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
         <div className="relative aspect-square">
           <Image src={img} alt={p.images[0]?.alt ?? p.name} fill sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 20vw" className={`kth-photo object-contain p-5 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.07] ${alt ? "group-hover:opacity-0" : ""}`} priority={priority} />
           {alt && <Image src={alt} alt="" fill sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 20vw" className="kth-photo scale-95 object-contain p-5 opacity-0 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100" />}
+          {img.startsWith("/products/") && img.endsWith(".svg") && <span className="absolute inset-x-0 bottom-2 text-center text-[10px] font-medium text-navy/50">Illustration. Ask us for real photos</span>}
         </div>
       </Link>
 
@@ -92,7 +94,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
             <span className="hidden max-w-0 overflow-hidden text-xs font-semibold whitespace-nowrap transition-all duration-500 ease-[var(--ease-out-expo)] lg:inline lg:group-hover:max-w-[40px]">Add</span>
           </button>}
         </div>
-        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Message us for pricing and sourcing</p> : out ? <p className="text-[11px] font-semibold text-blue">Availability on request</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
+        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Message us for pricing and sourcing</p> : out ? <p className="text-[11px] font-semibold text-blue">Availability on request</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Confirm availability</p> : null}
       </div>
     </article>
   );

@@ -42,7 +42,6 @@ export const MARKET: Record<string, MarketInfo> = {
   "KTH-LP-DL5420": {
     market: 450_000, source: "Jumia: Latitude 5420 i5 ₦433,000–₦510,000",
     photos: [
-      "https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5420/media-gallery-r/laptop_latitude_14_5420_gallery_3.psd?fmt=png-alpha&pscan=auto&scl=1&hei=402&wid=569&qlt=100,1&resMode=sharp2&size=569,402&chrss=full",
     ],
   },
   "KTH-LP-X1C11": {

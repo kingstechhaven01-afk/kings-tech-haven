@@ -22,7 +22,7 @@ export const productCardSelect = {
   storageGb: true,
   screenInches: true,
   brand: { select: { name: true, slug: true } },
-  category: { select: { name: true, slug: true } },
+  category: { select: { name: true, slug: true, parent: { select: { slug: true } } } },
   images: { select: { url: true, alt: true }, orderBy: { sortOrder: "asc" }, take: 2 },
 } satisfies Prisma.ProductSelect;
 
@@ -110,6 +110,7 @@ function filteredWhere(q: ProductQuery): Prisma.ProductWhereInput {
   if (q.inStock) and.push({ stock: { gt: 0 } });
   if (q.onSale) and.push({ compareAtPrice: { not: null } });
   if (q.ids?.length) and.push({ id: { in: q.ids } });
+  if (q.sort === "price-asc") and.push({ price: { gt: 0 } }); // "Request current price" items have price 0
   return { AND: and };
 }
 
@@ -118,7 +119,7 @@ function orderBy(sort?: string): Prisma.ProductOrderByWithRelationInput[] {
     case "newest":
       return [{ createdAt: "desc" }];
     case "price-asc":
-      return [{ price: "asc" }];
+      return [{ price: "asc" }, { id: "asc" }];
     case "price-desc":
       return [{ price: "desc" }];
     case "rating":
@@ -126,7 +127,8 @@ function orderBy(sort?: string): Prisma.ProductOrderByWithRelationInput[] {
     case "popular":
       return [{ soldCount: "desc" }];
     default:
-      return [{ isFeatured: "desc" }, { isBestSeller: "desc" }, { soldCount: "desc" }];
+      // Products waiting for a price check have stock 0, so they come last.
+      return [{ isFeatured: "desc" }, { isBestSeller: "desc" }, { soldCount: "desc" }, { stock: "desc" }, { id: "asc" }];
   }
 }
 
@@ -150,7 +152,7 @@ export async function getFacets(q: ProductQuery) {
     db.product.groupBy({ by: ["ramGb"], where: { AND: [where, { ramGb: { not: null } }] }, _count: true }),
     db.product.groupBy({ by: ["storageGb"], where: { AND: [where, { storageGb: { not: null } }] }, _count: true }),
     db.product.groupBy({ by: ["condition"], where, _count: true }),
-    db.product.aggregate({ where, _min: { price: true }, _max: { price: true } }),
+    db.product.aggregate({ where: { AND: [where, { price: { gt: 0 } }] }, _min: { price: true }, _max: { price: true } }),
   ]);
   const brands = await db.brand.findMany({
     where: { id: { in: brandRows.map((b) => b.brandId).filter((x): x is string => !!x) } },
@@ -184,9 +186,9 @@ export async function getProductBySlug(slug: string) {
 
 export async function getRelatedProducts(p: { id: string; categoryId: string; brandId: string | null; price: number }, take = 8) {
   const rows = await db.product.findMany({
-    where: { status: "ACTIVE", id: { not: p.id }, categoryId: p.categoryId },
+    where: { status: "ACTIVE", price: { gt: 0 }, stock: { gt: 0 }, id: { not: p.id }, categoryId: p.categoryId },
     select: productCardSelect,
-    take: 24,
+    take: 600,
   });
   return rows
     .sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price))
@@ -202,22 +204,25 @@ export async function getProductsBySlugs(slugs: string[]) {
 }
 
 export async function getHomeData() {
-  const [bestSellers, newArrivals, deals, categories, brands] = await Promise.all([
+  const [bestSellers, featured, newArrivals, deals, categories, brands] = await Promise.all([
     db.product.findMany({ where: { status: "ACTIVE", isBestSeller: true }, select: productCardSelect, orderBy: { soldCount: "desc" }, take: 10 }),
+    db.product.findMany({ where: { status: "ACTIVE", isFeatured: true, stock: { gt: 0 }, price: { gt: 0 } }, select: productCardSelect, orderBy: [{ soldCount: "desc" }, { sku: "asc" }], take: 12 }),
     db.product.findMany({ where: { status: "ACTIVE", isNewArrival: true }, select: productCardSelect, orderBy: { createdAt: "desc" }, take: 10 }),
     db.product.findMany({ where: { status: "ACTIVE", compareAtPrice: { not: null } }, select: productCardSelect, take: 10 }),
     getCategories(),
-    db.brand.findMany({ orderBy: { name: "asc" } }),
+    db.brand.findMany({ where: { products: { some: { status: "ACTIVE" } } }, orderBy: { name: "asc" } }),
   ]);
-  return { bestSellers, newArrivals, deals, categories, brands };
+  return { bestSellers, featured, newArrivals, deals, categories, brands };
 }
 
 export async function getCategories() {
-  return db.category.findMany({
+  const rows = await db.category.findMany({
     where: { isActive: true, parentId: null },
     orderBy: { sortOrder: "asc" },
-    include: { children: { where: { isActive: true }, orderBy: { sortOrder: "asc" }, include: { _count: { select: { products: true } } } }, _count: { select: { products: true } } },
+    include: { children: { where: { isActive: true }, orderBy: { sortOrder: "asc" }, include: { _count: { select: { products: { where: { status: "ACTIVE" } } } } } }, _count: { select: { products: { where: { status: "ACTIVE" } } } } },
   });
+  // Departments with nothing to sell are hidden until products are added.
+  return rows.map((c) => ({ ...c, children: c.children.filter((k) => k._count.products > 0) })).filter((c) => c._count.products + c.children.length > 0);
 }
 
 export async function searchSuggestions(q: string) {

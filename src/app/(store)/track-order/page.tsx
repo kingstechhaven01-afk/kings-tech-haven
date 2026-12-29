@@ -1,3 +1,4 @@
+import { bankInfo } from "@/lib/bank";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -11,7 +12,7 @@ export default async function TrackPage() {
   return (
     <>
       <PageHeader title="Track your order" crumbs={[{ label: "Track order" }]} intro="Enter your order number (e.g. KTH-261207-A1B2C3) and the email or phone number you used at checkout." />
-      <div className="container-x py-8"><Suspense><TrackForm bank={{ bankName: s.bankName, bankAccountName: s.bankAccountName, bankAccountNumber: s.bankAccountNumber }} /></Suspense></div>
+      <div className="container-x py-8"><Suspense><TrackForm bank={bankInfo(s)} /></Suspense></div>
     </>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Check, Circle, X } from "lucide-react";
 import { formatDate, formatNaira } from "@/lib/format";
+import type { BankInfo } from "@/lib/bank";
 import { ORDER_STATUS_LABEL, PAYMENT_METHOD_LABEL, PAYMENT_STATUS_LABEL } from "@/lib/constants";
 
 export type OrderData = {
@@ -48,7 +49,7 @@ export function OrderTimeline({ order }: { order: Pick<OrderData, "status" | "de
   );
 }
 
-export function OrderDetail({ order, bank }: { order: OrderData; bank?: { bankName: string; bankAccountName: string; bankAccountNumber: string } }) {
+export function OrderDetail({ order, bank }: { order: OrderData; bank?: BankInfo }) {
   return (
     <div className="space-y-5">
       <div className="card p-5 sm:p-6">
@@ -66,6 +67,7 @@ export function OrderDetail({ order, bank }: { order: OrderData; bank?: { bankNa
       {bank && order.paymentMethod === "BANK_TRANSFER" && order.paymentStatus !== "PAID" && order.status !== "CANCELLED" && (
         <div className="rounded-[var(--radius-card)] border-2 border-blue/30 bg-blue-50/60 p-5 sm:p-6">
           <h3 className="font-display text-sm font-extrabold uppercase">Complete your bank transfer</h3>
+          {bank.ready ? (<>
           <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
             <div><dt className="text-muted">Bank</dt><dd className="font-semibold">{bank.bankName}</dd></div>
             <div><dt className="text-muted">Account name</dt><dd className="font-semibold">{bank.bankAccountName}</dd></div>
@@ -73,6 +75,10 @@ export function OrderDetail({ order, bank }: { order: OrderData; bank?: { bankNa
             <div><dt className="text-muted">Amount</dt><dd className="font-display text-xl font-extrabold text-navy">{formatNaira(order.total)}</dd></div>
           </dl>
           <p className="mt-3 text-sm">Use <b>{order.orderNumber}</b> as your transfer narration, then send your receipt on WhatsApp so we can confirm quickly.</p>
+          </>) : (<>
+            <p className="mt-3 text-sm">Total to pay: <b>{formatNaira(order.total)}</b>. Message us with your order number. We confirm your item is ready, then send our account details. Only pay into an account we send you from our official WhatsApp number.</p>
+            <a href={`https://wa.me/${bank.whatsapp}?text=${encodeURIComponent(`Hello King's Tech Haven, I just placed order ${order.orderNumber} (${formatNaira(order.total)}). Please confirm it and send your account details.`)}`} target="_blank" rel="noopener" className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-[#25D366] px-6 font-semibold text-white hover:bg-[#1ebe5b]">Get account details on WhatsApp</a>
+          </>)}
         </div>
       )}
 

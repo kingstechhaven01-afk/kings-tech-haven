@@ -3,15 +3,18 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
 import { SocialLinks } from "./SocialLinks";
+import { paymentConfig } from "@/lib/payments";
 import type { StoreSettings } from "@/lib/site";
 
 const COLS = [
-  { title: "Shop", links: [["All products", "/shop"], ["Laptops", "/category/laptops"], ["Smartphones", "/category/smartphones"], ["Tablets", "/category/tablets"], ["Gaming", "/category/gaming"], ["Accessories", "/category/accessories"], ["Repairs & services", "/services"], ["Book a repair", "/services/book"]] },
+  { title: "Shop", links: [["All products", "/shop"], ["Laptops", "/category/laptops"], ["Smartphones", "/category/smartphones"], ["Tablets", "/category/tablets"], ["Gaming", "/category/gaming"], ["Wearables", "/category/wearables"], ["Repairs & services", "/services"], ["Book a repair", "/services/book"]] },
   { title: "Customer care", links: [["Get the app", "/app"], ["Track your order", "/track-order"], ["My account", "/account"], ["King Points rewards", "/rewards"], ["Refer a friend", "/account/rewards"], ["Wishlist", "/wishlist"], ["Compare products", "/compare"], ["FAQs", "/faq"], ["Contact us", "/contact"]] },
   { title: "Company", links: [["About King's Tech Haven", "/about"], ["Advertise with us", "/advertise"], ["Warranty & returns", "/warranty-returns"], ["Privacy policy", "/privacy"], ["Terms of service", "/terms"]] },
 ];
 
 export function Footer({ s }: { s: StoreSettings }) {
+  const cfg = paymentConfig();
+  const pay = [...(cfg.paystack ? ["Paystack"] : []), ...(cfg.flutterwave ? ["Flutterwave"] : []), ...(cfg.paystack || cfg.flutterwave ? ["Visa", "Mastercard", "Verve"] : []), "Bank transfer", "Pay at pickup", `Pay on delivery (${s.payOnDeliveryStates})`];
   return (
     <footer className="kth-keep mt-16 bg-navy text-white">
       <div className="border-b border-white/10">
@@ -46,10 +49,14 @@ export function Footer({ s }: { s: StoreSettings }) {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-3 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} King&apos;s Tech Haven. {s.tagline}</p>
+          <p>
+            © {new Date().getFullYear()} King&apos;s Tech Haven. {s.tagline}
+            <br />
+            Registered with SMEDAN · SUID-7120-8736-2918-6579
+          </p>
           <p className="flex flex-wrap items-center gap-2">
-            <span>Secure payments:</span>
-            {["Paystack", "Flutterwave", "Bank transfer", "Visa", "Mastercard", "Verve"].map((x) => <span key={x} className="rounded-md border border-white/15 px-2 py-0.5 text-[10.5px] text-white/80">{x}</span>)}
+            <span>Ways to pay:</span>
+            {pay.map((x) => <span key={x} className="rounded-md border border-white/15 px-2 py-0.5 text-[10.5px] text-white/80">{x}</span>)}
           </p>
         </div>
       </div>

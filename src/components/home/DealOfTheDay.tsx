@@ -33,7 +33,6 @@ export function DealOfTheDay({ deals, fallback = [] }: { deals: P[]; fallback?: 
             {p.compareAtPrice && <span className="pb-1.5 text-lg text-white/40 line-through">{formatNaira(p.compareAtPrice)}</span>}
             {off > 0 && <span className="mb-2 rounded-full bg-white px-2.5 py-0.5 text-xs font-extrabold text-violet">−{off}%</span>}
           </div>
-          {p.stock <= 5 && <p className="mt-4 text-sm font-semibold text-amber-300">Only {p.stock} left in stock</p>}
           {isDeal && (
             <>
               <p className="mt-8 mb-3 text-[11px] font-semibold tracking-[0.25em] text-white/50 uppercase">Offer ends at midnight</p>
