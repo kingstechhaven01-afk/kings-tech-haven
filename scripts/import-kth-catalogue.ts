@@ -14,7 +14,7 @@ import { PrismaClient } from "@prisma/client";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const KTH_VERSION = "2026-12-23-kth-master-v1";
+const KTH_VERSION = "2026-12-29-kth-master-v2";
 const TAGLINE = "Better Tech. Bigger Possibilities.";
 const CSV_PATH = path.join(process.cwd(), "data", "kth-catalogue.csv");
 const FORCE = process.argv.includes("--force");
@@ -115,7 +115,8 @@ async function main() {
     const ram = r.product.match(/(\d+)\s?GB RAM/i);
     const sto = r.product.match(/(\d+)\s?(GB|TB) SSD/i);
     const gift = r.christmas_gift ? `\n\nChristmas offer: ${r.christmas_gift}.` : "";
-    const description = `${r.details}${gift}\n\nMessage us on WhatsApp to confirm availability, condition and delivery.`;
+    const note = r.photos.includes("https://") ? "\n\nPhotos are the maker's pictures of this model. Ask us for photos of the exact unit." : "";
+    const description = `${r.details}${gift}${note}\n\nMessage us on WhatsApp to confirm availability, condition and delivery.`;
     const price = Math.round(Number(r.price_ngn));
     const existing = await db.product.findUnique({ where: { sku: r.id }, select: { id: true } });
     const data = {
@@ -134,8 +135,8 @@ async function main() {
       productId = p.id; created++;
     }
     await db.productImage.deleteMany({ where: { productId } });
-    const files = r.photos.split(/[;,|]/).map((s) => s.trim()).filter(Boolean);
-    const urls = files.length ? files.map((f) => `/products/kth/${f}`) : PLACEHOLDER[slug0] ? [PLACEHOLDER[slug0]] : [];
+    const files = r.photos.split("|").map((s) => s.trim()).filter(Boolean);
+    const urls = files.length ? files.map((f) => (f.startsWith("https://") ? f : `/products/kth/${f}`)) : PLACEHOLDER[slug0] ? [PLACEHOLDER[slug0]] : [];
     if (urls.length) await db.productImage.createMany({ data: urls.map((url, i) => ({ productId, url, alt: r.product.slice(0, 100), sortOrder: i })) as never });
   }
 

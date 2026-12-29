@@ -12,6 +12,7 @@ if (process.env.VERCEL_ENV === "production") {
   if ((process.env.DATABASE_URL ?? "").startsWith("file:")) {
     run("npx prisma db push --skip-generate");
     run("npx tsx prisma/seed.ts");
+    run("npx tsx scripts/import-kth-catalogue.ts --force");
   }
   run("npx next build");
 }

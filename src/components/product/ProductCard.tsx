@@ -92,7 +92,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
             <span className="hidden max-w-0 overflow-hidden text-xs font-semibold whitespace-nowrap transition-all duration-500 ease-[var(--ease-out-expo)] lg:inline lg:group-hover:max-w-[40px]">Add</span>
           </button>}
         </div>
-        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Message us for pricing and sourcing</p> : out ? <p className="text-[11px] font-semibold text-blue">Availability on request</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Only {p.stock} left</p> : null}
+        {needsQuote ? <p className="text-[11px] font-semibold text-blue">Message us for pricing and sourcing</p> : out ? <p className="text-[11px] font-semibold text-blue">Availability on request</p> : p.stock <= 3 ? <p className="text-[11px] font-semibold text-warning">Confirm availability</p> : null}
       </div>
     </article>
   );
