@@ -84,6 +84,9 @@ function brandOf(name: string): string | null {
   return hit;
 }
 
+const LIST_PHOTO = /^(\/products\/|https:\/\/(psref\.lenovo\.com|i\.dell\.com)\/)/;
+const LIST_SKU = /^KTH-\d{4}$/;
+
 async function main() {
   if (!existsSync(CSV_PATH)) { console.log("KTH catalogue: data/kth-catalogue.csv not found, skipping."); return; }
   const done = await db.setting.findUnique({ where: { key: "catalogVersion" } });
@@ -98,6 +101,9 @@ async function main() {
   if (!fallbackCat) throw new Error("No categories found in the database");
   const brandIds = new Map((await db.brand.findMany({ select: { id: true, name: true } })).map((b) => [b.name.toLowerCase(), b.id]));
   const usedSlugs = new Set((await db.product.findMany({ select: { slug: true } })).map((p) => p.slug));
+
+  // The first run replaces the old shop. After that, products added in Admin are left alone.
+  const firstRun = !(await db.product.findMany({ select: { sku: true } })).some((p) => LIST_SKU.test(p.sku));
 
   let created = 0, updated = 0;
   for (const r of rows) {
@@ -122,7 +128,7 @@ async function main() {
     const note = r.photos.includes("https://") ? "\n\nPhotos are the maker's pictures of this model. Ask us for photos of the exact unit." : "";
     const description = `${r.details}${gift}${note}\n\nMessage us on WhatsApp to confirm availability, condition and delivery.`;
     const price = ask ? 0 : Math.round(Number(r.price_ngn));
-    const existing = await db.product.findUnique({ where: { sku: r.id }, select: { id: true } });
+    const existing = await db.product.findUnique({ where: { sku: r.id }, select: { id: true, price: true, images: { select: { url: true } } } });
     const data = {
       name: r.product.slice(0, 120), shortDescription: r.details.replace(/\s+/g, " ").slice(0, 160), description,
       price, categoryId, brandId, condition: condition as never,
@@ -135,13 +141,18 @@ async function main() {
     let productId: string;
     if (existing) {
       productId = existing.id;
-      await db.product.update({ where: { id: existing.id }, data: { ...data, status: "ACTIVE", ...(ask ? { stock: 0 } : {}) } });
+      // Prices, stock, home-page picks and hidden products belong to Admin once a product exists. The list only fills in a missing price.
+      const { price: listPrice, isFeatured: _f, isNewArrival: _n, ...facts } = data;
+      const firstPrice = existing.price <= 0 && listPrice > 0;
+      await db.product.update({ where: { id: existing.id }, data: { ...facts, ...(firstPrice ? { price: listPrice, stock: 1 } : {}) } });
       updated++;
     } else {
       let slug = slugify(r.product) || slugify(r.id); if (usedSlugs.has(slug)) slug = `${slug}-${r.id.toLowerCase()}`; usedSlugs.add(slug);
       const p = await db.product.create({ data: { ...data, sku: r.id, slug, stock: ask ? 0 : 1, status: "ACTIVE" } as never });
       productId = p.id; created++;
     }
+    // Photos uploaded in Admin are never replaced: only our own drawings and the makers' pictures are.
+    if (existing?.images.some((i) => !LIST_PHOTO.test(i.url))) continue;
     await db.productImage.deleteMany({ where: { productId } });
     const files = r.photos.split("|").map((s) => s.trim()).filter(Boolean);
     const urls = files.length ? files.map((f) => (f.startsWith("https://") ? f : `/products/kth/${f}`)) : PLACEHOLDER[slug0] ? [PLACEHOLDER[slug0]] : [];
@@ -151,7 +162,7 @@ async function main() {
   // Hide everything that is not part of this catalogue. Nothing is deleted, so past orders stay intact.
   // Old products also have SKUs starting with "KTH-" (e.g. KTH-LP-HP840G8), so compare with the exact list of SKUs.
   const keep = new Set(rows.map((r) => r.id));
-  const old = (await db.product.findMany({ where: { status: { not: "ARCHIVED" } }, select: { id: true, sku: true } })).filter((p) => !keep.has(p.sku)).map((p) => p.id);
+  const old = (await db.product.findMany({ where: { status: { not: "ARCHIVED" } }, select: { id: true, sku: true } })).filter((p) => !keep.has(p.sku) && (firstRun || LIST_SKU.test(p.sku))).map((p) => p.id);
   const hidden = await db.product.updateMany({ where: { id: { in: old } }, data: { status: "ARCHIVED" } });
   for (const [key, value] of [["catalogVersion", KTH_VERSION], ["tagline", TAGLINE]]) {
     await db.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
