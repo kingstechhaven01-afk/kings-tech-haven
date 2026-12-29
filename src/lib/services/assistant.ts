@@ -174,7 +174,7 @@ async function askGemini(system: string, history: ChatMessage[]): Promise<string
 
 // ---------------------------------------------------------------- main entry
 
-const DEFAULT_SUGGESTIONS = ["Best phone under ₦300k", "Laptop for school", "Delivery fees", "Warranty & returns"];
+const DEFAULT_SUGGESTIONS = ["Best phone under ₦1m", "Laptop for school", "Delivery fees", "Warranty & returns"];
 
 export async function answer(history: ChatMessage[]): Promise<AssistantReply> {
   const last = [...history].reverse().find((m) => m.role === "user")?.content ?? "";
