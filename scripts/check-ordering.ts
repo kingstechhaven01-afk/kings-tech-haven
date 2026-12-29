@@ -31,3 +31,4 @@ const post = async (path: string, json: unknown) => {
   must(b.status === 201, "a customer can choose pay at pickup");
   console.log("Ordering works.");
 })().catch((e) => { console.error("  ✗", e.message); process.exit(1); });
+export {};
