@@ -15,7 +15,7 @@ during the switch. Keep Render running until every check below passes.
 4. Set `NEXT_PUBLIC_SITE_URL` to the new address. Optional: `CRON_SECRET`, a new long random value, for the timed daily job.
 5. Optional: add the `CLOUDINARY_*` keys. Without them, uploaded photos are kept in the shop database.
 6. Set these values for Production only. Previews use `DATABASE_URL=file:./preview.db`, a throwaway sample shop.
-7. Merge the waiting pull request (or redeploy `main` if it is already merged).
+7. Redeploy `main` (pull request #6 was merged and went live on Render on 29 December 2026).
 
 ## 2. Check the new site
 - Home, shop, a product page, search and cart open; prices are right; footer shows the SMEDAN number.

@@ -227,7 +227,7 @@ export function CheckoutView({ user, addresses, askBirthday = false }: { user: {
         <button disabled={busy || !quote || quote.hasProblems} className="btn-primary btn-lg mt-5 w-full">
           {busy ? <Loader2 size={17} className="animate-spin" /> : <Lock size={16} />} {payment === "PAYSTACK" || payment === "FLUTTERWAVE" ? `Pay ${quote ? formatNaira(quote.total) : ""}` : "Place order"}
         </button>
-        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted"><ShieldCheck size={14} className="text-success" /> Payments are processed securely by our payment partners.</p>
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted"><ShieldCheck size={14} className="text-success" /> Your details are sent over a secure connection.</p>
         <p className="mt-2 text-center text-[11px] text-muted">By placing your order you agree to our <Link href="/terms" className="underline">terms</Link> and <Link href="/warranty-returns" className="underline">returns policy</Link>.</p>
       </aside>
     </form>

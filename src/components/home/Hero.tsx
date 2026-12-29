@@ -11,7 +11,7 @@ import { AskAiButton } from "./AskAiButton";
 const FALLBACK = [
   { slug: "", name: "Laptops", price: 0, img: "/products/laptop-navy.svg" },
   { slug: "", name: "Smartphones", price: 0, img: "/products/phone-titanium.svg" },
-  { slug: "", name: "Audio", price: 0, img: "/products/headphones-black.svg" },
+  { slug: "", name: "Tablets", price: 0, img: "/products/tablet-silver.svg" },
 ];
 
 /**
@@ -48,7 +48,7 @@ export function Hero({ featured, productCount, tagline }: { featured: P[]; produ
 
           <p className="mt-6 max-w-lg animate-[fade-up_.8s_.5s_var(--ease-out-expo)_both] text-[16px] leading-relaxed text-white/70 sm:text-lg">
             Genuine{" "}
-            <RotatingWord className="font-semibold text-white" words={["laptops", "iPhones", "Samsung phones", "gaming rigs", "smartwatches", "headphones"]} />, tested, warrantied and delivered to your door.
+            <RotatingWord className="font-semibold text-white" words={["laptops", "iPhones", "MacBooks", "gaming laptops", "smartwatches", "tablets"]} />, tested, warrantied and delivered to your door.
           </p>
 
           <div className="mt-8 flex animate-[fade-up_.8s_.65s_var(--ease-out-expo)_both] flex-wrap gap-3">

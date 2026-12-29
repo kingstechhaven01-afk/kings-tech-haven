@@ -2,7 +2,7 @@
 import { Sparkles } from "lucide-react";
 import { openAssistant } from "./AssistantWidget";
 
-const ASKS = ["Best phone under ₦300k", "Laptop for coding under ₦800k", "Which iPhone should I buy?", "Gift ideas under ₦50k"];
+const ASKS = ["Best phone under ₦1m", "Laptop for coding under ₦800k", "Which iPhone should I buy?", "Laptop for school under ₦350k"];
 
 /** Home-page invitation to chat with King AI. */
 export function AskAiBanner() {

@@ -18,7 +18,7 @@ const GREETING: Msg = {
   role: "assistant",
   content: "Hi! I'm **King AI** 👑 your personal gadget adviser. Tell me what you need and your budget, and I'll pick the best options from our store.",
 };
-const STARTERS = ["Best phone under ₦300k", "Laptop for school", "Gaming setup ideas", "Delivery fees"];
+const STARTERS = ["Best phone under ₦1m", "Laptop for school", "Gaming setup ideas", "Delivery fees"];
 
 /** Renders **bold**, "- " bullets and store links (/product/..., https://...) in assistant replies. */
 function RichText({ text }: { text: string }) {
