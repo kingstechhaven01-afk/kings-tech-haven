@@ -31,6 +31,7 @@ export function Header({ tagline, announcement, phone, whatsapp, categories }: {
   useEffect(() => { setMenu(false); setMobileSearch(false); }, [pathname]);
   useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; }, [menu]);
   const accessories = categories.find((c) => c.slug === "accessories");
+  const nav = NAV.filter((n) => !n.mega || accessories); // no menu entry while the department is empty
 
   const Badge = ({ n }: { n: number }) => (ready && n > 0 ? <span className="absolute -top-1 -right-1 grid min-w-[18px] place-items-center rounded-full bg-violet px-1 text-[10px] leading-[18px] font-bold text-white">{n > 99 ? "99+" : n}</span> : null);
 
@@ -72,7 +73,7 @@ export function Header({ tagline, announcement, phone, whatsapp, categories }: {
 
         <nav className="hidden border-t border-line lg:block" aria-label="Main">
           <ul className="container-x flex h-12 items-center gap-1">
-            {NAV.map((n) => {
+            {nav.map((n) => {
               const active = n.href === pathname || (n.href !== "/shop" && pathname.startsWith(n.href.split("?")[0]) && !n.href.includes("?"));
               return (
                 <li key={n.href} className="group relative">
@@ -106,7 +107,7 @@ export function Header({ tagline, announcement, phone, whatsapp, categories }: {
             </div>
             <div className="flex-1 overflow-y-auto p-3">
               <ul className="space-y-0.5">
-                {NAV.map((n) => <li key={n.href}><Link href={n.href} className="block rounded-xl px-3 py-3 font-display text-[13px] font-bold tracking-wide text-navy uppercase hover:bg-cloud">{n.label}</Link></li>)}
+                {nav.map((n) => <li key={n.href}><Link href={n.href} className="block rounded-xl px-3 py-3 font-display text-[13px] font-bold tracking-wide text-navy uppercase hover:bg-cloud">{n.label}</Link></li>)}
                 {accessories?.children.map((c) => <li key={c.slug}><Link href={`/category/${c.slug}`} className="block rounded-xl px-6 py-2 text-sm text-muted hover:bg-cloud">{c.name}</Link></li>)}
               </ul>
               <div className="my-3 h-px bg-line" />

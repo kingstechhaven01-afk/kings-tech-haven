@@ -216,11 +216,13 @@ export async function getHomeData() {
 }
 
 export async function getCategories() {
-  return db.category.findMany({
+  const rows = await db.category.findMany({
     where: { isActive: true, parentId: null },
     orderBy: { sortOrder: "asc" },
     include: { children: { where: { isActive: true }, orderBy: { sortOrder: "asc" }, include: { _count: { select: { products: { where: { status: "ACTIVE" } } } } } }, _count: { select: { products: { where: { status: "ACTIVE" } } } } },
   });
+  // Departments with nothing to sell are hidden until products are added.
+  return rows.map((c) => ({ ...c, children: c.children.filter((k) => k._count.products > 0) })).filter((c) => c._count.products + c.children.length > 0);
 }
 
 export async function searchSuggestions(q: string) {

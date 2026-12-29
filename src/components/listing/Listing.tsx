@@ -34,7 +34,7 @@ export async function Listing({ searchParams, category, basePath }: { searchPara
   return (
     <div className="container-x grid gap-6 py-6 lg:grid-cols-[264px_1fr] lg:py-8">
       <Filters facets={facets} />
-      <div>
+      <div className="min-w-0">
         <div className="mb-4 flex items-center justify-between gap-3">
           <p className="text-sm text-muted" aria-live="polite"><b className="text-navy">{result.total}</b> product{result.total === 1 ? "" : "s"}</p>
           <div className="flex items-center gap-2">
@@ -52,9 +52,11 @@ export async function Listing({ searchParams, category, basePath }: { searchPara
         )}
         {result.pages > 1 && (
           <nav className="mt-10 flex items-center justify-center gap-1.5" aria-label="Pagination">
-            {Array.from({ length: result.pages }, (_, i) => i + 1).map((n) => (
+            {result.page > 1 && <Link href={pageHref(result.page - 1)} className="btn-outline h-10 px-4 text-sm">Back</Link>}
+            {Array.from({ length: result.pages }, (_, i) => i + 1).filter((n) => n === 1 || n === result.pages || Math.abs(n - result.page) <= 1).map((n) => (
               <Link key={n} href={pageHref(n)} aria-current={n === result.page ? "page" : undefined} className={`grid size-10 place-items-center rounded-full text-sm font-semibold ${n === result.page ? "bg-navy text-white" : "border border-line text-navy hover:border-blue hover:text-blue"}`}>{n}</Link>
             ))}
+            {result.page < result.pages && <Link href={pageHref(result.page + 1)} className="btn-dark h-10 px-4 text-sm">Next</Link>}
           </nav>
         )}
       </div>
