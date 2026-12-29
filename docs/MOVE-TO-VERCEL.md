@@ -6,16 +6,16 @@ during the switch. Keep Render running until every check below passes.
 **Plan:** Vercel's free Hobby plan is for personal, non-commercial use. A shop needs Vercel Pro (paid).
 
 ## 1. Create the Vercel project
-1. Sign in at vercel.com with the store's GitHub account and import `kings-tech-haven`.
-2. Framework: Next.js. Leave the build settings alone (`vercel-build` is picked up automatically).
+1. Done 29 December 2026: project `kings-tech-haven` is created, linked to this repository, and a preview works.
+2. Upgrade the Vercel team to Pro. Leave the build settings alone (`vercel-build` is picked up automatically).
 3. Copy these from Render -> Environment. Type them into Vercel yourself; never paste them in a chat or commit them:
    - `DATABASE_URL` (Neon, use the pooled connection string)
    - `AUTH_SECRET` (same value, so customers stay signed in and receipt links keep working)
-   - `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`
-4. Set `NEXT_PUBLIC_SITE_URL` to the new address, and `CRON_SECRET` to a new long random value.
+   (`SEED_ADMIN_*` is not needed: the database already has its admin.)
+4. Set `NEXT_PUBLIC_SITE_URL` to the new address. Optional: `CRON_SECRET`, a new long random value, for the timed daily job.
 5. Optional: add the `CLOUDINARY_*` keys. Without them, uploaded photos are kept in the shop database.
 6. Set these values for Production only. Previews use `DATABASE_URL=file:./preview.db`, a throwaway sample shop.
-7. Deploy.
+7. Merge the waiting pull request (or redeploy `main` if it is already merged).
 
 ## 2. Check the new site
 - Home, shop, a product page, search and cart open; prices are right; footer shows the SMEDAN number.
