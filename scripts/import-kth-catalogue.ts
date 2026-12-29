@@ -92,6 +92,8 @@ async function main() {
   if (rows.length < 50) { console.log("KTH catalogue: CSV looks too small (" + rows.length + " rows), skipping."); return; }
 
   const cats = new Map((await db.category.findMany({ select: { id: true, slug: true } })).map((c) => [c.slug, c.id]));
+  // The live shop keeps broader departments than the catalogue: use them when the exact one does not exist.
+  const BROADER: Record<string, string> = { gaming: "laptops", headsets: "audio", microphones: "audio", mice: "keyboards-mice", keyboards: "keyboards-mice" };
   const fallbackCat = cats.get("accessories") ?? cats.get("laptops");
   if (!fallbackCat) throw new Error("No categories found in the database");
   const brandIds = new Map((await db.brand.findMany({ select: { id: true, name: true } })).map((b) => [b.name.toLowerCase(), b.id]));
@@ -100,7 +102,7 @@ async function main() {
   let created = 0, updated = 0;
   for (const r of rows) {
     const slug0 = categorySlug(r.category, r.product);
-    const categoryId = cats.get(slug0) ?? cats.get(slug0 === "gaming" ? "laptops" : "accessories") ?? fallbackCat;
+    const categoryId = cats.get(slug0) ?? cats.get(BROADER[slug0] ?? "accessories") ?? fallbackCat;
     const bName = brandOf(r.product);
     let brandId: string | null = null;
     if (bName) {
@@ -138,7 +140,10 @@ async function main() {
   }
 
   // Hide everything that is not part of this catalogue. Nothing is deleted, so past orders stay intact.
-  const hidden = await db.product.updateMany({ where: { NOT: { sku: { startsWith: "KTH-" } }, status: { not: "ARCHIVED" } }, data: { status: "ARCHIVED" } });
+  // Old products also have SKUs starting with "KTH-" (e.g. KTH-LP-HP840G8), so compare with the exact list of SKUs.
+  const keep = new Set(rows.map((r) => r.id));
+  const old = (await db.product.findMany({ where: { status: { not: "ARCHIVED" } }, select: { id: true, sku: true } })).filter((p) => !keep.has(p.sku)).map((p) => p.id);
+  const hidden = await db.product.updateMany({ where: { id: { in: old } }, data: { status: "ARCHIVED" } });
   for (const [key, value] of [["catalogVersion", KTH_VERSION], ["tagline", TAGLINE]]) {
     await db.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
   }

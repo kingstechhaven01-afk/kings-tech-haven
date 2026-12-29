@@ -5,7 +5,6 @@ import { Hero } from "@/components/home/Hero";
 import { BentoCategories } from "@/components/home/BentoCategories";
 import { DealOfTheDay } from "@/components/home/DealOfTheDay";
 import { ScrollStory } from "@/components/home/ScrollStory";
-import { Testimonials } from "@/components/home/Testimonials";
 import { Marquee } from "@/components/motion/Marquee";
 import { ProductRail } from "@/components/product/ProductRail";
 import { RecentlyViewed } from "@/components/product/RecentlyViewed";
@@ -153,8 +152,6 @@ export default async function HomePage() {
           </Marquee>
         </section>
       )}
-
-      <Testimonials />
 
       {/* Closing call to action */}
       <section className="container-x pb-14">

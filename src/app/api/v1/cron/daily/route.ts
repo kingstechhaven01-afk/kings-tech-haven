@@ -8,6 +8,8 @@ import { runDailyJobsOnce } from "@/lib/services/celebrations";
  */
 export const GET = route(async (req) => {
   const secret = process.env.CRON_SECRET;
-  if (!secret || new URL(req.url).searchParams.get("key") !== secret) throw new ApiError(401, "Not allowed.");
+  // Vercel Cron sends the secret as a Bearer header; other schedulers use ?key=.
+  const given = req.headers.get("authorization")?.replace(/^Bearer /, "") ?? new URL(req.url).searchParams.get("key");
+  if (!secret || given !== secret) throw new ApiError(401, "Not allowed.");
   return ok(await runDailyJobsOnce());
 });

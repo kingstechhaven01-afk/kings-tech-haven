@@ -22,7 +22,7 @@ export const productCardSelect = {
   storageGb: true,
   screenInches: true,
   brand: { select: { name: true, slug: true } },
-  category: { select: { name: true, slug: true } },
+  category: { select: { name: true, slug: true, parent: { select: { slug: true } } } },
   images: { select: { url: true, alt: true }, orderBy: { sortOrder: "asc" }, take: 2 },
 } satisfies Prisma.ProductSelect;
 
