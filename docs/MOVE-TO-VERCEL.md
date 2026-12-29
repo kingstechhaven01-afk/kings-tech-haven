@@ -13,8 +13,8 @@ during the switch. Keep Render running until every check below passes.
    - `AUTH_SECRET` (same value, so customers stay signed in and receipt links keep working)
    - `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`
 4. Set `NEXT_PUBLIC_SITE_URL` to the new address, and `CRON_SECRET` to a new long random value.
-5. Add the `CLOUDINARY_*` keys: Vercel cannot save uploaded photos on its own disk.
-6. Set the values for Production only. For previews, use a separate Neon branch as `DATABASE_URL`.
+5. Optional: add the `CLOUDINARY_*` keys. Without them, uploaded photos are kept in the shop database.
+6. Set these values for Production only. Previews use `DATABASE_URL=file:./preview.db`, a throwaway sample shop.
 7. Deploy.
 
 ## 2. Check the new site

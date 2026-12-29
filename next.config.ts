@@ -14,6 +14,8 @@ const lowMemory = !!process.env.RENDER || process.env.LOW_MEMORY_BUILD === "true
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Vercel previews carry their own sample database file (scripts/vercel-build.mjs).
+  ...(process.env.VERCEL && process.env.DATABASE_URL?.startsWith("file:") && { outputFileTracingIncludes: { "/**": ["./prisma/*.db"] } }),
   ...(lowMemory && {
     typescript: { ignoreBuildErrors: true },
     eslint: { ignoreDuringBuilds: true },
