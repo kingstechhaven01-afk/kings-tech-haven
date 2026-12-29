@@ -27,5 +27,7 @@ jobs:
         run: npx prisma db push --skip-generate
       - name: Type check
         run: npx tsc --noEmit
+      - name: Check the catalogue import
+        run: npx tsx prisma/seed.ts && npx tsx scripts/check-import.ts
       - name: Build storefront
         run: npm run build
