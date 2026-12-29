@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return {
     title: p.name,
-    description: p.shortDescription ?? p.description?.slice(0, 155),
+    description: `${p.price > 0 ? `${formatNaira(p.price)}. ` : ""}${p.shortDescription ?? p.description?.slice(0, 155) ?? p.name}`.slice(0, 158),
     alternates: { canonical: `/product/${p.slug}` },
     openGraph: { title: p.name, description: p.shortDescription ?? undefined, images: p.images[0] ? [p.images[0].url] : undefined },
   };
@@ -73,7 +73,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     image: p.images.map((i) => (i.url.startsWith("http") ? i.url : `${SITE.url}${i.url}`)),
     description: p.shortDescription,
     brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
-    offers: { "@type": "Offer", priceCurrency: "NGN", ...(p.price > 0 ? { price: p.price } : {}), availability: p.price <= 0 ? "https://schema.org/PreOrder" : p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: `${SITE.url}/product/${p.slug}`, itemCondition: p.condition === "NEW" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" },
+    // No price yet = no offer: search engines reject offers without a price.
+    ...(p.price > 0 ? { offers: { "@type": "Offer", priceCurrency: "NGN", price: p.price, availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: `${SITE.url}/product/${p.slug}`, itemCondition: p.condition === "NEW" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" } } : {}),
     ...(p.ratingCount ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.ratingAvg, reviewCount: p.ratingCount } } : {}),
   };
 

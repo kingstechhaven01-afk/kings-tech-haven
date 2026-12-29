@@ -12,7 +12,7 @@ async function getCategory(slug: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = await getCategory((await params).slug);
-  return c ? { title: c.name, description: c.description ?? `Shop ${c.name} at King's Tech Haven.` } : {};
+  return c ? { title: `${c.name} prices in Nigeria`, description: `${c.name} with prices in Naira from King's Tech Haven, Benin City. Pay on delivery in Edo, pay at pickup, or get it delivered anywhere in Nigeria.`, alternates: { canonical: `/category/${c.slug}` } } : {};
 }
 
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {

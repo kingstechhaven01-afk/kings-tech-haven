@@ -3,6 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
 import { SocialLinks } from "./SocialLinks";
+import { paymentConfig } from "@/lib/payments";
 import type { StoreSettings } from "@/lib/site";
 
 const COLS = [
@@ -12,6 +13,8 @@ const COLS = [
 ];
 
 export function Footer({ s }: { s: StoreSettings }) {
+  const cfg = paymentConfig();
+  const pay = [...(cfg.paystack ? ["Paystack"] : []), ...(cfg.flutterwave ? ["Flutterwave"] : []), ...(cfg.paystack || cfg.flutterwave ? ["Visa", "Mastercard", "Verve"] : []), "Bank transfer", "Pay at pickup", `Pay on delivery (${s.payOnDeliveryStates})`];
   return (
     <footer className="kth-keep mt-16 bg-navy text-white">
       <div className="border-b border-white/10">
@@ -52,8 +55,8 @@ export function Footer({ s }: { s: StoreSettings }) {
             Registered with SMEDAN · SUID-7120-8736-2918-6579
           </p>
           <p className="flex flex-wrap items-center gap-2">
-            <span>Secure payments:</span>
-            {["Paystack", "Flutterwave", "Bank transfer", "Visa", "Mastercard", "Verve"].map((x) => <span key={x} className="rounded-md border border-white/15 px-2 py-0.5 text-[10.5px] text-white/80">{x}</span>)}
+            <span>Ways to pay:</span>
+            {pay.map((x) => <span key={x} className="rounded-md border border-white/15 px-2 py-0.5 text-[10.5px] text-white/80">{x}</span>)}
           </p>
         </div>
       </div>

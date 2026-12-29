@@ -27,14 +27,14 @@ const TRUST = [
   { icon: BadgeCheck, t: "100% genuine products" },
   { icon: ShieldCheck, t: "Up to 12-month warranty" },
   { icon: Truck, t: "Same-day delivery in Benin City" },
-  { icon: CreditCard, t: "Paystack, Flutterwave & transfer" },
+  { icon: CreditCard, t: "Pay on delivery in Edo or at pickup" },
   { icon: RotateCcw, t: "7-day returns" },
   { icon: Wrench, t: "Free setup & data transfer" },
   { icon: MessageCircle, t: "Real humans on WhatsApp" },
 ];
 
 export default async function HomePage() {
-  const [{ bestSellers, newArrivals, deals, categories, brands }, s, productCount, campaigns, topAds, midAds, services] = await Promise.all([
+  const [{ bestSellers, featured: picks, newArrivals, deals, categories, brands }, s, productCount, campaigns, topAds, midAds, services] = await Promise.all([
     getHomeData(),
     getSettings(),
     db.product.count({ where: { status: "ACTIVE" } }),
@@ -57,7 +57,7 @@ export default async function HomePage() {
     address: { "@type": "PostalAddress", streetAddress: "Mission Road, beside Sam Standard Furnitures", addressLocality: "Benin City", addressRegion: "Edo", addressCountry: "NG" },
     slogan: s.tagline,
   };
-  const featured = [...bestSellers.filter((p) => p.images.length), ...newArrivals.filter((p) => p.images.length)];
+  const featured = [...picks, ...bestSellers.filter((p) => p.images.length), ...newArrivals.filter((p) => p.images.length)];
   const cats = categories.map((c) => ({ id: c.id, name: c.name, slug: c.slug, image: c.image, count: c._count.products + c.children.reduce((sum, k) => sum + k._count.products, 0) }));
 
   return (
@@ -82,6 +82,7 @@ export default async function HomePage() {
       {topAds[0] && <section className="container-x pt-8" data-reveal><SponsoredBanner ad={topAds[0]} /></section>}
 
       <BentoCategories categories={cats} />
+      <ProductRail eyebrow="Order today" title="Ready to order" href="/shop" products={picks} />
       <ProductRail eyebrow="Customers love these" title="Best sellers" href="/shop?sort=popular" products={bestSellers} />
       {midAds.length > 0 && (
         <section className={`container-x grid gap-4 py-6 ${midAds.length > 1 ? "md:grid-cols-2" : ""}`}>
@@ -89,7 +90,7 @@ export default async function HomePage() {
         </section>
       )}
       <RecentlyViewed />
-      <DealOfTheDay deals={deals} fallback={bestSellers} />
+      <DealOfTheDay deals={deals} fallback={picks} />
       <ScrollStory />
 
       {/* Promo banners */}
@@ -144,7 +145,7 @@ export default async function HomePage() {
       {/* Brands */}
       {brands.length > 0 && (
         <section className="py-12">
-          <p className="eyebrow mb-6 text-center" data-reveal>Official brands we stock</p>
+          <p className="eyebrow mb-6 text-center" data-reveal>Brands we sell</p>
           <Marquee duration={50} gap="1rem">
             {brands.map((b) => (
               <Link key={b.id} href={`/shop?brand=${b.slug}`} className="shrink-0 rounded-full border border-line bg-white px-7 py-3.5 font-display text-lg font-extrabold tracking-tight whitespace-nowrap text-navy/50 transition hover:border-blue hover:text-blue">{b.name}</Link>

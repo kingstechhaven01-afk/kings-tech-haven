@@ -6,7 +6,7 @@ Display: 14""
 Touchscreen: Yes, converts to tablet
 Features: fingerprint reader
 Condition: UK used",
-KTH-0002,Windows laptops & 2-in-1s,ASUS Vivobook Go 12 L210 Celeron 4GB RAM 64GB storage,470000,,,"Processor: Intel Celeron
+KTH-0002,Windows laptops & 2-in-1s,ASUS Vivobook Go 12 L210 Celeron 4GB RAM 64GB storage,470000,new,,"Processor: Intel Celeron
 RAM: 4GB
 Storage: 64GB
 Display: 11.6"" 1366 x 768
@@ -19,13 +19,13 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: Brand new",
-KTH-0004,Windows laptops & 2-in-1s,ASUS Zenbook 14 UX3405C Core Ultra 5 16GB RAM 512GB SSD,1750000,,,"Processor: Intel Core Ultra 5
+KTH-0004,Windows laptops & 2-in-1s,ASUS Zenbook 14 UX3405C Core Ultra 5 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core Ultra 5
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14""
 Features: backlit keyboard
 Condition: Brand new",
-KTH-0005,Windows laptops & 2-in-1s,ASUS Zenbook 14 UX434FL Core i7 8th Gen 16GB RAM 512GB SSD,800000,,,"Processor: Intel Core i7 8th Gen
+KTH-0005,Windows laptops & 2-in-1s,ASUS Zenbook 14 UX434FL Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
@@ -39,13 +39,13 @@ Storage: 256GB SSD
 Display: 13.3"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Condition: UK used",
-KTH-0007,Windows laptops & 2-in-1s,Dell Inspiron 13 7386 Core i7 8th Gen 8GB RAM 256GB SSD,450000,,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
+KTH-0007,Windows laptops & 2-in-1s,Dell Inspiron 13 7386 Core i7 8th Gen 8GB RAM 256GB SSD,450000,new,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13.3"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Condition: UK used",
-KTH-0008,Windows laptops & 2-in-1s,Dell Inspiron 14 7472 Core i5 8th Gen 8GB RAM 256GB SSD,340000,,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
+KTH-0008,Windows laptops & 2-in-1s,Dell Inspiron 14 7472 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -58,7 +58,7 @@ Storage: 256GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",
-KTH-0010,Windows laptops & 2-in-1s,Dell Inspiron 15 3530 Core i7 13th Gen 16GB RAM 512GB SSD Touchscreen,920000,,,"Processor: Intel Core i7 (i7-1355U) 13th Gen
+KTH-0010,Windows laptops & 2-in-1s,Dell Inspiron 15 3530 Core i7 13th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-1355U) 13th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -79,14 +79,14 @@ Storage: 512GB SSD
 Display: 16""
 Graphics: NVIDIA RTX 3060
 Condition: UK used",
-KTH-0013,Windows laptops & 2-in-1s,Dell Inspiron 5447 Core i5 4th Gen 8GB RAM 1TB storage Touchscreen,250000,,,"Processor: Intel Core i5 (i5-4210U) 4th Gen
+KTH-0013,Windows laptops & 2-in-1s,Dell Inspiron 5447 Core i5 4th Gen 8GB RAM 1TB storage Touchscreen,,ask,,"Processor: Intel Core i5 (i5-4210U) 4th Gen
 RAM: 8GB
 Storage: 1TB
 Display: 1366 x 768
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0014,Windows laptops & 2-in-1s,Dell Inspiron 7501 Core i7 10th Gen GTX 1650 16GB RAM 512GB SSD Touchscreen,800000,,,"Processor: Intel Core i7 (i7-10750H) 10th Gen
+KTH-0014,Windows laptops & 2-in-1s,Dell Inspiron 7501 Core i7 10th Gen GTX 1650 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-10750H) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -94,21 +94,21 @@ Touchscreen: Yes
 Graphics: NVIDIA GTX 1650
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0015,Windows laptops & 2-in-1s,Dell Latitude 3310 Core i5 8th Gen 8GB RAM 128GB SSD,395000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0015,Windows laptops & 2-in-1s,Dell Latitude 3310 Core i5 8th Gen 8GB RAM 128GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 8GB
 Storage: 128GB SSD
 Display: 13.3"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0016,Windows laptops & 2-in-1s,Dell Latitude 3310 Core i5 8th Gen 8GB RAM 256GB SSD,415000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0016,Windows laptops & 2-in-1s,Dell Latitude 3310 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13.3"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0017,Windows laptops & 2-in-1s,Dell Latitude 3390 Core i3 8th Gen 16GB RAM 256GB SSD,340000,,,"Processor: Intel Core i3 8th Gen
+KTH-0017,Windows laptops & 2-in-1s,Dell Latitude 3390 Core i3 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i3 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13"" 1920 x 1080
@@ -122,7 +122,7 @@ Display: 13"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0019,Windows laptops & 2-in-1s,Dell Latitude 3400 Core i5 8th Gen 8GB RAM 256GB SSD,320000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0019,Windows laptops & 2-in-1s,Dell Latitude 3400 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -148,21 +148,21 @@ Display: 13""
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0023,Windows laptops & 2-in-1s,Dell Latitude 5289 Core i7 7th Gen 16GB RAM 256GB SSD,400000,,,"Processor: Intel Core i7 7th Gen
+KTH-0023,Windows laptops & 2-in-1s,Dell Latitude 5289 Core i7 7th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 7th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13""
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0024,Windows laptops & 2-in-1s,Dell Latitude 5290 Core i5 8th Gen 8GB RAM 256GB SSD,360000,,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
+KTH-0024,Windows laptops & 2-in-1s,Dell Latitude 5290 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0025,Windows laptops & 2-in-1s,Dell Latitude 5290 Core i7 8th Gen 16GB RAM 256GB SSD,435000,,,"Processor: Intel Core i7 8th Gen
+KTH-0025,Windows laptops & 2-in-1s,Dell Latitude 5290 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 12.5"" 1920 x 1080
@@ -175,7 +175,7 @@ Display: 13.3"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0027,Windows laptops & 2-in-1s,Dell Latitude 5300 2-in-1 Core i7 8th Gen 16GB RAM 512GB SSD,550000,,,"Processor: Intel Core i7 8th Gen
+KTH-0027,Windows laptops & 2-in-1s,Dell Latitude 5300 2-in-1 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13.5"" 1920 x 1080
@@ -189,7 +189,7 @@ Display: 13.3"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0029,Windows laptops & 2-in-1s,Dell Latitude 5310 2-in-1 Core i5 10th Gen 16GB RAM 256GB SSD,460000,,,"Processor: Intel Core i5 10th Gen
+KTH-0029,Windows laptops & 2-in-1s,Dell Latitude 5310 2-in-1 Core i5 10th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Touchscreen: Yes, converts to tablet
@@ -202,7 +202,7 @@ Display: 13"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0031,Windows laptops & 2-in-1s,Dell Latitude 5310 2-in-1 Core i7 10th Gen 16GB RAM 512GB SSD,600000,,,"Processor: Intel Core i7 10th Gen
+KTH-0031,Windows laptops & 2-in-1s,Dell Latitude 5310 2-in-1 Core i7 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -223,7 +223,7 @@ Display: 13"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0034,Windows laptops & 2-in-1s,Dell Latitude 5320 2-in-1 Core i7 11th Gen 16GB RAM 256GB SSD,540000,,,"Processor: Intel Core i7 (i7-1184G7) 11th Gen
+KTH-0034,Windows laptops & 2-in-1s,Dell Latitude 5320 2-in-1 Core i7 11th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-1184G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13.3"" 1920 x 1080
@@ -237,7 +237,7 @@ Display: 13.3"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0036,Windows laptops & 2-in-1s,Dell Latitude 5320 Core i5 11th Gen 8GB RAM 256GB SSD,450000,,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
+KTH-0036,Windows laptops & 2-in-1s,Dell Latitude 5320 Core i5 11th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13.3"" 1920 x 1080
@@ -258,7 +258,7 @@ Display: 13"" 5330 x 360
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0039,Windows laptops & 2-in-1s,Dell Latitude 5330 2-in-1 Core i7 12th Gen 16GB RAM 256GB SSD,670000,,,"Processor: Intel Core i7 (i7-1265U) 12th Gen
+KTH-0039,Windows laptops & 2-in-1s,Dell Latitude 5330 2-in-1 Core i7 12th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-1265U) 12th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13"" 5330 x 360
@@ -272,14 +272,14 @@ Display: 13"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0041,Windows laptops & 2-in-1s,Dell Latitude 5350 2-in-1 Core Ultra 5 16GB RAM 512GB SSD,950000,,,"Processor: Intel Core Ultra 5
+KTH-0041,Windows laptops & 2-in-1s,Dell Latitude 5350 2-in-1 Core Ultra 5 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core Ultra 5
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0042,Windows laptops & 2-in-1s,Dell Latitude 5400 Core i5 8th Gen 8GB RAM 180GB SSD,320000,,,"Processor: Intel Core i5 (i5-8365U) 8th Gen
+KTH-0042,Windows laptops & 2-in-1s,Dell Latitude 5400 Core i5 8th Gen 8GB RAM 180GB SSD,,ask,,"Processor: Intel Core i5 (i5-8365U) 8th Gen
 RAM: 8GB
 Storage: 180GB SSD
 Display: 14"" 1920 x 1080
@@ -300,21 +300,21 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0045,Windows laptops & 2-in-1s,Dell Latitude 5400 Core i7 8th Gen 16GB RAM 256GB SSD,400000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0045,Windows laptops & 2-in-1s,Dell Latitude 5400 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0046,Windows laptops & 2-in-1s,Dell Latitude 5400 Core i7 8th Gen 16GB RAM 512GB SSD,430000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0046,Windows laptops & 2-in-1s,Dell Latitude 5400 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0047,Windows laptops & 2-in-1s,Dell Latitude 5400 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,450000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0047,Windows laptops & 2-in-1s,Dell Latitude 5400 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -335,7 +335,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0050,Windows laptops & 2-in-1s,Dell Latitude 5410 Core i5 10th Gen 16GB RAM 256GB SSD Touchscreen,450000,,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
+KTH-0050,Windows laptops & 2-in-1s,Dell Latitude 5410 Core i5 10th Gen 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -349,7 +349,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0052,Windows laptops & 2-in-1s,Dell Latitude 5410 Core i7 10th Gen 16GB RAM 512GB SSD,540000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0052,Windows laptops & 2-in-1s,Dell Latitude 5410 Core i7 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1366 x 768
@@ -363,56 +363,56 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0054,Windows laptops & 2-in-1s,Dell Latitude 5411 Core i7 10th Gen 16GB RAM 512GB SSD,560000,,,"Processor: Intel Core i7 (i7-10850H) 10th Gen
+KTH-0054,Windows laptops & 2-in-1s,Dell Latitude 5411 Core i7 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10850H) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0055,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i5 11th Gen 16GB RAM 256GB SSD,450000,,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
+KTH-0055,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i5 11th Gen 16GB RAM 256GB SSD,450000,featured,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5420/media-gallery-r/laptop_latitude_14_5420_gallery_3.psd?fmt=pjpg&wid=1200
-KTH-0056,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i5 11th Gen 8GB RAM 256GB SSD,420000,,,"Processor: Intel Core i5 (i5-1135G7) 11th Gen
+KTH-0056,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i5 11th Gen 8GB RAM 256GB SSD,420000,featured,,"Processor: Intel Core i5 (i5-1135G7) 11th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5420/media-gallery-r/laptop_latitude_14_5420_gallery_3.psd?fmt=pjpg&wid=1200
-KTH-0057,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i7 11th Gen 16GB RAM 256GB SSD,540000,,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
+KTH-0057,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i7 11th Gen 16GB RAM 256GB SSD,540000,featured,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, face unlock
 Condition: UK used",https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5420/media-gallery-r/laptop_latitude_14_5420_gallery_3.psd?fmt=pjpg&wid=1200
-KTH-0058,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i7 11th Gen 16GB RAM 256GB SSD Touchscreen,570000,,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
+KTH-0058,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i7 11th Gen 16GB RAM 256GB SSD Touchscreen,570000,featured,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, face unlock
 Condition: UK used",https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5420/media-gallery-r/laptop_latitude_14_5420_gallery_3.psd?fmt=pjpg&wid=1200
-KTH-0059,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i7 11th Gen 16GB RAM 512GB SSD,600000,,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
+KTH-0059,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i7 11th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5420/media-gallery-r/laptop_latitude_14_5420_gallery_3.psd?fmt=pjpg&wid=1200
-KTH-0060,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i7 11th Gen 16GB RAM 512GB SSD Touchscreen,640000,,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
+KTH-0060,Windows laptops & 2-in-1s,Dell Latitude 5420 Core i7 11th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",https://i.dell.com/is/image/DellContent//content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/14-5420/media-gallery-r/laptop_latitude_14_5420_gallery_3.psd?fmt=pjpg&wid=1200
-KTH-0061,Windows laptops & 2-in-1s,Dell Latitude 5421 Core i7 11th Gen 16GB RAM 512GB SSD,600000,,,"Processor: Intel Core i7 (i7-11850H) 11th Gen
+KTH-0061,Windows laptops & 2-in-1s,Dell Latitude 5421 Core i7 11th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-11850H) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -440,7 +440,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0065,Windows laptops & 2-in-1s,Dell Latitude 5430 Core i7 12th Gen 32GB RAM 512GB SSD Touchscreen,770000,,,"Processor: Intel Core i7 (i7-1265U) 12th Gen
+KTH-0065,Windows laptops & 2-in-1s,Dell Latitude 5430 Core i7 12th Gen 32GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-1265U) 12th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -481,21 +481,21 @@ Display: 14"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0071,Windows laptops & 2-in-1s,Dell Latitude 5480 Core i7 6th Gen 8GB RAM 256GB SSD,320000,,,"Processor: Intel Core i7 (i7-6600U) 6th Gen
+KTH-0071,Windows laptops & 2-in-1s,Dell Latitude 5480 Core i7 6th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-6600U) 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0072,Windows laptops & 2-in-1s,Dell Latitude 5500 Core i5 8th Gen 16GB RAM 256GB SSD,380000,,,"Processor: Intel Core i5 8th Gen
+KTH-0072,Windows laptops & 2-in-1s,Dell Latitude 5500 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0073,Windows laptops & 2-in-1s,Dell Latitude 5501 Core i7 9th Gen 16GB RAM 512GB SSD Touchscreen,490000,,,"Processor: Intel Core i7 (i7-9850H) 9th Gen
+KTH-0073,Windows laptops & 2-in-1s,Dell Latitude 5501 Core i7 9th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-9850H) 9th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -518,7 +518,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0076,Windows laptops & 2-in-1s,Dell Latitude 5510 Core i5 10th Gen 8GB RAM 256GB SSD,370000,,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
+KTH-0076,Windows laptops & 2-in-1s,Dell Latitude 5510 Core i5 10th Gen 8GB RAM 256GB SSD,370000,new,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -566,7 +566,7 @@ Display: 15"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0083,Windows laptops & 2-in-1s,Dell Latitude 5590 Core i7 8th Gen 16GB RAM 256GB SSD,430000,,,"Processor: Intel Core i7 (i7-8650U) 8th Gen
+KTH-0083,Windows laptops & 2-in-1s,Dell Latitude 5590 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8650U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -597,7 +597,7 @@ Touchscreen: Yes
 Graphics: NVIDIA MX130
 Features: backlit keyboard
 Condition: UK used",
-KTH-0087,Windows laptops & 2-in-1s,Dell Latitude 7200 Core i5 8th Gen 8GB RAM 256GB SSD,385000,,,"Processor: Intel Core i5 8th Gen
+KTH-0087,Windows laptops & 2-in-1s,Dell Latitude 7200 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12.5"" 1920 x 1080
@@ -609,7 +609,7 @@ Storage: 256GB SSD
 Display: 12"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Condition: UK used",
-KTH-0089,Windows laptops & 2-in-1s,Dell Latitude 7200 Core i7 8th Gen 16GB RAM 512GB SSD,480000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0089,Windows laptops & 2-in-1s,Dell Latitude 7200 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 12"" 1920 x 1080
@@ -622,69 +622,69 @@ Display: 12.3"" 1920 x 1280
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0091,Windows laptops & 2-in-1s,Dell Latitude 7270 Core i5 6th Gen 8GB RAM 180GB SSD,295000,,,"Processor: Intel Core i5 (i5-6600U) 6th Gen
+KTH-0091,Windows laptops & 2-in-1s,Dell Latitude 7270 Core i5 6th Gen 8GB RAM 180GB SSD,,ask,,"Processor: Intel Core i5 (i5-6600U) 6th Gen
 RAM: 8GB
 Storage: 180GB SSD
 Display: 12"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0092,Windows laptops & 2-in-1s,Dell Latitude 7270 Core i5 6th Gen 8GB RAM 256GB SSD,300000,,,"Processor: Intel Core i5 (i5-6600U) 6th Gen
+KTH-0092,Windows laptops & 2-in-1s,Dell Latitude 7270 Core i5 6th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-6600U) 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0093,Windows laptops & 2-in-1s,Dell Latitude 7270 Core i7 6th Gen 8GB RAM 128GB SSD,320000,,,"Processor: Intel Core i7 6th Gen
+KTH-0093,Windows laptops & 2-in-1s,Dell Latitude 7270 Core i7 6th Gen 8GB RAM 128GB SSD,,ask,,"Processor: Intel Core i7 6th Gen
 RAM: 8GB
 Storage: 128GB SSD
 Display: 1366 x 768
 Features: backlit keyboard
 Condition: UK used",
-KTH-0094,Windows laptops & 2-in-1s,Dell Latitude 7270 Core i7 6th Gen 8GB RAM 256GB SSD,320000,,,"Processor: Intel Core i7 (i7-6600U) 6th Gen
+KTH-0094,Windows laptops & 2-in-1s,Dell Latitude 7270 Core i7 6th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-6600U) 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0095,Windows laptops & 2-in-1s,Dell Latitude 7280 Core i5 7th Gen 8GB RAM 256GB SSD,340000,,,"Processor: Intel Core i5 7th Gen
+KTH-0095,Windows laptops & 2-in-1s,Dell Latitude 7280 Core i5 7th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0096,Windows laptops & 2-in-1s,Dell Latitude 7280 Core i7 6th Gen 8GB RAM 256GB SSD,340000,,,"Processor: Intel Core i7 (i7-6600U) 6th Gen
+KTH-0096,Windows laptops & 2-in-1s,Dell Latitude 7280 Core i7 6th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-6600U) 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0097,Windows laptops & 2-in-1s,Dell Latitude 7280 Core i7 7th Gen 8GB RAM 256GB SSD,380000,,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
+KTH-0097,Windows laptops & 2-in-1s,Dell Latitude 7280 Core i7 7th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0098,Windows laptops & 2-in-1s,Dell Latitude 7290 Core i5 8th Gen 16GB RAM 256GB SSD,380000,,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
+KTH-0098,Windows laptops & 2-in-1s,Dell Latitude 7290 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 12"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0099,Windows laptops & 2-in-1s,Dell Latitude 7290 Core i7 8th Gen 8GB RAM 256GB SSD,370000,,,"Processor: Intel Core i7 (i7-8650U) 8th Gen
+KTH-0099,Windows laptops & 2-in-1s,Dell Latitude 7290 Core i7 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8650U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0100,Windows laptops & 2-in-1s,Dell Latitude 7300 Core i5 8th Gen 16GB RAM 256GB SSD,390000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0100,Windows laptops & 2-in-1s,Dell Latitude 7300 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1366 x 768
@@ -726,7 +726,7 @@ Display: 13"" 7310 x 360
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0106,Windows laptops & 2-in-1s,Dell Latitude 7310 2-in-1 Core i7 10th Gen 16GB RAM 512GB SSD,550000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0106,Windows laptops & 2-in-1s,Dell Latitude 7310 2-in-1 Core i7 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 7310 x 360
@@ -740,21 +740,21 @@ Display: 13.3"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0108,Windows laptops & 2-in-1s,Dell Latitude 7320 2-in-1 Core i7 11th Gen 16GB RAM 512GB SSD,620000,,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
+KTH-0108,Windows laptops & 2-in-1s,Dell Latitude 7320 2-in-1 Core i7 11th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 7320 x 360
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0109,Windows laptops & 2-in-1s,Dell Latitude 7320 Core i7 11th Gen 16GB RAM 512GB SSD,620000,,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
+KTH-0109,Windows laptops & 2-in-1s,Dell Latitude 7320 Core i7 11th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0110,Windows laptops & 2-in-1s,Dell Latitude 7389 Core i7 7th Gen 16GB RAM 256GB SSD,470000,,,"Processor: Intel Core i7 7th Gen
+KTH-0110,Windows laptops & 2-in-1s,Dell Latitude 7389 Core i7 7th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 7th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13.3""
@@ -767,7 +767,7 @@ Storage: 256GB SSD
 Display: 13""
 Touchscreen: Yes, converts to tablet
 Condition: UK used",
-KTH-0112,Windows laptops & 2-in-1s,Dell Latitude 7390 2-in-1 Core i5 8th Gen 16GB RAM 256GB SSD,440000,,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
+KTH-0112,Windows laptops & 2-in-1s,Dell Latitude 7390 2-in-1 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13.3""
@@ -795,28 +795,28 @@ Display: 13.3"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0116,Windows laptops & 2-in-1s,Dell Latitude 7400 2-in-1 Core i7 8th Gen 16GB RAM 256GB SSD,560000,,,"Processor: Intel Core i7 8th Gen
+KTH-0116,Windows laptops & 2-in-1s,Dell Latitude 7400 2-in-1 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",
-KTH-0117,Windows laptops & 2-in-1s,Dell Latitude 7400 2-in-1 Core i7 8th Gen 16GB RAM 512GB SSD,570000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0117,Windows laptops & 2-in-1s,Dell Latitude 7400 2-in-1 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0118,Windows laptops & 2-in-1s,Dell Latitude 7400 Core i5 8th Gen 16GB RAM 256GB SSD,360000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0118,Windows laptops & 2-in-1s,Dell Latitude 7400 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0119,Windows laptops & 2-in-1s,Dell Latitude 7400 Core i7 8th Gen 16GB RAM 256GB SSD,440000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0119,Windows laptops & 2-in-1s,Dell Latitude 7400 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -830,14 +830,14 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0121,Windows laptops & 2-in-1s,Dell Latitude 7400 Core i7 8th Gen 16GB RAM 512GB SSD,485000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0121,Windows laptops & 2-in-1s,Dell Latitude 7400 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0122,Windows laptops & 2-in-1s,Dell Latitude 7400 Core i7 8th Gen 8GB RAM 256GB SSD,400000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0122,Windows laptops & 2-in-1s,Dell Latitude 7400 Core i7 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -858,7 +858,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0125,Windows laptops & 2-in-1s,Dell Latitude 7410 Core i7 10th Gen 16GB RAM 256GB SSD,540000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0125,Windows laptops & 2-in-1s,Dell Latitude 7410 Core i7 10th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -872,21 +872,21 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0127,Windows laptops & 2-in-1s,Dell Latitude 7410 Core i7 10th Gen 16GB RAM 512GB SSD,520000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0127,Windows laptops & 2-in-1s,Dell Latitude 7410 Core i7 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0128,Windows laptops & 2-in-1s,Dell Latitude 7410 Core i7 10th Gen 16GB RAM 512GB SSD Touchscreen,520000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0128,Windows laptops & 2-in-1s,Dell Latitude 7410 Core i7 10th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0129,Windows laptops & 2-in-1s,Dell Latitude 7420 2-in-1 Core i7 11th Gen 16GB RAM 512GB SSD,600000,,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
+KTH-0129,Windows laptops & 2-in-1s,Dell Latitude 7420 2-in-1 Core i7 11th Gen 16GB RAM 512GB SSD,600000,featured,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -907,7 +907,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0132,Windows laptops & 2-in-1s,Dell Latitude 7420 Core i7 11th Gen 32GB RAM 512GB SSD,685000,,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
+KTH-0132,Windows laptops & 2-in-1s,Dell Latitude 7420 Core i7 11th Gen 32GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-1185G7) 11th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -948,7 +948,7 @@ Display: 14"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0138,Windows laptops & 2-in-1s,Dell Latitude 7470 Core i5 6th Gen 8GB RAM 256GB SSD Touchscreen,360000,,,"Processor: Intel Core i5 (i5-6300U) 6th Gen
+KTH-0138,Windows laptops & 2-in-1s,Dell Latitude 7470 Core i5 6th Gen 8GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-6300U) 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 2560 x 1440
@@ -983,14 +983,14 @@ Display: 14"" 2560 x 1440
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0143,Windows laptops & 2-in-1s,Dell Latitude 7480 Core i7 7th Gen 16GB RAM 256GB SSD,410000,,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
+KTH-0143,Windows laptops & 2-in-1s,Dell Latitude 7480 Core i7 7th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0144,Windows laptops & 2-in-1s,Dell Latitude 7480 Core i7 7th Gen 16GB RAM 512GB SSD,405000,,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
+KTH-0144,Windows laptops & 2-in-1s,Dell Latitude 7480 Core i7 7th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -1025,7 +1025,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0149,Windows laptops & 2-in-1s,Dell Latitude 7490 Core i7 8th Gen 16GB RAM 512GB SSD,460000,,,"Processor: Intel Core i7 (i7-8650U) 8th Gen
+KTH-0149,Windows laptops & 2-in-1s,Dell Latitude 7490 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8650U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -1053,12 +1053,12 @@ Display: 15"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0153,Windows laptops & 2-in-1s,Dell Latitude E5440 Core i5 4th Gen 8GB RAM 128GB SSD,230000,,,"Processor: Intel Core i5 4th Gen
+KTH-0153,Windows laptops & 2-in-1s,Dell Latitude E5440 Core i5 4th Gen 8GB RAM 128GB SSD,,ask,,"Processor: Intel Core i5 4th Gen
 RAM: 8GB
 Storage: 128GB SSD
 Display: 14""
 Condition: UK used",
-KTH-0154,Windows laptops & 2-in-1s,Dell Latitude E5440 Core i7 4th Gen 8GB RAM 256GB SSD,250000,,,"Processor: Intel Core i7 4th Gen
+KTH-0154,Windows laptops & 2-in-1s,Dell Latitude E5440 Core i7 4th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 4th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14""
@@ -1068,24 +1068,24 @@ RAM: 8GB
 Storage: 256GB SSD
 Display: 14""
 Condition: UK used",
-KTH-0156,Windows laptops & 2-in-1s,Dell Latitude E7240 Core i5 4th Gen 4GB RAM 256GB SSD,195000,,,"Processor: Intel Core i5 (i5-4300U) 4th Gen
+KTH-0156,Windows laptops & 2-in-1s,Dell Latitude E7240 Core i5 4th Gen 4GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-4300U) 4th Gen
 RAM: 4GB
 Storage: 256GB SSD
 Display: 12"" 1366 x 768
 Condition: UK used",
-KTH-0157,Windows laptops & 2-in-1s,Dell Latitude E7250 Core i5 5th Gen 8GB RAM 256GB SSD,210000,,,"Processor: Intel Core i5 (i5-5300U) 5th Gen
+KTH-0157,Windows laptops & 2-in-1s,Dell Latitude E7250 Core i5 5th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-5300U) 5th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12"" 1366 x 768
 Features: backlit keyboard
 Condition: UK used",
-KTH-0158,Windows laptops & 2-in-1s,Dell Precision 3520 Core i7 7th Gen 16GB RAM 256GB SSD,420000,,,"Processor: Intel Core i7 7th Gen
+KTH-0158,Windows laptops & 2-in-1s,Dell Precision 3520 Core i7 7th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 7th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15""
 Graphics: NVIDIA Quadro M320
 Condition: UK used",
-KTH-0159,Windows laptops & 2-in-1s,Dell Precision 3520 Core i7 7th Gen 16GB RAM 256GB SSD Touchscreen,450000,,,"Processor: Intel Core i7 7th Gen
+KTH-0159,Windows laptops & 2-in-1s,Dell Precision 3520 Core i7 7th Gen 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 7th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 1920 x 1080
@@ -1107,7 +1107,7 @@ Display: 15"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0162,Windows laptops & 2-in-1s,Dell Precision 3540 Core i7 8th Gen 16GB RAM 256GB SSD,440000,,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
+KTH-0162,Windows laptops & 2-in-1s,Dell Precision 3540 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1366 x 1080
@@ -1121,7 +1121,7 @@ Display: 15"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0164,Windows laptops & 2-in-1s,Dell Precision 3541 Core i7 9th Gen 16GB RAM 512GB SSD Touchscreen,620000,,,"Processor: Intel Core i7 (i7-9850H) 9th Gen
+KTH-0164,Windows laptops & 2-in-1s,Dell Precision 3541 Core i7 9th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-9850H) 9th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15""
@@ -1129,7 +1129,7 @@ Touchscreen: Yes
 Graphics: NVIDIA Quadro P620
 Features: backlit keyboard
 Condition: UK used",
-KTH-0165,Windows laptops & 2-in-1s,Dell Precision 3550 Core i7 10th Gen 16GB RAM 256GB SSD,570000,,,"Processor: Intel Core i7 (i7-10510U) 10th Gen
+KTH-0165,Windows laptops & 2-in-1s,Dell Precision 3550 Core i7 10th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-10510U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -1145,7 +1145,7 @@ Touchscreen: Yes
 Graphics: NVIDIA Quadro P620
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0167,Windows laptops & 2-in-1s,Dell Precision 5520 Core i7 7th Gen 16GB RAM 512GB SSD Touchscreen,720000,,,"Processor: Intel Core i7 7th Gen
+KTH-0167,Windows laptops & 2-in-1s,Dell Precision 5520 Core i7 7th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 7th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 3840 x 2160
@@ -1160,7 +1160,7 @@ Display: 15.6"" 1920 x 1080
 Graphics: NVIDIA Quadro P1000
 Features: backlit keyboard
 Condition: UK used",
-KTH-0169,Windows laptops & 2-in-1s,Dell Precision 5530 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,770000,,,"Processor: Intel Core i7 8th Gen
+KTH-0169,Windows laptops & 2-in-1s,Dell Precision 5530 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 3840 x 2160
@@ -1168,7 +1168,7 @@ Touchscreen: Yes
 Graphics: NVIDIA Quadro P1000
 Features: backlit keyboard
 Condition: UK used",
-KTH-0170,Windows laptops & 2-in-1s,Dell Precision 5540 Core i7 9th Gen 16GB RAM 512GB SSD Touchscreen,970000,,,"Processor: Intel Core i7 9th Gen
+KTH-0170,Windows laptops & 2-in-1s,Dell Precision 5540 Core i7 9th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 9th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 3840 x 2160
@@ -1184,7 +1184,7 @@ Touchscreen: Yes
 Graphics: NVIDIA Quadro T2000
 Features: backlit keyboard
 Condition: UK used",
-KTH-0172,Windows laptops & 2-in-1s,Dell Precision 5550 Xeon 16GB RAM 512GB SSD Touchscreen,1050000,,,"Processor: Intel Xeon (Xeon W-10855M)
+KTH-0172,Windows laptops & 2-in-1s,Dell Precision 5550 Xeon 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Xeon (Xeon W-10855M)
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 3840 x 2400
@@ -1192,7 +1192,7 @@ Touchscreen: Yes
 Graphics: NVIDIA T2000
 Features: backlit keyboard
 Condition: UK used",
-KTH-0173,Windows laptops & 2-in-1s,Dell Precision 5550 Xeon 32GB RAM 512GB SSD Touchscreen,1070000,,,"Processor: Intel Xeon (Xeon W-10855M)
+KTH-0173,Windows laptops & 2-in-1s,Dell Precision 5550 Xeon 32GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Xeon (Xeon W-10855M)
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15"" 3840 x 2400
@@ -1208,7 +1208,7 @@ Touchscreen: Yes
 Graphics: NVIDIA RTX A2000
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0175,Windows laptops & 2-in-1s,Dell Precision 7510 Core i7 6th Gen 16GB RAM 256GB SSD,410000,,,"Processor: Intel Core i7 (i7-6920HQ) 6th Gen
+KTH-0175,Windows laptops & 2-in-1s,Dell Precision 7510 Core i7 6th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-6920HQ) 6th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15.6"" 3840 x 2160
@@ -1216,7 +1216,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro M2000M
 Features: backlit keyboard
 Condition: UK used",
-KTH-0176,Windows laptops & 2-in-1s,Dell Precision 7510 Core i7 6th Gen 16GB RAM 512GB SSD,450000,,,"Processor: Intel Core i7 6th Gen
+KTH-0176,Windows laptops & 2-in-1s,Dell Precision 7510 Core i7 6th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 6th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 1920 x 1080
@@ -1224,7 +1224,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro M1000M
 Features: backlit keyboard
 Condition: UK used",
-KTH-0177,Windows laptops & 2-in-1s,Dell Precision 7520 Core i7 7th Gen 16GB RAM 256GB SSD,480000,,,"Processor: Intel Core i7 (i7-7920HQ) 7th Gen
+KTH-0177,Windows laptops & 2-in-1s,Dell Precision 7520 Core i7 7th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-7920HQ) 7th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 3840 x 2160
@@ -1232,7 +1232,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro M2200
 Features: backlit keyboard
 Condition: UK used",
-KTH-0178,Windows laptops & 2-in-1s,Dell Precision 7530 Core i7 8th Gen 32GB RAM 256GB SSD,670000,,,"Processor: Intel Core i7 (i7-8850H) 8th Gen
+KTH-0178,Windows laptops & 2-in-1s,Dell Precision 7530 Core i7 8th Gen 32GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8850H) 8th Gen
 RAM: 32GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -1240,7 +1240,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro P2000
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0179,Windows laptops & 2-in-1s,Dell Precision 7530 Core i7 8th Gen 32GB RAM 512GB SSD,630000,,,"Processor: Intel Core i7 (i7-8850H) 8th Gen
+KTH-0179,Windows laptops & 2-in-1s,Dell Precision 7530 Core i7 8th Gen 32GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8850H) 8th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15.6"" 3840 x 2160
@@ -1262,7 +1262,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro T1000
 Features: backlit keyboard
 Condition: UK used",
-KTH-0182,Windows laptops & 2-in-1s,Dell Precision 7550 Core i7 10th Gen 32GB RAM 1TB SSD,770000,,,"Processor: Intel Core i7 (i7-10850H) 10th Gen
+KTH-0182,Windows laptops & 2-in-1s,Dell Precision 7550 Core i7 10th Gen 32GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 (i7-10850H) 10th Gen
 RAM: 32GB
 Storage: 1TB SSD
 Display: 15"" 1920 x 1080
@@ -1277,7 +1277,7 @@ Display: 15"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0184,Windows laptops & 2-in-1s,Dell Precision 7730 Core i9 8th Gen 16GB RAM 512GB SSD,530000,,,"Processor: Intel Core i9 (i9-8950HK) 8th Gen
+KTH-0184,Windows laptops & 2-in-1s,Dell Precision 7730 Core i9 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i9 (i9-8950HK) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 17.3"" 1920 x 1080
@@ -1292,7 +1292,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro RTX 4000
 Features: backlit keyboard
 Condition: UK used",
-KTH-0186,Windows laptops & 2-in-1s,Dell Precision 7750 Core i5 10th Gen 16GB RAM 512GB SSD,630000,,,"Processor: Intel Core i5 (i5-10400H) 10th Gen
+KTH-0186,Windows laptops & 2-in-1s,Dell Precision 7750 Core i5 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-10400H) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 17.3"" 1920 x 1080
@@ -1313,7 +1313,7 @@ Storage: 512GB SSD
 Display: 17"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",
-KTH-0189,Windows laptops & 2-in-1s,Dell Vostro 5502 Core i7 11th Gen 16GB RAM 512GB SSD,615000,,,"Processor: Intel Core i7 (i7-1165G7) 11th Gen
+KTH-0189,Windows laptops & 2-in-1s,Dell Vostro 5502 Core i7 11th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-1165G7) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -1321,7 +1321,7 @@ Touchscreen: No
 Graphics: NVIDIA MX330
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0190,Windows laptops & 2-in-1s,Dell XPS 13 7390 Core i5 10th Gen 8GB RAM 256GB SSD,540000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0190,Windows laptops & 2-in-1s,Dell XPS 13 7390 Core i5 10th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13"" 1920 x 1080
@@ -1341,13 +1341,13 @@ Display: 13"" 3840 x 2400
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0193,Windows laptops & 2-in-1s,Dell XPS 13 9350 Core i5 6th Gen 8GB RAM 256GB SSD Touchscreen,420000,,,"Processor: Intel Core i5 (i5-6200U) 6th Gen
+KTH-0193,Windows laptops & 2-in-1s,Dell XPS 13 9350 Core i5 6th Gen 8GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-6200U) 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13"" 3200 x 1800
 Touchscreen: Yes
 Condition: UK used",
-KTH-0194,Windows laptops & 2-in-1s,Dell XPS 13 9360 Core i5 7th Gen 8GB RAM 256GB SSD Touchscreen,390000,,,"Processor: Intel Core i5 (i5-7200U) 7th Gen
+KTH-0194,Windows laptops & 2-in-1s,Dell XPS 13 9360 Core i5 7th Gen 8GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-7200U) 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13"" 1920 x 1080
@@ -1375,14 +1375,14 @@ Display: 13.3"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0198,Windows laptops & 2-in-1s,Dell XPS 15 9530 Core i7 13th Gen RTX 4060 32GB RAM 1TB SSD Touchscreen,1670000,,,"Processor: Intel Core i7 13th Gen
+KTH-0198,Windows laptops & 2-in-1s,Dell XPS 15 9530 Core i7 13th Gen RTX 4060 32GB RAM 1TB SSD Touchscreen,,ask,,"Processor: Intel Core i7 13th Gen
 RAM: 32GB
 Storage: 1TB SSD
 Display: 15.6""
 Touchscreen: Yes
 Graphics: NVIDIA RTX 4060
 Condition: UK used",
-KTH-0199,Windows laptops & 2-in-1s,Dell XPS 15 9575 Core i7 8th Gen 16GB RAM 256GB SSD,720000,,,"Processor: Intel Core i7 (i7-8705G) 8th Gen
+KTH-0199,Windows laptops & 2-in-1s,Dell XPS 15 9575 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8705G) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -1437,28 +1437,28 @@ RAM: 8GB
 Storage: 256GB SSD
 Features: backlit keyboard
 Condition: UK used",
-KTH-0207,Windows laptops & 2-in-1s,HP EliteBook 745 G3 AMD PRO A10 8GB RAM 256GB SSD,240000,,,"Processor: AMD PRO A10
+KTH-0207,Windows laptops & 2-in-1s,HP EliteBook 745 G3 AMD PRO A10 8GB RAM 256GB SSD,,ask,,"Processor: AMD PRO A10
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0208,Windows laptops & 2-in-1s,HP EliteBook 745 G5 Ryzen 5 16GB RAM 256GB SSD,400000,,,"Processor: Ryzen 5 (Ryzen 5 2500U)
+KTH-0208,Windows laptops & 2-in-1s,HP EliteBook 745 G5 Ryzen 5 16GB RAM 256GB SSD,,ask,,"Processor: Ryzen 5 (Ryzen 5 2500U)
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0209,Windows laptops & 2-in-1s,HP EliteBook 745 G6 Ryzen 5 16GB RAM 256GB SSD,420000,,,"Processor: Ryzen 5 (Ryzen 5 3500U)
+KTH-0209,Windows laptops & 2-in-1s,HP EliteBook 745 G6 Ryzen 5 16GB RAM 256GB SSD,,ask,,"Processor: Ryzen 5 (Ryzen 5 3500U)
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0210,Windows laptops & 2-in-1s,HP EliteBook 745 G6 Ryzen 5 16GB RAM 256GB SSD Touchscreen,480000,,,"Processor: Ryzen 5 (Ryzen 5 3500U)
+KTH-0210,Windows laptops & 2-in-1s,HP EliteBook 745 G6 Ryzen 5 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Ryzen 5 (Ryzen 5 3500U)
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -1472,14 +1472,14 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0212,Windows laptops & 2-in-1s,HP EliteBook 745 G6 Ryzen 7 16GB RAM 256GB SSD,420000,,,"Processor: Ryzen 7 (Ryzen 7 3700U)
+KTH-0212,Windows laptops & 2-in-1s,HP EliteBook 745 G6 Ryzen 7 16GB RAM 256GB SSD,,ask,,"Processor: Ryzen 7 (Ryzen 7 3700U)
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0213,Windows laptops & 2-in-1s,HP EliteBook 745 G6 Ryzen 7 16GB RAM 256GB SSD Touchscreen,490000,,,"Processor: Ryzen 7 (Ryzen 7 3700U)
+KTH-0213,Windows laptops & 2-in-1s,HP EliteBook 745 G6 Ryzen 7 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Ryzen 7 (Ryzen 7 3700U)
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -1492,7 +1492,7 @@ Storage: 512GB SSD
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0215,Windows laptops & 2-in-1s,HP EliteBook 830 G5 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,550000,,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
+KTH-0215,Windows laptops & 2-in-1s,HP EliteBook 830 G5 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -1519,21 +1519,21 @@ Display: 13"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0219,Windows laptops & 2-in-1s,HP EliteBook 830 G6 Core i7 8th Gen 16GB RAM 256GB SSD,470000,,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
+KTH-0219,Windows laptops & 2-in-1s,HP EliteBook 830 G6 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0220,Windows laptops & 2-in-1s,HP EliteBook 830 G6 Core i7 8th Gen 16GB RAM 512GB SSD,500000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0220,Windows laptops & 2-in-1s,HP EliteBook 830 G6 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0221,Windows laptops & 2-in-1s,HP EliteBook 830 G6 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,560000,,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
+KTH-0221,Windows laptops & 2-in-1s,HP EliteBook 830 G6 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
@@ -1561,7 +1561,7 @@ Display: 13.3"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0225,Windows laptops & 2-in-1s,HP EliteBook 830 G7 Core i7 10th Gen 16GB RAM 512GB SSD Touchscreen,600000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0225,Windows laptops & 2-in-1s,HP EliteBook 830 G7 Core i7 10th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13.3"" 1920 x 1080
@@ -1607,35 +1607,35 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0232,Windows laptops & 2-in-1s,HP EliteBook 840 G4 Core i5 7th Gen 8GB RAM 256GB SSD Touchscreen,380000,,,"Processor: Intel Core i5 7th Gen
+KTH-0232,Windows laptops & 2-in-1s,HP EliteBook 840 G4 Core i5 7th Gen 8GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 1366 x 768
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0233,Windows laptops & 2-in-1s,HP EliteBook 840 G4 Core i7 7th Gen 8GB RAM 256GB SSD,360000,,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
+KTH-0233,Windows laptops & 2-in-1s,HP EliteBook 840 G4 Core i7 7th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0234,Windows laptops & 2-in-1s,HP EliteBook 840 G4 Core i7 7th Gen 8GB RAM 256GB SSD Touchscreen,360000,,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
+KTH-0234,Windows laptops & 2-in-1s,HP EliteBook 840 G4 Core i7 7th Gen 8GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0235,Windows laptops & 2-in-1s,HP EliteBook 840 G5 Core i5 7th Gen 16GB RAM 256GB SSD,390000,,,"Processor: Intel Core i5 (i5-7200U) 7th Gen
+KTH-0235,Windows laptops & 2-in-1s,HP EliteBook 840 G5 Core i5 7th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-7200U) 7th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0236,Windows laptops & 2-in-1s,HP EliteBook 840 G5 Core i5 8th Gen 16GB RAM 256GB SSD,420000,,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
+KTH-0236,Windows laptops & 2-in-1s,HP EliteBook 840 G5 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -1663,14 +1663,14 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0240,Windows laptops & 2-in-1s,HP EliteBook 840 G5 Core i7 8th Gen 16GB RAM 256GB SSD,470000,,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
+KTH-0240,Windows laptops & 2-in-1s,HP EliteBook 840 G5 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0241,Windows laptops & 2-in-1s,HP EliteBook 840 G5 Core i7 8th Gen 16GB RAM 512GB SSD,520000,,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
+KTH-0241,Windows laptops & 2-in-1s,HP EliteBook 840 G5 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -1684,7 +1684,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0243,Windows laptops & 2-in-1s,HP EliteBook 840 G6 Core i5 8th Gen 16GB RAM 256GB SSD,385000,,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
+KTH-0243,Windows laptops & 2-in-1s,HP EliteBook 840 G6 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -1711,21 +1711,21 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0247,Windows laptops & 2-in-1s,HP EliteBook 840 G6 Core i7 8th Gen 16GB RAM 256GB SSD,420000,,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
+KTH-0247,Windows laptops & 2-in-1s,HP EliteBook 840 G6 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0248,Windows laptops & 2-in-1s,HP EliteBook 840 G6 Core i7 8th Gen 16GB RAM 256GB SSD Touchscreen,450000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0248,Windows laptops & 2-in-1s,HP EliteBook 840 G6 Core i7 8th Gen 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0249,Windows laptops & 2-in-1s,HP EliteBook 840 G6 Core i7 8th Gen 16GB RAM 512GB SSD,520000,,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
+KTH-0249,Windows laptops & 2-in-1s,HP EliteBook 840 G6 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -1760,7 +1760,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0254,Windows laptops & 2-in-1s,HP EliteBook 840 G7 Core i5 10th Gen 8GB RAM 256GB SSD,500000,,,"Processor: Intel Core i5 10th Gen
+KTH-0254,Windows laptops & 2-in-1s,HP EliteBook 840 G7 Core i5 10th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13""
@@ -1781,7 +1781,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0257,Windows laptops & 2-in-1s,HP EliteBook 840 G8 Core i5 11th Gen 8GB RAM 256GB SSD,500000,,,"Processor: Intel Core i5 11th Gen
+KTH-0257,Windows laptops & 2-in-1s,HP EliteBook 840 G8 Core i5 11th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 11th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Condition: UK used",
@@ -1827,13 +1827,13 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0264,Windows laptops & 2-in-1s,HP EliteBook 8470p Core i5 3rd Gen 8GB RAM 256GB storage,195000,,,"Processor: Intel Core i5 (i5-3340M) 3rd Gen
+KTH-0264,Windows laptops & 2-in-1s,HP EliteBook 8470p Core i5 3rd Gen 8GB RAM 256GB storage,,ask,,"Processor: Intel Core i5 (i5-3340M) 3rd Gen
 RAM: 8GB
 Storage: 256GB
 Display: 1366 x 768
 Touchscreen: No
 Condition: UK used",
-KTH-0265,Windows laptops & 2-in-1s,HP EliteBook 850 G4 Core i5 7th Gen 8GB RAM 256GB SSD Touchscreen,400000,,,"Processor: Intel Core i5 (i5-7300U) 7th Gen
+KTH-0265,Windows laptops & 2-in-1s,HP EliteBook 850 G4 Core i5 7th Gen 8GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-7300U) 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -1882,21 +1882,21 @@ Display: 15"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0272,Windows laptops & 2-in-1s,HP EliteBook 850 G6 Core i7 8th Gen 16GB RAM 256GB SSD Touchscreen,470000,,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
+KTH-0272,Windows laptops & 2-in-1s,HP EliteBook 850 G6 Core i7 8th Gen 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0273,Windows laptops & 2-in-1s,HP EliteBook 850 G6 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,540000,,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
+KTH-0273,Windows laptops & 2-in-1s,HP EliteBook 850 G6 Core i7 8th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i7 (i7-8565U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0274,Windows laptops & 2-in-1s,HP EliteBook 850 G7 Core i7 10th Gen 16GB RAM 512GB SSD,540000,,,"Processor: Intel Core i7 (i7-10510U) 10th Gen
+KTH-0274,Windows laptops & 2-in-1s,HP EliteBook 850 G7 Core i7 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10510U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15""
@@ -1910,14 +1910,14 @@ Display: 15""
 Touchscreen: Yes
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0276,Windows laptops & 2-in-1s,HP EliteBook Folio 1040 G3 Core i7 6th Gen 16GB RAM 256GB SSD,380000,,,"Processor: Intel Core i7 (i7-6600U) 6th Gen
+KTH-0276,Windows laptops & 2-in-1s,HP EliteBook Folio 1040 G3 Core i7 6th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-6600U) 6th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0277,Windows laptops & 2-in-1s,HP EliteBook Folio 9470m Core i5 3rd Gen 8GB RAM 500GB storage,220000,,,"Processor: Intel Core i5 (i5-3337U) 3rd Gen
+KTH-0277,Windows laptops & 2-in-1s,HP EliteBook Folio 9470m Core i5 3rd Gen 8GB RAM 500GB storage,,ask,,"Processor: Intel Core i5 (i5-3337U) 3rd Gen
 RAM: 8GB
 Storage: 500GB
 Display: 14"" 1366 x 768
@@ -1931,7 +1931,7 @@ Display: 13""
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0279,Windows laptops & 2-in-1s,HP EliteBook x360 1030 G2 Core i7 7th Gen 16GB RAM 256GB SSD,550000,,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
+KTH-0279,Windows laptops & 2-in-1s,HP EliteBook x360 1030 G2 Core i7 7th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13"" 1920 x 1080
@@ -1951,14 +1951,14 @@ Display: 13"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",
-KTH-0282,Windows laptops & 2-in-1s,HP EliteBook x360 1030 G4 Core i7 8th Gen 16GB RAM 512GB SSD,620000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0282,Windows laptops & 2-in-1s,HP EliteBook x360 1030 G4 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0283,Windows laptops & 2-in-1s,HP EliteBook x360 1030 G7 Core i7 10th Gen 16GB RAM 512GB SSD,720000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0283,Windows laptops & 2-in-1s,HP EliteBook x360 1030 G7 Core i7 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
@@ -1996,7 +1996,7 @@ Storage: 256GB SSD
 Touchscreen: Yes, converts to tablet
 Features: fingerprint reader, face unlock
 Condition: UK used",
-KTH-0289,Windows laptops & 2-in-1s,HP EliteBook x360 1040 G8 Core i7 11th Gen 32GB RAM 512GB SSD,820000,,,"Processor: Intel Core i7 (i7-11785G7) 11th Gen
+KTH-0289,Windows laptops & 2-in-1s,HP EliteBook x360 1040 G8 Core i7 11th Gen 32GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-11785G7) 11th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -2051,7 +2051,7 @@ Touchscreen: Yes, converts to tablet
 Graphics: NVIDIA MX250
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0297,Windows laptops & 2-in-1s,HP Folio 13 Core i5 8GB RAM 128GB SSD,250000,,,"Processor: Intel Core i5
+KTH-0297,Windows laptops & 2-in-1s,HP Folio 13 Core i5 8GB RAM 128GB SSD,,ask,,"Processor: Intel Core i5
 RAM: 8GB
 Storage: 128GB SSD
 Display: 13.3""
@@ -2068,14 +2068,14 @@ Display: 15.6"" 1920 x 1080
 Touchscreen: Yes
 Graphics: NVIDIA MX250
 Condition: UK used",
-KTH-0300,Windows laptops & 2-in-1s,HP Pro x2 612 G2 Core i7 7th Gen 8GB RAM 128GB SSD,400000,,,"Processor: Intel Core i7 7th Gen
+KTH-0300,Windows laptops & 2-in-1s,HP Pro x2 612 G2 Core i7 7th Gen 8GB RAM 128GB SSD,,ask,,"Processor: Intel Core i7 7th Gen
 RAM: 8GB
 Storage: 128GB SSD
 Display: 12"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0301,Windows laptops & 2-in-1s,HP ProBook 430 G5 Core i7 8th Gen 16GB RAM 256GB SSD,360000,,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
+KTH-0301,Windows laptops & 2-in-1s,HP ProBook 430 G5 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13"" 1366 x 768
@@ -2095,14 +2095,14 @@ Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",
-KTH-0304,Windows laptops & 2-in-1s,HP ProBook 450 G6 Core i5 8th Gen 8GB RAM 256GB SSD,370000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0304,Windows laptops & 2-in-1s,HP ProBook 450 G6 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0305,Windows laptops & 2-in-1s,HP ProBook 450 G6 Core i7 8th Gen 8GB RAM 1TB SSD,330000,,,"Processor: Intel Core i7 8th Gen
+KTH-0305,Windows laptops & 2-in-1s,HP ProBook 450 G6 Core i7 8th Gen 8GB RAM 1TB SSD,330000,new,,"Processor: Intel Core i7 8th Gen
 RAM: 8GB
 Storage: 1TB SSD
 Condition: UK used",
@@ -2120,7 +2120,7 @@ Display: 15.6"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0308,Windows laptops & 2-in-1s,HP ProBook 455 G8 Ryzen 7 16GB RAM 512GB SSD,570000,,,"Processor: Ryzen 7 (Ryzen 7 5800U)
+KTH-0308,Windows laptops & 2-in-1s,HP ProBook 455 G8 Ryzen 7 16GB RAM 512GB SSD,,ask,,"Processor: Ryzen 7 (Ryzen 7 5800U)
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -2134,14 +2134,14 @@ Display: 13"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",
-KTH-0310,Windows laptops & 2-in-1s,HP ProBook 640 G3 Core i5 7th Gen 8GB RAM 180GB SSD,305000,,,"Processor: Intel Core i5 (i5-7300U) 7th Gen
+KTH-0310,Windows laptops & 2-in-1s,HP ProBook 640 G3 Core i5 7th Gen 8GB RAM 180GB SSD,,ask,,"Processor: Intel Core i5 (i5-7300U) 7th Gen
 RAM: 8GB
 Storage: 180GB SSD
 Display: 13.3"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0311,Windows laptops & 2-in-1s,HP ProBook 640 G4 Core i5 8th Gen 8GB RAM 500GB storage,320000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0311,Windows laptops & 2-in-1s,HP ProBook 640 G4 Core i5 8th Gen 8GB RAM 500GB storage,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 8GB
 Storage: 500GB
 Display: 14"" 1366 x 768
@@ -2154,7 +2154,7 @@ Display: 14"" 1366 x 768
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0313,Windows laptops & 2-in-1s,HP ProBook 640 G5 Core i5 8th Gen 8GB RAM 256GB SSD,370000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0313,Windows laptops & 2-in-1s,HP ProBook 640 G5 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -2166,7 +2166,7 @@ RAM: 8GB
 Storage: 256GB SSD
 Features: backlit keyboard
 Condition: UK used",
-KTH-0315,Windows laptops & 2-in-1s,HP ProBook 640 G7 Core i7 10th Gen 16GB RAM 256GB SSD,500000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0315,Windows laptops & 2-in-1s,HP ProBook 640 G7 Core i7 10th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -2180,7 +2180,7 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0317,Windows laptops & 2-in-1s,HP ProBook 650 G1 Core i7 4th Gen 8GB RAM 500GB storage,240000,,,"Processor: Intel Core i7 (i7-4800MQ) 4th Gen
+KTH-0317,Windows laptops & 2-in-1s,HP ProBook 650 G1 Core i7 4th Gen 8GB RAM 500GB storage,,ask,,"Processor: Intel Core i7 (i7-4800MQ) 4th Gen
 RAM: 8GB
 Storage: 500GB
 Display: 15"" 1366 x 768
@@ -2214,7 +2214,7 @@ Display: 15"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0322,Windows laptops & 2-in-1s,HP ProBook x360 435 G8 Ryzen 3 8GB RAM 256GB SSD,370000,,,"Processor: Ryzen 3 (Ryzen 3 5400U)
+KTH-0322,Windows laptops & 2-in-1s,HP ProBook x360 435 G8 Ryzen 3 8GB RAM 256GB SSD,,ask,,"Processor: Ryzen 3 (Ryzen 3 5400U)
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13"" 1920 x 1080
@@ -2227,7 +2227,7 @@ Display: 13"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0324,Windows laptops & 2-in-1s,HP ProBook x360 435 G8 Ryzen 7 16GB RAM 512GB SSD,550000,,,"Processor: Ryzen 7 (Ryzen 7 5800U)
+KTH-0324,Windows laptops & 2-in-1s,HP ProBook x360 435 G8 Ryzen 7 16GB RAM 512GB SSD,,ask,,"Processor: Ryzen 7 (Ryzen 7 5800U)
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
@@ -2256,7 +2256,7 @@ Touchscreen: Yes
 Graphics: NVIDIA Quadro M1000M
 Features: backlit keyboard
 Condition: UK used",
-KTH-0328,Windows laptops & 2-in-1s,HP ZBook 15 G4 Core i7 7th Gen 16GB RAM 512GB SSD,590000,,,"Processor: Intel Core i7 (i7-7820HQ) 7th Gen
+KTH-0328,Windows laptops & 2-in-1s,HP ZBook 15 G4 Core i7 7th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-7820HQ) 7th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -2302,14 +2302,14 @@ Display: 15.6"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0334,Windows laptops & 2-in-1s,HP ZBook 15u G6 Core i7 8th Gen 16GB RAM 512GB SSD,670000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0334,Windows laptops & 2-in-1s,HP ZBook 15u G6 Core i7 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0335,Windows laptops & 2-in-1s,HP ZBook Firefly 14 G8 Core i5 11th Gen 16GB RAM 256GB SSD,550000,,,"Processor: Intel Core i5 (i5-1135G7) 11th Gen
+KTH-0335,Windows laptops & 2-in-1s,HP ZBook Firefly 14 G8 Core i5 11th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-1135G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -2357,7 +2357,7 @@ Touchscreen: Yes
 Graphics: NVIDIA Quadro M1000M
 Features: backlit keyboard
 Condition: UK used",
-KTH-0342,Windows laptops & 2-in-1s,HP ZBook Studio G5 Core i7 9th Gen 32GB RAM 512GB SSD,590000,,,"Processor: Intel Core i7 (i7-9850H) 9th Gen
+KTH-0342,Windows laptops & 2-in-1s,HP ZBook Studio G5 Core i7 9th Gen 32GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-9850H) 9th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -2372,7 +2372,7 @@ Touchscreen: Yes, converts to tablet
 Graphics: NVIDIA Quadro P1000
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0344,Windows laptops & 2-in-1s,HP mt45 Notebook Ryzen 3 8GB RAM 256GB SSD,370000,,,"Processor: Ryzen 3
+KTH-0344,Windows laptops & 2-in-1s,HP mt45 Notebook Ryzen 3 8GB RAM 256GB SSD,,ask,,"Processor: Ryzen 3
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14""
@@ -2390,7 +2390,7 @@ Storage: 256GB SSD
 Display: 15.6""
 Graphics: 4GB NVIDIA graphics
 Condition: UK used",
-KTH-0347,Windows laptops & 2-in-1s,Lenovo IdeaPad 330S Core i3 8th Gen 4GB RAM 500GB storage,250000,,,"Processor: Intel Core i3 (i3-8130U) 8th Gen
+KTH-0347,Windows laptops & 2-in-1s,Lenovo IdeaPad 330S Core i3 8th Gen 4GB RAM 500GB storage,,ask,,"Processor: Intel Core i3 (i3-8130U) 8th Gen
 RAM: 4GB
 Storage: 500GB
 Display: 15.6"" 1366 x 768
@@ -2418,27 +2418,27 @@ RAM: 8GB
 Storage: 256GB SSD
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0352,Windows laptops & 2-in-1s,Lenovo ThinkBook 14 Gen 3 Ryzen 5 16GB RAM 256GB SSD,500000,,,"Processor: Ryzen 5 (Ryzen 5 5500U)
+KTH-0352,Windows laptops & 2-in-1s,Lenovo ThinkBook 14 Gen 3 Ryzen 5 16GB RAM 256GB SSD,500000,featured,,"Processor: Ryzen 5 (Ryzen 5 5500U)
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkBook/ThinkBook_14_G3_ACL/ThinkBook_14_G3_ACL_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkBook/ThinkBook_14_G3_ACL/ThinkBook_14_G3_ACL_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkBook/ThinkBook_14_G3_ACL/ThinkBook_14_G3_ACL_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkBook/ThinkBook_14_G3_ACL/ThinkBook_14_G3_ACL_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkBook/ThinkBook_14_G3_ACL/ThinkBook_14_G3_ACL_CT1_05.png
-KTH-0353,Windows laptops & 2-in-1s,Lenovo ThinkPad E14 Core i5 10th Gen 8GB RAM 256GB SSD,370000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0353,Windows laptops & 2-in-1s,Lenovo ThinkPad E14 Core i5 10th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_05.png
-KTH-0354,Windows laptops & 2-in-1s,Lenovo ThinkPad E14 Core i5 11th Gen 16GB RAM 256GB SSD,500000,,,"Processor: Intel Core i5 (i5-1135G7) 11th Gen
+KTH-0354,Windows laptops & 2-in-1s,Lenovo ThinkPad E14 Core i5 11th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-1135G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E14/ThinkPad_E14_CT1_05.png
-KTH-0355,Windows laptops & 2-in-1s,Lenovo ThinkPad E14 Core i7 11th Gen 16GB RAM 256GB SSD Touchscreen,500000,,,"Processor: Intel Core i7 (i7-1165G7) 11th Gen
+KTH-0355,Windows laptops & 2-in-1s,Lenovo ThinkPad E14 Core i7 11th Gen 16GB RAM 256GB SSD Touchscreen,500000,featured,,"Processor: Intel Core i7 (i7-1165G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -2452,51 +2452,51 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0357,Windows laptops & 2-in-1s,Lenovo ThinkPad E470 Core i5 7th Gen 8GB RAM 256GB SSD,280000,,,"Processor: Intel Core i5 (i5-7200U) 7th Gen
+KTH-0357,Windows laptops & 2-in-1s,Lenovo ThinkPad E470 Core i5 7th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-7200U) 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",
-KTH-0358,Windows laptops & 2-in-1s,Lenovo ThinkPad E480 Core i5 8th Gen 8GB RAM 256GB SSD,320000,,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
+KTH-0358,Windows laptops & 2-in-1s,Lenovo ThinkPad E480 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E480/ThinkPad_E480_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E480/ThinkPad_E480_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E480/ThinkPad_E480_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E480/ThinkPad_E480_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E480/ThinkPad_E480_CT1_05.png
-KTH-0359,Windows laptops & 2-in-1s,Lenovo ThinkPad E490 Core i5 8th Gen 16GB RAM 256GB SSD,340000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0359,Windows laptops & 2-in-1s,Lenovo ThinkPad E490 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E490/ThinkPad_E490_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E490/ThinkPad_E490_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E490/ThinkPad_E490_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E490/ThinkPad_E490_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E490/ThinkPad_E490_CT1_05.png
-KTH-0360,Windows laptops & 2-in-1s,Lenovo ThinkPad E550 Core i5 5th Gen 4GB RAM 500GB storage,220000,,,"Processor: Intel Core i5 (i5-5200U) 5th Gen
+KTH-0360,Windows laptops & 2-in-1s,Lenovo ThinkPad E550 Core i5 5th Gen 4GB RAM 500GB storage,,ask,,"Processor: Intel Core i5 (i5-5200U) 5th Gen
 RAM: 4GB
 Storage: 500GB
 Display: 1366 x 768
 Touchscreen: No
 Condition: UK used",
-KTH-0361,Windows laptops & 2-in-1s,Lenovo ThinkPad E580 Core i5 8th Gen 8GB RAM 256GB SSD,350000,,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
+KTH-0361,Windows laptops & 2-in-1s,Lenovo ThinkPad E580 Core i5 8th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, number pad
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E580/ThinkPad_E580_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E580/ThinkPad_E580_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E580/ThinkPad_E580_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E580/ThinkPad_E580_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_E580/ThinkPad_E580_CT1_05.png
-KTH-0362,Windows laptops & 2-in-1s,Lenovo ThinkPad L13 Gen 2 Core i5 11th Gen 16GB RAM 256GB SSD,450000,,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
+KTH-0362,Windows laptops & 2-in-1s,Lenovo ThinkPad L13 Gen 2 Core i5 11th Gen 16GB RAM 256GB SSD,450000,featured,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L13_Gen_2_Intel/ThinkPad_L13_Gen_2_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L13_Gen_2_Intel/ThinkPad_L13_Gen_2_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L13_Gen_2_Intel/ThinkPad_L13_Gen_2_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L13_Gen_2_Intel/ThinkPad_L13_Gen_2_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L13_Gen_2_Intel/ThinkPad_L13_Gen_2_Intel_CT1_05.png
-KTH-0363,Windows laptops & 2-in-1s,Lenovo ThinkPad L14 Gen 1 Core i5 10th Gen 8GB RAM 256GB SSD,330000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0363,Windows laptops & 2-in-1s,Lenovo ThinkPad L14 Gen 1 Core i5 10th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L14_Gen_1_Intel/ThinkPad_L14_Gen_1_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L14_Gen_1_Intel/ThinkPad_L14_Gen_1_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L14_Gen_1_Intel/ThinkPad_L14_Gen_1_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L14_Gen_1_Intel/ThinkPad_L14_Gen_1_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_L14_Gen_1_Intel/ThinkPad_L14_Gen_1_Intel_CT1_05.png
-KTH-0364,Windows laptops & 2-in-1s,Lenovo ThinkPad P1 Core i7 8th Gen 32GB RAM 512GB SSD,620000,,,"Processor: Intel Core i7 (i7-8750H) 8th Gen
+KTH-0364,Windows laptops & 2-in-1s,Lenovo ThinkPad P1 Core i7 8th Gen 32GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8750H) 8th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -2504,7 +2504,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro P1000
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P1/ThinkPad_P1_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P1/ThinkPad_P1_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P1/ThinkPad_P1_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P1/ThinkPad_P1_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P1/ThinkPad_P1_CT1_05.png
-KTH-0365,Windows laptops & 2-in-1s,Lenovo ThinkPad P1 Gen 3 Core i7 10th Gen 16GB RAM 512GB SSD,670000,,,"Processor: Intel Core i7 (i7-10750H) 10th Gen
+KTH-0365,Windows laptops & 2-in-1s,Lenovo ThinkPad P1 Gen 3 Core i7 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10750H) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -2542,7 +2542,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro M2000M
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0370,Windows laptops & 2-in-1s,Lenovo ThinkPad P52 Core i7 8th Gen 32GB RAM 512GB SSD,690000,,,"Processor: Intel Core i7 8th Gen
+KTH-0370,Windows laptops & 2-in-1s,Lenovo ThinkPad P52 Core i7 8th Gen 32GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 8th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -2550,7 +2550,7 @@ Touchscreen: No
 Graphics: NVIDIA Quadro P3200
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P52/ThinkPad_P52_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P52/ThinkPad_P52_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P52/ThinkPad_P52_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P52/ThinkPad_P52_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P52/ThinkPad_P52_CT1_05.png
-KTH-0371,Windows laptops & 2-in-1s,Lenovo ThinkPad P53s Core i7 8th Gen 16GB RAM 256GB SSD,505000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0371,Windows laptops & 2-in-1s,Lenovo ThinkPad P53s Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -2558,70 +2558,70 @@ Touchscreen: No
 Graphics: NVIDIA Quadro P520
 Features: backlit keyboard, number pad
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P53s/ThinkPad_P53s_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P53s/ThinkPad_P53s_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P53s/ThinkPad_P53s_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P53s/ThinkPad_P53s_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_P53s/ThinkPad_P53s_CT1_05.png
-KTH-0372,Windows laptops & 2-in-1s,Lenovo ThinkPad T14 Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD,450000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0372,Windows laptops & 2-in-1s,Lenovo ThinkPad T14 Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_05.png
-KTH-0373,Windows laptops & 2-in-1s,Lenovo ThinkPad T14 Gen 1 Core i5 10th Gen 16GB RAM 512GB SSD Touchscreen,480000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0373,Windows laptops & 2-in-1s,Lenovo ThinkPad T14 Gen 1 Core i5 10th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_CT1_05.png
-KTH-0374,Windows laptops & 2-in-1s,Lenovo ThinkPad T14 Gen 2 Core i5 11th Gen 16GB RAM 256GB SSD,470000,,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
+KTH-0374,Windows laptops & 2-in-1s,Lenovo ThinkPad T14 Gen 2 Core i5 11th Gen 16GB RAM 256GB SSD,470000,featured,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, face unlock
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_05.png
-KTH-0375,Windows laptops & 2-in-1s,Lenovo ThinkPad T14 Gen 2 Core i5 11th Gen 16GB RAM 512GB SSD Touchscreen,500000,,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
+KTH-0375,Windows laptops & 2-in-1s,Lenovo ThinkPad T14 Gen 2 Core i5 11th Gen 16GB RAM 512GB SSD Touchscreen,500000,featured,,"Processor: Intel Core i5 (i5-1145G7) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, face unlock
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_CT1_05.png
-KTH-0376,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD,450000,,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
+KTH-0376,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_05.png
-KTH-0377,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD Touchscreen,390000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0377,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD Touchscreen,390000,featured,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_05.png
-KTH-0378,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 16GB RAM 512GB SSD,450000,,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
+KTH-0378,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_05.png
-KTH-0379,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 16GB RAM 512GB SSD Touchscreen,470000,,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
+KTH-0379,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_05.png
-KTH-0380,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 8GB RAM 256GB SSD,420000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0380,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i5 10th Gen 8GB RAM 256GB SSD,420000,featured,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_CT1_05.png
-KTH-0381,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i7 10th Gen 16GB RAM 512GB SSD,500000,,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
+KTH-0381,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 1 Core i7 10th Gen 16GB RAM 512GB SSD,500000,featured,,"Processor: Intel Core i7 (i7-10610U) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -2635,14 +2635,14 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",
-KTH-0383,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 2 Core i5 11th Gen 16GB RAM 512GB SSD Touchscreen,540000,,,"Processor: Intel Core i5 (i5-1135G7) 11th Gen
+KTH-0383,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 2 Core i5 11th Gen 16GB RAM 512GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-1135G7) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_2_Intel/ThinkPad_T14s_Gen_2_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_2_Intel/ThinkPad_T14s_Gen_2_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_2_Intel/ThinkPad_T14s_Gen_2_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_2_Intel/ThinkPad_T14s_Gen_2_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_2_Intel/ThinkPad_T14s_Gen_2_Intel_CT1_05.png
-KTH-0384,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 2 Core i7 11th Gen 32GB RAM 512GB SSD Touchscreen,600000,,,"Processor: Intel Core i7 (i7-1165G7) 11th Gen
+KTH-0384,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 2 Core i7 11th Gen 32GB RAM 512GB SSD Touchscreen,600000,featured,,"Processor: Intel Core i7 (i7-1165G7) 11th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -2656,28 +2656,28 @@ Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",
-KTH-0386,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 3 Core i5 12th Gen 16GB RAM 512GB SSD,570000,,,"Processor: Intel Core i5 (i5-1245U) 12th Gen
+KTH-0386,Windows laptops & 2-in-1s,Lenovo ThinkPad T14s Gen 3 Core i5 12th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-1245U) 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_3_Intel/ThinkPad_T14s_Gen_3_Intel_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_3_Intel/ThinkPad_T14s_Gen_3_Intel_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_3_Intel/ThinkPad_T14s_Gen_3_Intel_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_3_Intel/ThinkPad_T14s_Gen_3_Intel_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_3_Intel/ThinkPad_T14s_Gen_3_Intel_CT1_05.png
-KTH-0387,Windows laptops & 2-in-1s,Lenovo ThinkPad T15 Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD,400000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0387,Windows laptops & 2-in-1s,Lenovo ThinkPad T15 Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD,400000,featured,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_05.png
-KTH-0388,Windows laptops & 2-in-1s,Lenovo ThinkPad T15 Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD Touchscreen,480000,,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
+KTH-0388,Windows laptops & 2-in-1s,Lenovo ThinkPad T15 Gen 1 Core i5 10th Gen 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-10310U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T15_Gen_1/ThinkPad_T15_Gen_1_CT1_05.png
-KTH-0389,Windows laptops & 2-in-1s,Lenovo ThinkPad T460 Core i5 6th Gen 8GB RAM 256GB SSD,290000,,,"Processor: Intel Core i5 (i5-6300U) 6th Gen
+KTH-0389,Windows laptops & 2-in-1s,Lenovo ThinkPad T460 Core i5 6th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-6300U) 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13"" 1920 x 1080
@@ -2691,97 +2691,97 @@ Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0391,Windows laptops & 2-in-1s,Lenovo ThinkPad T470 Core i5 6th Gen 8GB RAM 500GB storage,270000,,,"Processor: Intel Core i5 (i5-6200U) 6th Gen
+KTH-0391,Windows laptops & 2-in-1s,Lenovo ThinkPad T470 Core i5 6th Gen 8GB RAM 500GB storage,,ask,,"Processor: Intel Core i5 (i5-6200U) 6th Gen
 RAM: 8GB
 Storage: 500GB
 Display: 14"" 1366 x 768
 Touchscreen: No
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470/ThinkPad_T470_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470/ThinkPad_T470_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470/ThinkPad_T470_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470/ThinkPad_T470_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470/ThinkPad_T470_CT1_05.png
-KTH-0392,Windows laptops & 2-in-1s,Lenovo ThinkPad T470s Core i5 6th Gen 8GB RAM 256GB SSD,250000,,,"Processor: Intel Core i5 (i5-6300U) 6th Gen
+KTH-0392,Windows laptops & 2-in-1s,Lenovo ThinkPad T470s Core i5 6th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-6300U) 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470s/ThinkPad_T470s_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470s/ThinkPad_T470s_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470s/ThinkPad_T470s_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470s/ThinkPad_T470s_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T470s/ThinkPad_T470s_CT1_05.png
-KTH-0393,Windows laptops & 2-in-1s,Lenovo ThinkPad T480 Core i5 8th Gen 16GB RAM 256GB SSD,380000,,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
+KTH-0393,Windows laptops & 2-in-1s,Lenovo ThinkPad T480 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_05.png
-KTH-0394,Windows laptops & 2-in-1s,Lenovo ThinkPad T480 Core i5 8th Gen 16GB RAM 256GB SSD Touchscreen,420000,,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
+KTH-0394,Windows laptops & 2-in-1s,Lenovo ThinkPad T480 Core i5 8th Gen 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_05.png
-KTH-0395,Windows laptops & 2-in-1s,Lenovo ThinkPad T480 Core i7 8th Gen 16GB RAM 256GB SSD,400000,,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
+KTH-0395,Windows laptops & 2-in-1s,Lenovo ThinkPad T480 Core i7 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-8550U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480/ThinkPad_T480_CT1_05.png
-KTH-0396,Windows laptops & 2-in-1s,Lenovo ThinkPad T480s Core i5 8th Gen 16GB RAM 256GB SSD,400000,,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
+KTH-0396,Windows laptops & 2-in-1s,Lenovo ThinkPad T480s Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480s/ThinkPad_T480s_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480s/ThinkPad_T480s_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480s/ThinkPad_T480s_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480s/ThinkPad_T480s_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480s/ThinkPad_T480s_CT1_05.png
-KTH-0397,Windows laptops & 2-in-1s,Lenovo ThinkPad T490 Core i5 10th Gen 16GB RAM 256GB SSD,420000,,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
+KTH-0397,Windows laptops & 2-in-1s,Lenovo ThinkPad T490 Core i5 10th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-10210U) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_05.png
-KTH-0398,Windows laptops & 2-in-1s,Lenovo ThinkPad T490 Core i5 8th Gen 16GB RAM 512GB SSD Touchscreen,480000,,,"Processor: Intel Core i5 (i5-8365U) 8th Gen
+KTH-0398,Windows laptops & 2-in-1s,Lenovo ThinkPad T490 Core i5 8th Gen 16GB RAM 512GB SSD Touchscreen,480000,featured,,"Processor: Intel Core i5 (i5-8365U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: Yes
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/ThinkPad_T490_CT1_05.png
-KTH-0399,Windows laptops & 2-in-1s,Lenovo ThinkPad T490s Core i5 8th Gen 16GB RAM 256GB SSD,420000,,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
+KTH-0399,Windows laptops & 2-in-1s,Lenovo ThinkPad T490s Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8265U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_05.png
-KTH-0400,Windows laptops & 2-in-1s,Lenovo ThinkPad T490s Core i5 8th Gen 8GB RAM 256GB SSD,380000,,,"Processor: Intel Core i5 (i5-8365U) 8th Gen
+KTH-0400,Windows laptops & 2-in-1s,Lenovo ThinkPad T490s Core i5 8th Gen 8GB RAM 256GB SSD,380000,featured,,"Processor: Intel Core i5 (i5-8365U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_05.png
-KTH-0401,Windows laptops & 2-in-1s,Lenovo ThinkPad T490s Core i7 8th Gen 8GB RAM 256GB SSD,380000,,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
+KTH-0401,Windows laptops & 2-in-1s,Lenovo ThinkPad T490s Core i7 8th Gen 8GB RAM 256GB SSD,380000,featured,,"Processor: Intel Core i7 (i7-8665U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490s/ThinkPad_T490s_CT1_05.png
-KTH-0402,Windows laptops & 2-in-1s,Lenovo ThinkPad T495s Ryzen 5 8GB RAM 256GB SSD,300000,,,"Processor: Ryzen 5 (Ryzen 5 3500U)
+KTH-0402,Windows laptops & 2-in-1s,Lenovo ThinkPad T495s Ryzen 5 8GB RAM 256GB SSD,,ask,,"Processor: Ryzen 5 (Ryzen 5 3500U)
 RAM: 8GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T495s/ThinkPad_T495s_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T495s/ThinkPad_T495s_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T495s/ThinkPad_T495s_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T495s/ThinkPad_T495s_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T495s/ThinkPad_T495s_CT1_05.png
-KTH-0403,Windows laptops & 2-in-1s,Lenovo ThinkPad T580 Core i5 8th Gen 16GB RAM 256GB SSD,400000,,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
+KTH-0403,Windows laptops & 2-in-1s,Lenovo ThinkPad T580 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T580/ThinkPad_T580_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T580/ThinkPad_T580_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T580/ThinkPad_T580_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T580/ThinkPad_T580_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T580/ThinkPad_T580_CT1_05.png
-KTH-0404,Windows laptops & 2-in-1s,Lenovo ThinkPad T580 Core i5 8th Gen 8GB RAM 256GB SSD,370000,,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
+KTH-0404,Windows laptops & 2-in-1s,Lenovo ThinkPad T580 Core i5 8th Gen 8GB RAM 256GB SSD,370000,featured,,"Processor: Intel Core i5 (i5-8250U) 8th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -2793,28 +2793,28 @@ RAM: 16GB
 Storage: 256GB SSD
 Features: backlit keyboard
 Condition: UK used",
-KTH-0406,Windows laptops & 2-in-1s,Lenovo ThinkPad X1 Carbon Gen 5 Core i7 7th Gen 8GB RAM 256GB SSD,420000,,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
+KTH-0406,Windows laptops & 2-in-1s,Lenovo ThinkPad X1 Carbon Gen 5 Core i7 7th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 (i7-7600U) 7th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 13.5"" 2560 x 1440
 Touchscreen: No
 Features: backlit keyboard
 Condition: UK used",
-KTH-0407,Windows laptops & 2-in-1s,Lenovo ThinkPad X1 Carbon Gen 6 Core i5 6th Gen 8GB RAM 256GB SSD,420000,,,"Processor: Intel Core i5 6th Gen
+KTH-0407,Windows laptops & 2-in-1s,Lenovo ThinkPad X1 Carbon Gen 6 Core i5 6th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 2560 x 1440
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_05.png
-KTH-0408,Windows laptops & 2-in-1s,Lenovo ThinkPad X1 Carbon Gen 6 Core i5 8th Gen 16GB RAM 256GB SSD,400000,,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
+KTH-0408,Windows laptops & 2-in-1s,Lenovo ThinkPad X1 Carbon Gen 6 Core i5 8th Gen 16GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 (i5-8350U) 8th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 13"" 1920 x 1080
 Touchscreen: No
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_6th_Gen/ThinkPad_X1_Carbon_6th_Gen_CT1_05.png
-KTH-0409,Windows laptops & 2-in-1s,Lenovo ThinkPad X1 Carbon Gen 7 Core i5 8th Gen 16GB RAM 512GB SSD,440000,,,"Processor: Intel Core i5 (i5-8365U) 8th Gen
+KTH-0409,Windows laptops & 2-in-1s,Lenovo ThinkPad X1 Carbon Gen 7 Core i5 8th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-8365U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 1920 x 1080
@@ -2855,13 +2855,13 @@ Display: 12.5"" 1920 x 1080
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard, fingerprint reader
 Condition: UK used",
-KTH-0415,Windows laptops & 2-in-1s,Lenovo V14 G4 Ryzen 5 16GB RAM 256GB SSD,370000,,,"Processor: Ryzen 5 (Ryzen 5 5500U)
+KTH-0415,Windows laptops & 2-in-1s,Lenovo V14 G4 Ryzen 5 16GB RAM 256GB SSD,,ask,,"Processor: Ryzen 5 (Ryzen 5 5500U)
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
 Touchscreen: No
 Condition: UK used",
-KTH-0416,Windows laptops & 2-in-1s,Lenovo V15 G4 Ryzen 3 16GB RAM 256GB SSD,300000,,,"Processor: Ryzen 3 (Ryzen 3 7320U)
+KTH-0416,Windows laptops & 2-in-1s,Lenovo V15 G4 Ryzen 3 16GB RAM 256GB SSD,,ask,,"Processor: Ryzen 3 (Ryzen 3 7320U)
 RAM: 16GB
 Storage: 256GB SSD
 Display: 14"" 1920 x 1080
@@ -2879,7 +2879,7 @@ Storage: 512GB SSD
 Display: 14""
 Graphics: NVIDIA GTX 1650
 Condition: UK used",
-KTH-0419,Windows laptops & 2-in-1s,Microsoft Surface Book 1 Core i5 6th Gen 8GB RAM 128GB SSD,300000,,,"Processor: Intel Core i5 (i5-6300U) 6th Gen
+KTH-0419,Windows laptops & 2-in-1s,Microsoft Surface Book 1 Core i5 6th Gen 8GB RAM 128GB SSD,,ask,,"Processor: Intel Core i5 (i5-6300U) 6th Gen
 RAM: 8GB
 Storage: 128GB SSD
 Display: 13"" 3000 x 2000
@@ -2892,7 +2892,7 @@ Display: 13.5"" 3000 x 2000
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0421,Windows laptops & 2-in-1s,Microsoft Surface Book 2 Core i7 8th Gen GTX 1050 16GB RAM 512GB SSD,540000,,,"Processor: Intel Core i7 (i7-8650U) 8th Gen
+KTH-0421,Windows laptops & 2-in-1s,Microsoft Surface Book 2 Core i7 8th Gen GTX 1050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-8650U) 8th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13"" 3000 x 2000
@@ -2932,7 +2932,7 @@ Storage: 512GB SSD
 Display: 13.5""
 Touchscreen: Yes
 Condition: UK used",
-KTH-0427,Windows laptops & 2-in-1s,Microsoft Surface Laptop Go Core i5 10th Gen 16GB RAM 256GB SSD Touchscreen,500000,,,"Processor: Intel Core i5 (i5-1035G1) 10th Gen
+KTH-0427,Windows laptops & 2-in-1s,Microsoft Surface Laptop Go Core i5 10th Gen 16GB RAM 256GB SSD Touchscreen,,ask,,"Processor: Intel Core i5 (i5-1035G1) 10th Gen
 RAM: 16GB
 Storage: 256GB SSD
 Display: 12"" 1536 x 1024
@@ -2954,7 +2954,7 @@ Touchscreen: Yes
 Graphics: NVIDIA RTX 3050 Ti
 Features: backlit keyboard, face unlock
 Condition: UK used",
-KTH-0430,Windows laptops & 2-in-1s,Microsoft Surface Pro 3 Core i5 4th Gen 4GB RAM 128GB SSD,240000,,,"Processor: Intel Core i5 (i5-4300U) 4th Gen
+KTH-0430,Windows laptops & 2-in-1s,Microsoft Surface Pro 3 Core i5 4th Gen 4GB RAM 128GB SSD,,ask,,"Processor: Intel Core i5 (i5-4300U) 4th Gen
 RAM: 4GB
 Storage: 128GB SSD
 Display: 12"" 2160 x 1440
@@ -2966,7 +2966,7 @@ Storage: 256GB SSD
 Touchscreen: Yes, converts to tablet
 Features: face unlock
 Condition: UK used",
-KTH-0432,Windows laptops & 2-in-1s,Microsoft Surface Pro 4 Core i5 6th Gen 8GB RAM 256GB SSD,360000,,,"Processor: Intel Core i5 6th Gen
+KTH-0432,Windows laptops & 2-in-1s,Microsoft Surface Pro 4 Core i5 6th Gen 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 6th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 12"" 2733 x 1824
@@ -3006,13 +3006,13 @@ Display: 12"" 2734 x 1824
 Touchscreen: Yes, converts to tablet
 Features: backlit keyboard
 Condition: UK used",
-KTH-0438,Windows laptops & 2-in-1s,Samsung Galaxy Book3 360 Core i7 13th Gen 16GB RAM 512GB SSD,1900000,,,"Processor: Intel Core i7 13th Gen
+KTH-0438,Windows laptops & 2-in-1s,Samsung Galaxy Book3 360 Core i7 13th Gen 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 13th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 13.3""
 Touchscreen: Yes, converts to tablet
 Condition: Brand new",
-KTH-0439,Windows laptops & 2-in-1s,Toshiba Satellite Core i7 12GB RAM 256GB SSD,255000,,,"Processor: Intel Core i7
+KTH-0439,Windows laptops & 2-in-1s,Toshiba Satellite Core i7 12GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7
 RAM: 12GB
 Storage: 256GB SSD
 Features: backlit keyboard
@@ -3052,7 +3052,7 @@ Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 2060
 Condition: UK used",
-KTH-0445,Gaming laptops,ASUS TUF Dash F15 Core i7 11th Gen RTX 3060 16GB RAM 512GB SSD,1250000,,,"Processor: Intel Core i7 (i7-11370H) 11th Gen
+KTH-0445,Gaming laptops,ASUS TUF Dash F15 Core i7 11th Gen RTX 3060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-11370H) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15.6"" 1920 x 1080
@@ -3060,7 +3060,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3060
 Features: backlit keyboard
 Condition: UK used",
-KTH-0446,Gaming laptops,ASUS TUF Gaming A15 Ryzen 5 8GB RAM 512GB SSD,1050000,,,"Processor: Ryzen 5
+KTH-0446,Gaming laptops,ASUS TUF Gaming A15 Ryzen 5 8GB RAM 512GB SSD,,ask,,"Processor: Ryzen 5
 RAM: 8GB
 Storage: 512GB SSD
 Display: 15.6"" 1920 x 1080
@@ -3086,7 +3086,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 4060
 Features: backlit keyboard
 Condition: Brand new",
-KTH-0450,Gaming laptops,ASUS TUF Gaming F15 Core i5 10th Gen GTX 1650 8GB RAM 512GB SSD,770000,,,"Processor: Intel Core i5 (i5-10300H) 10th Gen
+KTH-0450,Gaming laptops,ASUS TUF Gaming F15 Core i5 10th Gen GTX 1650 8GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-10300H) 10th Gen
 RAM: 8GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3101,7 +3101,7 @@ Display: 15""
 Graphics: NVIDIA GTX 1650 Ti
 Features: backlit keyboard
 Condition: UK used",
-KTH-0452,Gaming laptops,ASUS TUF Gaming F15 Core i5 11th Gen RTX 3050 16GB RAM 512GB SSD,970000,,,"Processor: Intel Core i5 (i5-11400H) 11th Gen
+KTH-0452,Gaming laptops,ASUS TUF Gaming F15 Core i5 11th Gen RTX 3050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-11400H) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1200
@@ -3115,7 +3115,7 @@ Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 3050
 Condition: Open box",
-KTH-0454,Gaming laptops,ASUS TUF Gaming F17 Core i5 11th Gen RTX 2050 16GB RAM 512GB SSD,1020000,,,"Processor: Intel Core i5 11th Gen
+KTH-0454,Gaming laptops,ASUS TUF Gaming F17 Core i5 11th Gen RTX 2050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Touchscreen: No
@@ -3133,7 +3133,7 @@ Storage: 512GB SSD
 Display: 16""
 Graphics: NVIDIA RTX 4050
 Condition: UK used",
-KTH-0457,Gaming laptops,Acer Nitro 5 Core i5 10th Gen RTX 3050 16GB RAM 512GB SSD,1090000,,,"Processor: Intel Core i5 10th Gen
+KTH-0457,Gaming laptops,Acer Nitro 5 Core i5 10th Gen RTX 3050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3141,7 +3141,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3050
 Features: backlit keyboard
 Condition: UK used",
-KTH-0458,Gaming laptops,Acer Nitro 5 Core i5 11th Gen GTX 1650 16GB RAM 512GB SSD,920000,,,"Processor: Intel Core i5 11th Gen
+KTH-0458,Gaming laptops,Acer Nitro 5 Core i5 11th Gen GTX 1650 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3149,7 +3149,7 @@ Touchscreen: No
 Graphics: NVIDIA GTX 1650
 Features: backlit keyboard
 Condition: UK used",
-KTH-0459,Gaming laptops,Acer Nitro 5 Core i5 11th Gen RTX 3050 16GB RAM 512GB SSD,1020000,,,"Processor: Intel Core i5 11th Gen
+KTH-0459,Gaming laptops,Acer Nitro 5 Core i5 11th Gen RTX 3050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 17"" 1920 x 1080
@@ -3157,7 +3157,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3050
 Features: backlit keyboard
 Condition: UK used",
-KTH-0460,Gaming laptops,Acer Nitro 5 Core i5 12th Gen RTX 3050 16GB RAM 512GB SSD,1120000,,,"Processor: Intel Core i5 12th Gen
+KTH-0460,Gaming laptops,Acer Nitro 5 Core i5 12th Gen RTX 3050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3165,14 +3165,14 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3050
 Features: backlit keyboard
 Condition: UK used",
-KTH-0461,Gaming laptops,Acer Nitro 5 Core i5 12th Gen RTX 4050 16GB RAM 512GB SSD,1350000,,,"Processor: Intel Core i5 12th Gen
+KTH-0461,Gaming laptops,Acer Nitro 5 Core i5 12th Gen RTX 4050 16GB RAM 512GB SSD,1350000,new,,"Processor: Intel Core i5 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 4050
 Features: backlit keyboard
 Condition: UK used",
-KTH-0462,Gaming laptops,Acer Nitro 5 Core i5 12th Gen RTX 4060 16GB RAM 512GB SSD,1570000,,,"Processor: Intel Core i5 (i5-12450H) 12th Gen
+KTH-0462,Gaming laptops,Acer Nitro 5 Core i5 12th Gen RTX 4060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-12450H) 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3191,7 +3191,7 @@ RAM: 16GB
 Storage: 256GB SSD
 Graphics: NVIDIA RTX 3060
 Condition: UK used",
-KTH-0465,Gaming laptops,Acer Predator Core i7 10th Gen RTX 2070 16GB RAM 512GB SSD,1470000,,,"Processor: Intel Core i7 10th Gen
+KTH-0465,Gaming laptops,Acer Predator Core i7 10th Gen RTX 2070 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3199,7 +3199,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 2070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0466,Gaming laptops,Acer Predator Core i7 13th Gen RTX 4060 16GB RAM 1TB SSD,1720000,,,"Processor: Intel Core i7 (i7-13700HX) 13th Gen
+KTH-0466,Gaming laptops,Acer Predator Core i7 13th Gen RTX 4060 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 (i7-13700HX) 13th Gen
 RAM: 16GB
 Storage: 1TB SSD
 Display: 15"" 1920 x 1080
@@ -3212,13 +3212,13 @@ RAM: 16GB
 Storage: 512GB SSD
 Graphics: NVIDIA RTX 2060
 Condition: UK used",
-KTH-0468,Gaming laptops,Acer Predator Helios 15 Core i7 13th Gen RTX 4060 16GB RAM 1TB SSD,1720000,,,"Processor: Intel Core i7 13th Gen
+KTH-0468,Gaming laptops,Acer Predator Helios 15 Core i7 13th Gen RTX 4060 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 13th Gen
 RAM: 16GB
 Storage: 1TB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 4060
 Condition: UK used",
-KTH-0469,Gaming laptops,Acer Predator Helios 300 Core i5 10th Gen RTX 2070 8GB RAM 256GB SSD,1170000,,,"Processor: Intel Core i5 10th Gen
+KTH-0469,Gaming laptops,Acer Predator Helios 300 Core i5 10th Gen RTX 2070 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -3226,7 +3226,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 2070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0470,Gaming laptops,Acer Predator Helios 300 Core i7 10th Gen RTX 2070 8GB RAM 256GB SSD,1320000,,,"Processor: Intel Core i7 10th Gen
+KTH-0470,Gaming laptops,Acer Predator Helios 300 Core i7 10th Gen RTX 2070 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i7 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15"" 1920 x 1080
@@ -3234,7 +3234,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 2070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0471,Gaming laptops,Alienware m15 R3 Core i7 10th Gen RTX 2070 Super 16GB RAM 512GB SSD,1500000,,,"Processor: Intel Core i7 10th Gen
+KTH-0471,Gaming laptops,Alienware m15 R3 Core i7 10th Gen RTX 2070 Super 16GB RAM 512GB SSD,1500000,new,,"Processor: Intel Core i7 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15.6""
@@ -3254,7 +3254,7 @@ Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 3070
 Condition: UK used",
-KTH-0474,Gaming laptops,Alienware m15 R5 Ryzen Edition Ryzen 7 RTX 3060 32GB RAM 512GB SSD,1520000,,,"Processor: Ryzen 7
+KTH-0474,Gaming laptops,Alienware m15 R5 Ryzen Edition Ryzen 7 RTX 3060 32GB RAM 512GB SSD,,ask,,"Processor: Ryzen 7
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3262,7 +3262,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3060
 Features: backlit keyboard
 Condition: Open box",
-KTH-0475,Gaming laptops,Alienware m15 R5 Ryzen Edition Ryzen 7 RTX 3070 32GB RAM 512GB SSD,1870000,,,"Processor: Ryzen 7
+KTH-0475,Gaming laptops,Alienware m15 R5 Ryzen Edition Ryzen 7 RTX 3070 32GB RAM 512GB SSD,,ask,,"Processor: Ryzen 7
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3270,7 +3270,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0476,Gaming laptops,Alienware m15 R6 Core i7 11th Gen RTX 3070 16GB RAM 1TB SSD,1820000,,,"Processor: Intel Core i7 (i7-11800H) 11th Gen
+KTH-0476,Gaming laptops,Alienware m15 R6 Core i7 11th Gen RTX 3070 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 (i7-11800H) 11th Gen
 RAM: 16GB
 Storage: 1TB SSD
 Display: 15"" 1920 x 1200
@@ -3316,7 +3316,7 @@ Display: 16"" 2560 x 1600
 Graphics: NVIDIA RTX 4070
 Features: backlit keyboard
 Condition: Open box",
-KTH-0483,Gaming laptops,Alienware m17 R3 Core i7 10th Gen RTX 2070 32GB RAM 1TB SSD,1520000,,,"Processor: Intel Core i7 10th Gen
+KTH-0483,Gaming laptops,Alienware m17 R3 Core i7 10th Gen RTX 2070 32GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 10th Gen
 RAM: 32GB
 Storage: 1TB SSD
 Display: 17"" 1920 x 1080
@@ -3324,32 +3324,32 @@ Touchscreen: No
 Graphics: NVIDIA RTX 2070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0484,Gaming laptops,Alienware m18 R2 Core i9 14th Gen RTX 4070 32GB RAM 1TB SSD,3850000,,,"Processor: Intel Core i9 14th Gen
+KTH-0484,Gaming laptops,Alienware m18 R2 Core i9 14th Gen RTX 4070 32GB RAM 1TB SSD,,ask,,"Processor: Intel Core i9 14th Gen
 RAM: 32GB
 Storage: 1TB SSD
 Display: 18"" 2560 x 1600
 Graphics: NVIDIA RTX 4070
 Condition: Brand new",
-KTH-0485,Gaming laptops,Alienware m18 R2 Core i9 14th Gen RTX 4070 32GB RAM 2TB SSD,4200000,,,"Processor: Intel Core i9 14th Gen
+KTH-0485,Gaming laptops,Alienware m18 R2 Core i9 14th Gen RTX 4070 32GB RAM 2TB SSD,,ask,,"Processor: Intel Core i9 14th Gen
 RAM: 32GB
 Storage: 2TB SSD
 Display: 18"" 2560 x 1600
 Graphics: NVIDIA RTX 4070
 Condition: Brand new",
-KTH-0486,Gaming laptops,Alienware m18 R2 Core i9 14th Gen RTX 4070 64GB RAM 4TB SSD,4700000,,,"Processor: Intel Core i9 14th Gen
+KTH-0486,Gaming laptops,Alienware m18 R2 Core i9 14th Gen RTX 4070 64GB RAM 4TB SSD,,ask,,"Processor: Intel Core i9 14th Gen
 RAM: 64GB
 Storage: 4TB SSD
 Display: 18"" 2560 x 1600
 Graphics: NVIDIA RTX 4070
 Condition: Brand new",
-KTH-0487,Gaming laptops,Alienware m18 R2 Core i9 14th Gen RTX 4090 64GB RAM 2TB SSD,7620000,,,"Processor: Intel Core i9 (i9-14900HX) 14th Gen
+KTH-0487,Gaming laptops,Alienware m18 R2 Core i9 14th Gen RTX 4090 64GB RAM 2TB SSD,,ask,,"Processor: Intel Core i9 (i9-14900HX) 14th Gen
 RAM: 64GB
 Storage: 2TB SSD
 Display: 18"" 2560 x 1600
 Graphics: NVIDIA RTX 4090
 Features: backlit keyboard, face unlock
 Condition: Brand new",
-KTH-0488,Gaming laptops,Alienware x14 R2 Core i7 13th Gen RTX 4050 16GB RAM 512GB SSD,1720000,,,"Processor: Intel Core i7 (i7-13620H) 13th Gen
+KTH-0488,Gaming laptops,Alienware x14 R2 Core i7 13th Gen RTX 4050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-13620H) 13th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 2560 x 1600
@@ -3364,7 +3364,7 @@ Display: 15.6""
 Graphics: NVIDIA RTX 3070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0490,Gaming laptops,Dell G15 5510 Core i5 10th Gen GTX 1650 8GB RAM 256GB SSD,1020000,,,"Processor: Intel Core i5 10th Gen
+KTH-0490,Gaming laptops,Dell G15 5510 Core i5 10th Gen GTX 1650 8GB RAM 256GB SSD,,ask,,"Processor: Intel Core i5 10th Gen
 RAM: 8GB
 Storage: 256GB SSD
 Display: 15.6"" 1920 x 1080
@@ -3372,7 +3372,7 @@ Touchscreen: No
 Graphics: NVIDIA GTX 1650
 Features: backlit keyboard
 Condition: Open box",
-KTH-0491,Gaming laptops,Dell G15 5511 Core i7 11th Gen RTX 3050 Ti 16GB RAM 512GB SSD,1070000,,,"Processor: Intel Core i7 (i7-11800H) 11th Gen
+KTH-0491,Gaming laptops,Dell G15 5511 Core i7 11th Gen RTX 3050 Ti 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-11800H) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 14"" 1920 x 1080
@@ -3380,7 +3380,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3050 Ti
 Features: backlit keyboard
 Condition: UK used",
-KTH-0492,Gaming laptops,Dell G15 5515 Ryzen 5 RTX 3050 16GB RAM 512GB SSD,970000,,,"Processor: Ryzen 5 (Ryzen 5 5600H)
+KTH-0492,Gaming laptops,Dell G15 5515 Ryzen 5 RTX 3050 16GB RAM 512GB SSD,,ask,,"Processor: Ryzen 5 (Ryzen 5 5600H)
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3388,7 +3388,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3050
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0493,Gaming laptops,Dell G15 Core i7 12th Gen RTX 3070 Ti 32GB RAM 1TB SSD,1970000,,,"Processor: Intel Core i7 (i7-12700H) 12th Gen
+KTH-0493,Gaming laptops,Dell G15 Core i7 12th Gen RTX 3070 Ti 32GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 (i7-12700H) 12th Gen
 RAM: 32GB
 Storage: 1TB SSD
 Display: 15.6"" 2560 x 1440
@@ -3407,7 +3407,7 @@ Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA GTX 1660 Ti
 Condition: UK used",
-KTH-0496,Gaming laptops,Dell G5 5500 Core i5 10th Gen GTX 1650 16GB RAM 512GB SSD,840000,,,"Processor: Intel Core i5 10th Gen
+KTH-0496,Gaming laptops,Dell G5 5500 Core i5 10th Gen GTX 1650 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3422,7 +3422,7 @@ Display: 15.6""
 Graphics: NVIDIA RTX 2070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0498,Gaming laptops,Dell G7 7588 Core i7 8th Gen GTX 1060 16GB RAM 1TB SSD,870000,,,"Processor: Intel Core i7 8th Gen
+KTH-0498,Gaming laptops,Dell G7 7588 Core i7 8th Gen GTX 1060 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 8th Gen
 RAM: 16GB
 Storage: 1TB SSD
 Display: 15.6"" 1920 x 1080
@@ -3430,7 +3430,7 @@ Touchscreen: No
 Graphics: NVIDIA GTX 1060
 Features: backlit keyboard
 Condition: UK used",
-KTH-0499,Gaming laptops,HP Omen 15 Core i7 10th Gen RTX 2060 16GB RAM 512GB SSD,1120000,,,"Processor: Intel Core i7 (i7-10750H) 10th Gen
+KTH-0499,Gaming laptops,HP Omen 15 Core i7 10th Gen RTX 2060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10750H) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3466,7 +3466,7 @@ Storage: 1TB SSD
 Display: 16""
 Graphics: NVIDIA RTX 4060
 Condition: UK used",
-KTH-0504,Gaming laptops,HP Pavilion Gaming 15 Core i5 9th Gen GTX 1650 16GB RAM 512GB SSD,820000,,,"Processor: Intel Core i5 (i5-9300H) 9th Gen
+KTH-0504,Gaming laptops,HP Pavilion Gaming 15 Core i5 9th Gen GTX 1650 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-9300H) 9th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15.6"" 1920 x 1080
@@ -3474,7 +3474,7 @@ Touchscreen: No
 Graphics: NVIDIA GTX 1650
 Features: backlit keyboard
 Condition: UK used",
-KTH-0505,Gaming laptops,HP Victus 15 Core i5 12th Gen RTX 3050 32GB RAM 512GB SSD,1000000,,,"Processor: Intel Core i5 (i5-12500H) 12th Gen
+KTH-0505,Gaming laptops,HP Victus 15 Core i5 12th Gen RTX 3050 32GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-12500H) 12th Gen
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3501,7 +3501,7 @@ Display: 15.6""
 Graphics: NVIDIA RTX 3050
 Features: backlit keyboard
 Condition: UK used",
-KTH-0509,Gaming laptops,HP Victus 15 Ryzen 5 RTX 2050 16GB RAM 512GB SSD,1020000,,,"Processor: Ryzen 5 (Ryzen 5 7535HS)
+KTH-0509,Gaming laptops,HP Victus 15 Ryzen 5 RTX 2050 16GB RAM 512GB SSD,,ask,,"Processor: Ryzen 5 (Ryzen 5 7535HS)
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3509,7 +3509,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 2050
 Features: backlit keyboard
 Condition: UK used",
-KTH-0510,Gaming laptops,HP Victus 15 Ryzen 5 RTX 3050 16GB RAM 512GB SSD,970000,,,"Processor: Ryzen 5 (Ryzen 5 5600H)
+KTH-0510,Gaming laptops,HP Victus 15 Ryzen 5 RTX 3050 16GB RAM 512GB SSD,,ask,,"Processor: Ryzen 5 (Ryzen 5 5600H)
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3517,7 +3517,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3050
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0511,Gaming laptops,HP Victus 15 Ryzen 5 RTX 3050 32GB RAM 512GB SSD,970000,,,"Processor: Ryzen 5 (Ryzen 5 5600H)
+KTH-0511,Gaming laptops,HP Victus 15 Ryzen 5 RTX 3050 32GB RAM 512GB SSD,,ask,,"Processor: Ryzen 5 (Ryzen 5 5600H)
 RAM: 32GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3525,7 +3525,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3050
 Features: backlit keyboard, number pad
 Condition: UK used",
-KTH-0512,Gaming laptops,Lenovo Legion 5 Core i7 11th Gen RTX 3070 16GB RAM 512GB SSD,1620000,,,"Processor: Intel Core i7 (i7-11800H) 11th Gen
+KTH-0512,Gaming laptops,Lenovo Legion 5 Core i7 11th Gen RTX 3070 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-11800H) 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3540,7 +3540,7 @@ Display: 15""
 Graphics: NVIDIA RTX 4060
 Features: backlit keyboard
 Condition: UK used",
-KTH-0514,Gaming laptops,Lenovo Legion 5 Ryzen 7 RTX 3070 16GB RAM 512GB SSD,1620000,,,"Processor: Ryzen 7 (Ryzen 7 5800H)
+KTH-0514,Gaming laptops,Lenovo Legion 5 Ryzen 7 RTX 3070 16GB RAM 512GB SSD,,ask,,"Processor: Ryzen 7 (Ryzen 7 5800H)
 RAM: 16GB
 Storage: 512GB SSD
 Display: 17.3"" 1920 x 1080
@@ -3548,7 +3548,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 3070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0515,Gaming laptops,Lenovo Legion Pro 5 Core i7 13th Gen RTX 4060 16GB RAM 1TB SSD,1570000,,,"Processor: Intel Core i7 13th Gen
+KTH-0515,Gaming laptops,Lenovo Legion Pro 5 Core i7 13th Gen RTX 4060 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 13th Gen
 RAM: 16GB
 Storage: 1TB SSD
 Graphics: NVIDIA RTX 4060
@@ -3558,7 +3558,7 @@ RAM: 32GB
 Storage: 1TB SSD
 Graphics: NVIDIA RTX 5070 Ti
 Condition: UK used",
-KTH-0517,Gaming laptops,Lenovo Legion Slim 5 Core i5 13th Gen RTX 4050 16GB RAM 512GB SSD,1520000,,,"Processor: Intel Core i5 (i5-13500H) 13th Gen
+KTH-0517,Gaming laptops,Lenovo Legion Slim 5 Core i5 13th Gen RTX 4050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 (i5-13500H) 13th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3566,7 +3566,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 4050
 Features: backlit keyboard
 Condition: Open box",https://psref.lenovo.com/syspool/Sys/Image/Legion/Legion_Slim_5_16IRH8/Legion_Slim_5_16IRH8_CT1_01.png|https://psref.lenovo.com/syspool/Sys/Image/Legion/Legion_Slim_5_16IRH8/Legion_Slim_5_16IRH8_CT1_02.png|https://psref.lenovo.com/syspool/Sys/Image/Legion/Legion_Slim_5_16IRH8/Legion_Slim_5_16IRH8_CT1_03.png|https://psref.lenovo.com/syspool/Sys/Image/Legion/Legion_Slim_5_16IRH8/Legion_Slim_5_16IRH8_CT1_04.png|https://psref.lenovo.com/syspool/Sys/Image/Legion/Legion_Slim_5_16IRH8/Legion_Slim_5_16IRH8_CT1_05.png
-KTH-0518,Gaming laptops,Lenovo Legion Y530 Core i5 8th Gen RTX 2060 16GB RAM 128GB SSD,670000,,,"Processor: Intel Core i5 8th Gen
+KTH-0518,Gaming laptops,Lenovo Legion Y530 Core i5 8th Gen RTX 2060 16GB RAM 128GB SSD,,ask,,"Processor: Intel Core i5 8th Gen
 RAM: 16GB
 Storage: 128GB SSD
 Display: 15""
@@ -3580,7 +3580,7 @@ Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA GTX 1660 Ti
 Condition: UK used",
-KTH-0520,Gaming laptops,MSI Cyborg 14 Core i7 13th Gen RTX 4060 16GB RAM 1TB SSD,1870000,,,"Processor: Intel Core i7 (i7-13620H) 13th Gen
+KTH-0520,Gaming laptops,MSI Cyborg 14 Core i7 13th Gen RTX 4060 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 (i7-13620H) 13th Gen
 RAM: 16GB
 Storage: 1TB SSD
 Display: 15"" 1920 x 1080
@@ -3595,13 +3595,13 @@ Display: 14""
 Graphics: NVIDIA RTX 4060
 Features: backlit keyboard
 Condition: UK used",
-KTH-0522,Gaming laptops,MSI Cyborg 15 Core i5 12th Gen RTX 2050 8GB RAM 512GB SSD,870000,,,"Processor: Intel Core i5 12th Gen
+KTH-0522,Gaming laptops,MSI Cyborg 15 Core i5 12th Gen RTX 2050 8GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 12th Gen
 RAM: 8GB
 Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 2050
 Condition: UK used",
-KTH-0523,Gaming laptops,MSI Cyborg 15 Core i7 12th Gen RTX 4060 16GB RAM 512GB SSD,1670000,,,"Processor: Intel Core i7 (i7-12650H) 12th Gen
+KTH-0523,Gaming laptops,MSI Cyborg 15 Core i7 12th Gen RTX 4060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-12650H) 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3609,13 +3609,13 @@ Touchscreen: No
 Graphics: NVIDIA RTX 4060
 Features: backlit keyboard
 Condition: UK used",
-KTH-0524,Gaming laptops,MSI Cyborg 15 Core i7 13th Gen RTX 4060 16GB RAM 512GB SSD,1770000,,,"Processor: Intel Core i7 13th Gen
+KTH-0524,Gaming laptops,MSI Cyborg 15 Core i7 13th Gen RTX 4060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 13th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 4060
 Condition: UK used",
-KTH-0525,Gaming laptops,MSI GE66 Raider Core i7 RTX 2070 16GB RAM 1TB SSD,1320000,,,"Processor: Intel Core i7
+KTH-0525,Gaming laptops,MSI GE66 Raider Core i7 RTX 2070 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7
 RAM: 16GB
 Storage: 1TB SSD
 Display: 15"" 1920 x 1080
@@ -3623,7 +3623,7 @@ Touchscreen: No
 Graphics: NVIDIA RTX 2070
 Features: backlit keyboard
 Condition: UK used",
-KTH-0526,Gaming laptops,MSI GP65 Leopard Core i7 10th Gen RTX 2070 16GB RAM 512GB SSD,1370000,,,"Processor: Intel Core i7 (i7-10750H) 10th Gen
+KTH-0526,Gaming laptops,MSI GP65 Leopard Core i7 10th Gen RTX 2070 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-10750H) 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15"" 1920 x 1080
@@ -3637,7 +3637,7 @@ Storage: 512GB SSD
 Display: 17.3""
 Graphics: NVIDIA RTX 2070
 Condition: UK used",
-KTH-0528,Gaming laptops,MSI GP75 Leopard Core i7 RTX 2070 32GB RAM 1TB SSD,1570000,,,"Processor: Intel Core i7
+KTH-0528,Gaming laptops,MSI GP75 Leopard Core i7 RTX 2070 32GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7
 RAM: 32GB
 Storage: 1TB SSD
 Display: 17"" 1920 x 1080
@@ -3652,7 +3652,7 @@ Display: 15""
 Graphics: NVIDIA RTX 3070 Ti
 Features: backlit keyboard, fingerprint reader, face unlock
 Condition: UK used",
-KTH-0530,Gaming laptops,MSI GS75 Stealth Core i7 RTX 2080 32GB RAM 1TB SSD,1520000,,,"Processor: Intel Core i7
+KTH-0530,Gaming laptops,MSI GS75 Stealth Core i7 RTX 2080 32GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7
 RAM: 32GB
 Storage: 1TB SSD
 Display: 17"" 1920 x 1080
@@ -3660,19 +3660,19 @@ Touchscreen: No
 Graphics: NVIDIA RTX 2080
 Features: backlit keyboard
 Condition: UK used",
-KTH-0531,Gaming laptops,MSI Katana 15 Core i7 12th Gen RTX 4060 16GB RAM 512GB SSD,1520000,,,"Processor: Intel Core i7 12th Gen
+KTH-0531,Gaming laptops,MSI Katana 15 Core i7 12th Gen RTX 4060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 4060
 Condition: UK used",
-KTH-0532,Gaming laptops,MSI Katana 17 Core i7 12th Gen RTX 4050 16GB RAM 512GB SSD,1570000,,,"Processor: Intel Core i7 12th Gen
+KTH-0532,Gaming laptops,MSI Katana 17 Core i7 12th Gen RTX 4050 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 1920 x 1080
 Graphics: NVIDIA RTX 4050
 Condition: UK used",
-KTH-0533,Gaming laptops,MSI Katana 17 Intel Core RTX 4070 16GB RAM 1TB SSD,2070000,,,"Processor: Intel Core
+KTH-0533,Gaming laptops,MSI Katana 17 Intel Core RTX 4070 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core
 RAM: 16GB
 Storage: 1TB SSD
 Display: 17""
@@ -3685,12 +3685,12 @@ Display: 17.3""
 Graphics: NVIDIA RTX 3050 Ti
 Features: backlit keyboard
 Condition: UK used",
-KTH-0535,Gaming laptops,MSI Katana GF76 Core i7 11th Gen RTX 3060 16GB RAM 512GB SSD,1370000,,,"Processor: Intel Core i7 11th Gen
+KTH-0535,Gaming laptops,MSI Katana GF76 Core i7 11th Gen RTX 3060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 11th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Graphics: NVIDIA RTX 3060
 Condition: Brand new",
-KTH-0536,Gaming laptops,MSI Katana GF76 Core i7 12th Gen RTX 3060 16GB RAM 512GB SSD,1570000,,,"Processor: Intel Core i7 12th Gen
+KTH-0536,Gaming laptops,MSI Katana GF76 Core i7 12th Gen RTX 3060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Graphics: NVIDIA RTX 3060
@@ -3707,28 +3707,28 @@ Storage: 1TB SSD
 Display: 15.6""
 Graphics: NVIDIA RTX 4060
 Condition: UK used",
-KTH-0539,Gaming laptops,MSI Thin GF65 Core i5 10th Gen RTX 3060 16GB RAM 512GB SSD,1320000,,,"Processor: Intel Core i5 10th Gen
+KTH-0539,Gaming laptops,MSI Thin GF65 Core i5 10th Gen RTX 3060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i5 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 1920 x 1080
 Touchscreen: No
 Graphics: NVIDIA RTX 3060
 Condition: UK used",
-KTH-0540,Gaming laptops,MSI Thin GF65 Core i7 10th Gen GTX 1660 Ti 16GB RAM 512GB SSD,620000,,,"Processor: Intel Core i7 10th Gen
+KTH-0540,Gaming laptops,MSI Thin GF65 Core i7 10th Gen GTX 1660 Ti 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 1920 x 1080
 Touchscreen: No
 Graphics: NVIDIA GTX 1660 Ti
 Condition: UK used",
-KTH-0541,Gaming laptops,MSI Thin GF65 Core i7 10th Gen RTX 3060 16GB RAM 512GB SSD,1320000,,,"Processor: Intel Core i7 10th Gen
+KTH-0541,Gaming laptops,MSI Thin GF65 Core i7 10th Gen RTX 3060 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 10th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 1920 x 1080
 Touchscreen: No
 Graphics: NVIDIA RTX 3060
 Condition: UK used",
-KTH-0542,Gaming laptops,MSI Vector GP66 Core i7 12th Gen RTX 3070 Ti 16GB RAM 512GB SSD,1520000,,,"Processor: Intel Core i7 (i7-12700H) 12th Gen
+KTH-0542,Gaming laptops,MSI Vector GP66 Core i7 12th Gen RTX 3070 Ti 16GB RAM 512GB SSD,,ask,,"Processor: Intel Core i7 (i7-12700H) 12th Gen
 RAM: 16GB
 Storage: 512GB SSD
 Display: 15.6"" 1920 x 1080
@@ -3741,7 +3741,7 @@ RAM: 16GB
 Storage: 1TB SSD
 Graphics: NVIDIA RTX 5060
 Condition: UK used",
-KTH-0544,Gaming laptops,Razer Blade 17 Core i7 12th Gen RTX 3070 Ti 16GB RAM 1TB SSD,1820000,,,"Processor: Intel Core i7 (i7-12800H) 12th Gen
+KTH-0544,Gaming laptops,Razer Blade 17 Core i7 12th Gen RTX 3070 Ti 16GB RAM 1TB SSD,,ask,,"Processor: Intel Core i7 (i7-12800H) 12th Gen
 RAM: 16GB
 Storage: 1TB SSD
 Display: 17"" 1920 x 1080
@@ -3773,11 +3773,11 @@ KTH-0550,Mac computers,"Apple MacBook Air 13"" 2020 M1 16GB RAM 512GB SSD",77000
 RAM: 16GB
 Storage: 512GB SSD
 Condition: UK used",
-KTH-0551,Mac computers,"Apple MacBook Air 13"" 2020 M1 8GB RAM 256GB SSD",840000,,,"Processor: M1
+KTH-0551,Mac computers,"Apple MacBook Air 13"" 2020 M1 8GB RAM 256GB SSD",,ask,,"Processor: M1
 RAM: 8GB
 Storage: 256GB SSD
 Condition: UK used",
-KTH-0552,Mac computers,"Apple MacBook Air 13"" Early 2015 Core i5 4GB RAM 128GB SSD",280000,,,"Processor: Intel Core i5
+KTH-0552,Mac computers,"Apple MacBook Air 13"" Early 2015 Core i5 4GB RAM 128GB SSD",,ask,,"Processor: Intel Core i5
 RAM: 4GB
 Storage: 128GB SSD
 Condition: UK used",
@@ -3821,7 +3821,7 @@ KTH-0562,Mac computers,"Apple MacBook Pro 13"" 2020 Core i5 16GB RAM 512GB SSD",
 RAM: 16GB
 Storage: 512GB SSD
 Condition: UK used",
-KTH-0563,Mac computers,"Apple MacBook Pro 13"" 2020 Core i5 8GB RAM 256GB SSD",650000,,,"Processor: Intel Core i5
+KTH-0563,Mac computers,"Apple MacBook Pro 13"" 2020 Core i5 8GB RAM 256GB SSD",650000,new,,"Processor: Intel Core i5
 RAM: 8GB
 Storage: 256GB SSD
 Condition: UK used",
@@ -3829,7 +3829,7 @@ KTH-0564,Mac computers,"Apple MacBook Pro 13"" 2020 Core i7 32GB RAM 512GB SSD",
 RAM: 32GB
 Storage: 512GB SSD
 Condition: UK used",
-KTH-0565,Mac computers,"Apple MacBook Pro 13"" 2020 M1 16GB RAM 512GB SSD",1120000,,,"Processor: M1
+KTH-0565,Mac computers,"Apple MacBook Pro 13"" 2020 M1 16GB RAM 512GB SSD",,ask,,"Processor: M1
 RAM: 16GB
 Storage: 512GB SSD
 Condition: UK used",
@@ -3845,7 +3845,7 @@ KTH-0568,Mac computers,"Apple MacBook Pro 14"" 2025 M5 16GB RAM 1TB SSD",2970000
 RAM: 16GB
 Storage: 1TB SSD
 Condition: Brand new",
-KTH-0569,Mac computers,"Apple MacBook Pro 15"" 2015 Core i7 16GB RAM 512GB SSD",510000,,,"Processor: Intel Core i7
+KTH-0569,Mac computers,"Apple MacBook Pro 15"" 2015 Core i7 16GB RAM 512GB SSD",,ask,,"Processor: Intel Core i7
 RAM: 16GB
 Storage: 512GB SSD
 Condition: UK used",
@@ -3877,9 +3877,9 @@ KTH-0575,Phones,Apple iPhone 15 Pro Max 256GB,980000,,,"Unlocked, eSIM. Blue tit
 Condition: Brand new, no box",
 KTH-0576,Phones,Apple iPhone 16 128GB,870000,,,"Factory unlocked. Pink.
 Condition: Brand new, no box",
-KTH-0577,Phones,Apple iPhone 16 Pro 512GB,1020000,,,"Factory unlocked, eSIM. Silver.
+KTH-0577,Phones,Apple iPhone 16 Pro 512GB,1020000,new,,"Factory unlocked, eSIM. Silver.
 Condition: Used",
-KTH-0578,Phones,Apple iPhone 16 Pro Max 512GB,2300000,,,"Unlocked.
+KTH-0578,Phones,Apple iPhone 16 Pro Max 512GB,,ask,,"Unlocked.
 Condition: Brand new",
 KTH-0579,Phones,Apple iPhone 17 256GB,950000,,,"Factory unlocked, eSIM. Blue.
 Condition: Brand new, no box",
@@ -3891,13 +3891,13 @@ KTH-0582,Phones,"Apple iPhone 17 Pro 256GB (New, no box)",1500000,,,"Factory unl
 Condition: Brand new, no box",
 KTH-0583,Phones,Apple iPhone 17 Pro 256GB (Open box),1320000,,,"Factory unlocked, eSIM. Blue.
 Condition: Open box",
-KTH-0584,Phones,Apple iPhone 17 Pro Max 256GB,1420000,,,"Factory unlocked, eSIM.
+KTH-0584,Phones,Apple iPhone 17 Pro Max 256GB,1420000,new,,"Factory unlocked, eSIM.
 Condition: Used",
 KTH-0585,Phones,"Apple iPhone 17 Pro Max 256GB (New, no box)",1590000,,,"Factory unlocked, eSIM. Silver.
 Condition: Brand new, no box",
 KTH-0586,Phones,Apple iPhone 17 Pro Max 512GB,1570000,,,"Factory unlocked, eSIM. Blue.
 Condition: Used",
-KTH-0587,Phones,Apple iPhone 18 Pro 256GB,1600000,,,"Factory unlocked, eSIM. Black.
+KTH-0587,Phones,Apple iPhone 18 Pro 256GB,1600000,new,,"Factory unlocked, eSIM. Black.
 Condition: Brand new, no box",
 KTH-0588,Phones,Apple iPhone 18 Pro Max 1TB,2170000,,,"Factory unlocked, eSIM. Burgundy.
 Condition: Used",
@@ -3909,7 +3909,7 @@ KTH-0591,Tablets,Apple iPad (10th Gen) Wi-Fi,420000,,,"Wi-Fi only.
 Condition: Used",
 KTH-0592,Tablets,Apple iPad (10th Gen) Wi-Fi + Cellular,450000,,,"Wi-Fi and cellular.
 Condition: Used",
-KTH-0593,Tablets,Samsung Galaxy Tab A7 Lite 32GB,240000,,,"3GB RAM, 32GB storage, Wi-Fi only.
+KTH-0593,Tablets,Samsung Galaxy Tab A7 Lite 32GB,,ask,,"3GB RAM, 32GB storage, Wi-Fi only.
 Condition: Open box",
 KTH-0594,Wearables,Apple Watch SE (3rd Gen) 44mm GPS,320000,,,"Watch and strap only.
 Condition: Brand new, no box",

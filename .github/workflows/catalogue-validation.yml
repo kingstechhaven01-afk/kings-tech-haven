@@ -31,3 +31,11 @@ jobs:
         run: npx tsx prisma/seed.ts && npx tsx scripts/check-import.ts
       - name: Build storefront
         run: npm run build
+      - name: Order like a customer
+        env:
+          AUTH_SECRET: github-check-only-not-a-real-secret-000000
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+        run: |
+          npm start > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/api/ping > /dev/null && break; sleep 1; done
+          npx tsx scripts/check-ordering.ts || (tail -40 server.log; exit 1)

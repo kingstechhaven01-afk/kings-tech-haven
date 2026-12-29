@@ -1,3 +1,4 @@
+import { bankInfo } from "./bank";
 import { db } from "./db";
 import { SITE } from "./site";
 import { getSettings } from "./settings";
@@ -48,7 +49,9 @@ export async function sendOrderEmail(orderId: string, kind: "placed" | "paid" | 
     .join("");
   const bank =
     order.paymentMethod === "BANK_TRANSFER" && order.paymentStatus !== "PAID"
-      ? `<div style="background:#f3f5ff;border-radius:12px;padding:16px;margin:16px 0"><b>Pay by bank transfer</b><br>Bank: ${esc(s.bankName)}<br>Account name: ${esc(s.bankAccountName)}<br>Account number: <b>${esc(s.bankAccountNumber)}</b><br>Amount: <b>${formatNaira(order.total)}</b><br>Use <b>${order.orderNumber}</b> as the transfer narration.</div>`
+      ? bankInfo(s).ready
+        ? `<div style="background:#f3f5ff;border-radius:12px;padding:16px;margin:16px 0"><b>Pay by bank transfer</b><br>Bank: ${esc(s.bankName)}<br>Account name: ${esc(s.bankAccountName)}<br>Account number: <b>${esc(s.bankAccountNumber)}</b><br>Amount: <b>${formatNaira(order.total)}</b><br>Use <b>${order.orderNumber}</b> as the transfer narration.</div>`
+        : `<div style="background:#f3f5ff;border-radius:12px;padding:16px;margin:16px 0"><b>Pay by bank transfer</b><br>Amount: <b>${formatNaira(order.total)}</b><br>Message us on WhatsApp (${esc(s.phone)}) with order <b>${order.orderNumber}</b> and we will confirm your item and send our account details.</div>`
       : "";
   const html = `<div style="font-family:Poppins,Arial,sans-serif;max-width:560px;margin:auto;color:#00084F">
   <div style="background:#00084F;color:#fff;padding:20px 24px;border-radius:16px 16px 0 0"><b style="font-size:18px;letter-spacing:.5px">KING'S TECH HAVEN</b><br><span style="opacity:.75;font-size:12px">${esc(s.tagline)}</span></div>

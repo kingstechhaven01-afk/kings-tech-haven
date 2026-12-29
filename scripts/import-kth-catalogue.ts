@@ -14,7 +14,7 @@ import { PrismaClient } from "@prisma/client";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const KTH_VERSION = "2026-12-29-kth-master-v2";
+const KTH_VERSION = "2026-12-29-kth-master-v3";
 const TAGLINE = "Better Tech. Bigger Possibilities.";
 const CSV_PATH = path.join(process.cwd(), "data", "kth-catalogue.csv");
 const FORCE = process.argv.includes("--force");
@@ -88,7 +88,7 @@ async function main() {
   if (!existsSync(CSV_PATH)) { console.log("KTH catalogue: data/kth-catalogue.csv not found, skipping."); return; }
   const done = await db.setting.findUnique({ where: { key: "catalogVersion" } });
   if (done?.value === KTH_VERSION && !FORCE) { console.log("KTH catalogue already applied:", KTH_VERSION); return; }
-  const rows = parseCsv(readFileSync(CSV_PATH, "utf8")).filter((r) => r.id && r.product && Number(r.price_ngn) > 0);
+  const rows = parseCsv(readFileSync(CSV_PATH, "utf8")).filter((r) => r.id && r.product && (Number(r.price_ngn) > 0 || r.stock_status === "ask"));
   if (rows.length < 50) { console.log("KTH catalogue: CSV looks too small (" + rows.length + " rows), skipping."); return; }
 
   const cats = new Map((await db.category.findMany({ select: { id: true, slug: true } })).map((c) => [c.slug, c.id]));
@@ -111,27 +111,35 @@ async function main() {
     }
     const isLaptopLike = ["laptops", "gaming", "smartphones", "tablets"].includes(slug0);
     const isNew = /brand ?new|sealed|new no box/i.test(r.details);
+    const spec = (label: string) => r.details.match(new RegExp(`^${label}: (.+)$`, "m"))?.[1]?.trim();
+    const cpu = r.product.match(/\b(Core (?:Ultra \d|i\d)|Ryzen (?:AI )?\d|Xeon|Celeron|Pentium|M[1-9])\b/)?.[1] ?? null;
+    // "ask" = the last price is over a year old, so customers request today's price instead of ordering at the old one.
+    const ask = r.stock_status === "ask";
     const condition = isNew || !isLaptopLike ? "NEW" : "UK_USED";
     const ram = r.product.match(/(\d+)\s?GB RAM/i);
     const sto = r.product.match(/(\d+)\s?(GB|TB) SSD/i);
     const gift = r.christmas_gift ? `\n\nChristmas offer: ${r.christmas_gift}.` : "";
     const note = r.photos.includes("https://") ? "\n\nPhotos are the maker's pictures of this model. Ask us for photos of the exact unit." : "";
     const description = `${r.details}${gift}${note}\n\nMessage us on WhatsApp to confirm availability, condition and delivery.`;
-    const price = Math.round(Number(r.price_ngn));
+    const price = ask ? 0 : Math.round(Number(r.price_ngn));
     const existing = await db.product.findUnique({ where: { sku: r.id }, select: { id: true } });
     const data = {
       name: r.product.slice(0, 120), shortDescription: r.details.replace(/\s+/g, " ").slice(0, 160), description,
       price, categoryId, brandId, condition: condition as never,
+      processor: cpu, gpu: spec("Graphics") ?? null, screenInches: Number(spec("Display")?.match(/^(\d+(?:\.\d+)?)"/)?.[1]) || null,
+      // Shop policy (Warranty & returns page): 12 months on boxed brand-new devices, 6 months on everything else.
+      warrantyMonths: /Condition: Brand new$/m.test(r.details) ? 12 : 6,
+      isFeatured: r.stock_status === "featured", isNewArrival: r.stock_status === "new",
       ramGb: ram ? Number(ram[1]) : null, storageGb: sto ? Number(sto[1]) * (/tb/i.test(sto[2]) ? 1024 : 1) : null,
     };
     let productId: string;
     if (existing) {
       productId = existing.id;
-      await db.product.update({ where: { id: existing.id }, data: { ...data, status: "ACTIVE" } });
+      await db.product.update({ where: { id: existing.id }, data: { ...data, status: "ACTIVE", ...(ask ? { stock: 0 } : {}) } });
       updated++;
     } else {
       let slug = slugify(r.product) || slugify(r.id); if (usedSlugs.has(slug)) slug = `${slug}-${r.id.toLowerCase()}`; usedSlugs.add(slug);
-      const p = await db.product.create({ data: { ...data, sku: r.id, slug, stock: 1, status: "ACTIVE" } as never });
+      const p = await db.product.create({ data: { ...data, sku: r.id, slug, stock: ask ? 0 : 1, status: "ACTIVE" } as never });
       productId = p.id; created++;
     }
     await db.productImage.deleteMany({ where: { productId } });

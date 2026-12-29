@@ -1,3 +1,4 @@
+import { bankInfo } from "@/lib/bank";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,7 +32,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
         <h1 className="mt-4 text-2xl font-extrabold uppercase sm:text-3xl">{failed ? "Payment not completed" : paid ? "Thank you! Order confirmed" : "Order received"}</h1>
         <p className="mx-auto mt-2 max-w-lg text-muted">
           {failed ? "Your order is saved but the payment didn't go through. You can try again or choose bank transfer; call us if you need help." :
-           awaiting ? "Your order is reserved. Please complete your bank transfer below; we'll confirm and get it moving." :
+           awaiting ? bankInfo(s).ready ? "Your order is reserved. Please complete your bank transfer below; we'll confirm and get it moving." : "Your order is reserved. Message us on WhatsApp below and we'll send the account details once we confirm your item." :
            paid ? `We've emailed your receipt to ${order.email}. We'll keep you updated by SMS/WhatsApp.` :
            "We've received your order and will call you to confirm."}
         </p>
@@ -45,7 +46,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
           <NotificationsToggle orderNumber={order.orderNumber} receipt={t ?? undefined} compact />
         </div>
       )}
-      <OrderDetail order={order} bank={{ bankName: s.bankName, bankAccountName: s.bankAccountName, bankAccountNumber: s.bankAccountNumber }} />
+      <OrderDetail order={order} bank={bankInfo(s)} />
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link href={`/track-order?order=${order.orderNumber}`} className="btn-dark">Track this order</Link>
         <Link href="/shop" className="btn-outline">Continue shopping</Link>

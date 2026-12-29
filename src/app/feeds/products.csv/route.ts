@@ -12,7 +12,7 @@ const abs = (u: string) => (u.startsWith("http") ? u : `${SITE.url}${u}`);
 
 export async function GET() {
   const products = await db.product.findMany({
-    where: { status: "ACTIVE" },
+    where: { status: "ACTIVE", price: { gt: 0 } },
     include: { brand: true, category: true, images: { orderBy: { sortOrder: "asc" }, take: 1 } },
     orderBy: { name: "asc" },
   });

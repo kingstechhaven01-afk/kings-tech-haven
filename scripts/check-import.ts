@@ -19,6 +19,8 @@ async function main() {
   try { execSync("npx tsx scripts/import-kth-catalogue.ts --force", { stdio: "inherit" }); } finally { if (made) rmSync(FILE); }
   const active = await db.product.findMany({ where: { status: "ACTIVE" }, select: { sku: true } });
   const left = active.filter((p) => !/^KTH-\d{4}$/.test(p.sku));
+  const ready = await db.product.count({ where: { status: "ACTIVE", isFeatured: true, price: { gt: 0 }, stock: { gt: 0 } } });
+  if (!made && ready < 3) throw new Error("The home page needs at least 3 featured products with a price.");
   if (left.length || active.length < 50) throw new Error(`${active.length} active, ${left.length} old products still showing.`);
   console.log(`OK: ${before} old products hidden, ${active.length} catalogue products live.`);
 }

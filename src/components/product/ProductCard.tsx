@@ -69,6 +69,7 @@ export function ProductCard({ p, priority = false }: { p: P; priority?: boolean 
         <div className="relative aspect-square">
           <Image src={img} alt={p.images[0]?.alt ?? p.name} fill sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 20vw" className={`kth-photo object-contain p-5 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.07] ${alt ? "group-hover:opacity-0" : ""}`} priority={priority} />
           {alt && <Image src={alt} alt="" fill sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 20vw" className="kth-photo scale-95 object-contain p-5 opacity-0 transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100" />}
+          {img.startsWith("/products/") && img.endsWith(".svg") && <span className="absolute inset-x-0 bottom-2 text-center text-[10px] font-medium text-navy/50">Illustration. Ask us for real photos</span>}
         </div>
       </Link>
 
