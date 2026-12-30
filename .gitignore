@@ -8,3 +8,6 @@ public/uploads/*
 !public/uploads/.gitkeep
 next-env.d.ts
 *.tsbuildinfo
+
+# Netlify link file
+.netlify
