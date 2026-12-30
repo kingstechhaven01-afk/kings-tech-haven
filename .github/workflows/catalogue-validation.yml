@@ -39,3 +39,34 @@ jobs:
           npm start > server.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:3000/api/ping > /dev/null && break; sleep 1; done
           npx tsx scripts/check-ordering.ts || (tail -40 server.log; exit 1)
+
+  # Same kind of database and Node version as the new host, so problems show up here first.
+  live-like:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: check
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:check@localhost:5432/postgres
+      AUTH_SECRET: github-check-only-not-a-real-secret-000000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build the way the new host does, without the database address
+        run: env -u DATABASE_URL -u AUTH_SECRET npm run build
+      - name: Fill a test shop
+        run: npx prisma db push --skip-generate && npx tsx prisma/seed.ts && npx tsx scripts/import-kth-catalogue.ts
+      - name: Order like a customer
+        run: |
+          npm start > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/api/ping > /dev/null && break; sleep 1; done
+          npx tsx scripts/check-ordering.ts || (tail -40 server.log; exit 1)

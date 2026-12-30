@@ -1,7 +1,13 @@
-# Netlify settings (free plan works). Everything else is set in Netlify -> Site configuration -> Environment variables.
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify settings (free plan). Secrets are set in Netlify -> Project configuration -> Environment variables, never here.
+# The build only prepares the site. It does not touch the shop database, so test builds can never change live products.
 [build]
-  command = "npm run deploy-build"
+  command = "npm run build"
   publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [functions]
   # Make sure the database engine travels with the server code.
